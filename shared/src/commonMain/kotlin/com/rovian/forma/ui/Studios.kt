@@ -1,0 +1,288 @@
+package com.rovian.forma.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.BuiltInThemes
+import com.rovian.forma.design.LocalPalette
+import com.rovian.forma.design.Space
+import com.rovian.forma.design.ThemeSpec
+import com.rovian.forma.design.TypeScale
+import com.rovian.forma.design.glass
+import com.rovian.forma.design.palette
+import com.rovian.forma.design.shapeLg
+import com.rovian.forma.design.shapeXl
+import com.rovian.forma.model.IconAppearance
+import com.rovian.forma.model.MaterialKind
+import com.rovian.forma.state.FormaStore
+
+private fun Color.toLong(): Long {
+    val a = (alpha * 255).toInt(); val r = (red * 255).toInt(); val g = (green * 255).toInt(); val b = (blue * 255).toInt()
+    return ((a.toLong() and 0xFF) shl 24) or ((r.toLong() and 0xFF) shl 16) or ((g.toLong() and 0xFF) shl 8) or (b.toLong() and 0xFF)
+}
+
+/** A miniature Home screen drawn entirely with one theme's tokens. */
+@Composable
+fun ThemePreview(spec: ThemeSpec, store: FormaStore, modifier: Modifier = Modifier) {
+    val pal = spec.palette()
+    CompositionLocalProvider(LocalPalette provides pal) {
+        Box(modifier.clip(RoundedCornerShape(24.dp))) {
+            ThemeBackdrop(pal, com.rovian.forma.design.Effects(ambientLight = false))
+            Column(Modifier.fillMaxSize().padding(10.dp)) {
+                Row(Modifier.fillMaxWidth().height(52.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Box(Modifier.weight(1f).fillMaxSize().glass(RoundedCornerShape(14.dp), spec.widgetMaterial).padding(6.dp)) {
+                        T("24°", TypeScale.headline, pal.ink)
+                    }
+                    Box(Modifier.weight(1f).fillMaxSize().glass(RoundedCornerShape(14.dp), spec.widgetMaterial).padding(6.dp)) {
+                        T("09:41", TypeScale.headline.copy(fontWeight = FontWeight.Light), pal.ink)
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                val apps = store.platform.apps.value.take(8)
+                apps.chunked(4).forEach { row ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        row.forEach { a -> AppIcon(a, spec.iconAppearance, 26.dp) }
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.fillMaxWidth().height(22.dp).glass(RoundedCornerShape(50), spec.material))
+            }
+        }
+    }
+}
+
+@Composable
+fun ThemeGallery(store: FormaStore, nav: FormaNav) {
+    var editing by remember { mutableStateOf<ThemeSpec?>(null) }
+    val e = editing
+    if (e != null) { ThemeEditor(store, e, onClose = { editing = null }); return }
+    val p = LocalPalette.current
+    Box(Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.6f)) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+            ScreenHeader("Themes", onBack = { nav.back() })
+            LazyVerticalGrid(GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s4),
+                horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalArrangement = Arrangement.spacedBy(Space.s4)) {
+                item(span = { GridItemSpan(2) }) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                        PillButton("Revert", Icons.Rounded.Undo, enabled = store.prefs.previousThemeId != null) { store.revertTheme() }
+                        PillButton("Default Rovian", Icons.Rounded.Restore) { store.restoreDefaultTheme() }
+                    }
+                }
+                items(store.allThemes, key = { it.id }) { spec ->
+                    val active = spec.id == store.prefs.themeId
+                    Column(Modifier.pressable { editing = spec }) {
+                        ThemePreview(spec, store, Modifier.fillMaxWidth().aspectRatio(0.62f)
+                            .then(if (active) Modifier.border(2.dp, p.accent, RoundedCornerShape(24.dp)) else Modifier))
+                        Row(Modifier.padding(top = Space.s2), verticalAlignment = Alignment.CenterVertically) {
+                            T(spec.name, TypeScale.callout.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f), maxLines = 1)
+                            if (active) Icon(Icons.Rounded.CheckCircle, "Active", tint = p.accent, modifier = Modifier.size(18.dp))
+                        }
+                        Muted(spec.category + if (spec.basedOn != null) " · Personal" else "", TypeScale.caption)
+                    }
+                }
+                item(span = { GridItemSpan(2) }) {
+                    Muted("Themes change Rovian's own surfaces and widgets, and EXO apps that support shared themes. Android system screens and other apps keep their own look.",
+                        TypeScale.caption, modifier = Modifier.padding(vertical = Space.s6))
+                }
+            }
+        }
+    }
+}
+
+/** Preview, customise, apply or save as a personal theme. Changes are previewed before applying. */
+@Composable
+private fun ThemeEditor(store: FormaStore, original: ThemeSpec, onClose: () -> Unit) {
+    var spec by remember { mutableStateOf(original) }
+    val pal = spec.palette()
+    CompositionLocalProvider(LocalPalette provides pal) {
+        Box(Modifier.fillMaxSize()) {
+            ThemeBackdrop(pal, com.rovian.forma.design.Effects(ambientLight = true))
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+                ScreenHeader(spec.name, onBack = onClose)
+                LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {
+                    item {
+                        Muted(spec.description, TypeScale.callout, modifier = Modifier.padding(bottom = Space.s3))
+                        Row(horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
+                            Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), spec.widgetMaterial).padding(Space.s4)) {
+                                Column { Muted("WIDGET", TypeScale.caption); T("24°", TypeScale.title1.copy(fontWeight = FontWeight.Light)); Muted("Partly cloudy", TypeScale.caption) }
+                            }
+                            Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), spec.material).padding(Space.s4)) {
+                                Column { Muted("SURFACE", TypeScale.caption); T(spec.material.label, TypeScale.callout); Box(Modifier.padding(top = 8.dp).clip(RoundedCornerShape(50)).background(pal.accent).padding(horizontal = 12.dp, vertical = 6.dp)) { T("Accent", TypeScale.caption, pal.accentInk) } }
+                            }
+                        }
+                        Row(Modifier.fillMaxWidth().padding(vertical = Space.s4), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            store.platform.apps.value.take(5).forEachIndexed { i, a -> AppIcon(a, spec.iconAppearance, 52.dp, i) }
+                        }
+                    }
+                    item { SectionTitle("Accent") }
+                    item {
+                        val choices = (spec.lights + listOf(0xFF1769FF, 0xFFA8C7FF, 0xFFFF7A1A, 0xFF36D9C6, 0xFFCA7ED8, 0xFFF5F7FA, 0xFF080B12)).distinct()
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                            items(choices) { c ->
+                                val col = Color(c.toInt())
+                                Box(Modifier.size(38.dp).clip(CircleShape).background(col).border(if (c == spec.accent) 3.dp else 1.dp, pal.ink.copy(alpha = if (c == spec.accent) 0.9f else 0.2f), CircleShape)
+                                    .pressable { spec = spec.copy(accent = c, accentInk = if (col.luminanceApprox() > 0.55f) 0xFF080B12 else 0xFFF5F7FA) })
+                            }
+                        }
+                    }
+                    item { SectionTitle("Material") }
+                    item { ChoiceChips(MaterialKind.entries.filter { it != MaterialKind.SOLID }, spec.material, { it.label.removePrefix("Vibecode ") }) { spec = spec.copy(material = it) } }
+                    item { SectionTitle("Widgets") }
+                    item { ChoiceChips(MaterialKind.entries.filter { it != MaterialKind.SOLID }, spec.widgetMaterial, { it.label.removePrefix("Vibecode ") }) { spec = spec.copy(widgetMaterial = it) } }
+                    item { SectionTitle("Icons") }
+                    item { ChoiceChips(IconAppearance.entries, spec.iconAppearance, { it.label }) { spec = spec.copy(iconAppearance = it) } }
+                    item {
+                        GroupCard(Modifier.padding(top = Space.s4)) {
+                            SliderRow("Transparency", spec.glassAlpha, 0.04f..0.7f, "${(spec.glassAlpha * 100).toInt()}%") { spec = spec.copy(glassAlpha = it) }
+                            SliderRow("Edge light", spec.borderAlpha, 0f..1f) { spec = spec.copy(borderAlpha = it) }
+                            SliderRow("Corner roundness", spec.cornerScale, 0.5f..1.4f) { spec = spec.copy(cornerScale = it) }
+                            SliderRow("Animation intensity", spec.motion, 0f..1f) { spec = spec.copy(motion = it) }
+                        }
+                    }
+                    item { Spacer(Modifier.height(120.dp)) }
+                }
+            }
+            Row(Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.systemBars).padding(Space.s4).fillMaxWidth()
+                .glass(shapeLg(), MaterialKind.DEEP, elevation = 12.dp).padding(Space.s3), horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                val changed = spec != original
+                if (changed) PillButton("Reset", Icons.Rounded.Restore) { spec = original }
+                if (changed) PillButton("Save as mine", Icons.Rounded.BookmarkAdd) { val saved = store.saveCustomTheme(spec.copy(name = if (spec.basedOn == null) spec.name + " (mine)" else spec.name)); store.applyTheme(saved.id); onClose() }
+                if (original.id.startsWith("custom-")) PillButton("Delete", Icons.Rounded.Delete) { store.deleteCustomTheme(original.id); onClose() }
+                Spacer(Modifier.weight(1f))
+                PillButton("Apply", Icons.Rounded.Check, primary = true) {
+                    if (changed) { val saved = store.saveCustomTheme(spec.copy(name = if (spec.basedOn == null && !spec.id.startsWith("custom-")) spec.name + " (mine)" else spec.name)); store.applyTheme(saved.id) }
+                    else store.applyTheme(spec.id)
+                    onClose()
+                }
+            }
+        }
+    }
+}
+
+fun Color.luminanceApprox(): Float = 0.2126f * red + 0.7152f * green + 0.0722f * blue
+
+/** Forma Icon Studio: global appearance, intensity, tint and per-app overrides, previewed live. */
+@Composable
+fun IconStudio(store: FormaStore, nav: FormaNav) {
+    val p = LocalPalette.current
+    val apps by store.platform.apps.collectAsState()
+    val prefs = store.prefs
+    val preview = remember(apps) { apps.filter { !it.isSystem }.ifEmpty { apps }.take(16) }
+    Box(Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.4f)) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+            ScreenHeader("Icon Studio", onBack = { nav.back() })
+            LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {
+                item {
+                    Box(Modifier.fillMaxWidth().clip(shapeXl())) {
+                        ThemeBackdrop(p, com.rovian.forma.design.Effects(ambientLight = false), modifier = Modifier.matchParentSize())
+                        Column(Modifier.padding(Space.s4)) {
+                            preview.chunked(4).forEachIndexed { r, row ->
+                                Row(Modifier.fillMaxWidth().padding(vertical = Space.s2), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                    row.forEachIndexed { c, a -> LabeledIcon(a, store.appearanceFor(a.key), (54 * prefs.iconSize).dp, prefs.showLabels, r * 4 + c) }
+                                }
+                            }
+                        }
+                    }
+                }
+                item { SectionTitle("Appearance") }
+                item {
+                    Column {
+                        IconAppearance.entries.forEach { a ->
+                            val on = store.globalAppearance == a
+                            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), active = on, strength = if (on) 1.5f else 1f)
+                                .pressable(scaleDown = 0.98f) { store.updatePrefs { it.copy(iconAppearance = a) } }.padding(Space.s3), verticalAlignment = Alignment.CenterVertically) {
+                                preview.firstOrNull()?.let { AppIcon(it, a, 40.dp) }
+                                Spacer(Modifier.width(Space.s3))
+                                Column(Modifier.weight(1f)) { T(a.label, TypeScale.headline); Muted(a.blurb, TypeScale.caption) }
+                                if (on) Icon(Icons.Rounded.CheckCircle, null, tint = p.accent)
+                            }
+                        }
+                        if (prefs.iconAppearance != null) PillButton("Follow the theme's choice", Icons.Rounded.Palette, modifier = Modifier.padding(top = Space.s2)) {
+                            store.updatePrefs { it.copy(iconAppearance = null) }
+                        }
+                    }
+                }
+                item { SectionTitle("Material and motion") }
+                item {
+                    GroupCard {
+                        SliderRow("Icon size", prefs.iconSize, 0.75f..1.3f, "${(prefs.iconSize * 100).toInt()}%") { v -> store.updatePrefs { it.copy(iconSize = v) } }
+                        SliderRow("Depth", prefs.iconDepth, 0f..1f) { v -> store.updatePrefs { it.copy(iconDepth = v) } }
+                        SliderRow("Reflections", prefs.iconReflection, 0f..1f) { v -> store.updatePrefs { it.copy(iconReflection = v) } }
+                        ToggleRow("Show app names", checked = prefs.showLabels) { v -> store.updatePrefs { it.copy(showLabels = v) } }
+                    }
+                }
+                item { SectionTitle("Tint colour") }
+                item {
+                    val tints = listOf<Long?>(null, 0xFF1769FF, 0xFFA8C7FF, 0xFF36D9C6, 0xFFCA7ED8, 0xFFFF7A1A, 0xFFF5F7FA, 0xFFE76A3C)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                        items(tints) { t ->
+                            val col = t?.let { Color(it.toInt()) } ?: p.accent
+                            Box(Modifier.size(38.dp).clip(CircleShape).background(col).border(if (prefs.iconTint == t) 3.dp else 1.dp, p.ink.copy(alpha = if (prefs.iconTint == t) 0.9f else 0.2f), CircleShape)
+                                .pressable { store.updatePrefs { it.copy(iconTint = t) } }, contentAlignment = Alignment.Center) {
+                                if (t == null) T("A", TypeScale.caption, p.accentInk)
+                            }
+                        }
+                    }
+                }
+                item {
+                    Row(Modifier.padding(top = Space.s6, bottom = Space.s2), verticalAlignment = Alignment.CenterVertically) {
+                        SectionTitle("Per-app overrides", Modifier.weight(1f))
+                        if (prefs.iconOverrides.isNotEmpty()) PillButton("Reset all") { store.updatePrefs { it.copy(iconOverrides = emptyMap()) } }
+                    }
+                }
+                items(apps.filter { it.key !in prefs.hiddenApps }, key = { it.key }) { a ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        AppIcon(a, store.appearanceFor(a.key), 36.dp)
+                        Spacer(Modifier.width(Space.s3))
+                        T(a.label, TypeScale.callout, modifier = Modifier.width(96.dp), maxLines = 1)
+                        ChoiceChips(listOf<IconAppearance?>(null) + IconAppearance.entries, prefs.iconOverrides[a.key], { it?.label ?: "Global" }, Modifier.weight(1f)) {
+                            store.setOverride(a.key, it)
+                        }
+                    }
+                }
+                item { Muted("Rovian draws these icons on its own surfaces. Android's settings, share sheet and other apps keep the original icons.", TypeScale.caption, modifier = Modifier.padding(vertical = Space.s6)) }
+            }
+        }
+    }
+}
+

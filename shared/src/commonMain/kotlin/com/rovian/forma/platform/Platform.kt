@@ -1,0 +1,139 @@
+package com.rovian.forma.platform
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ImageBitmap
+import com.rovian.forma.model.AppInfo
+import com.rovian.forma.model.BatteryState
+import com.rovian.forma.model.CalendarEvent
+import com.rovian.forma.model.ContactHit
+import com.rovian.forma.model.ControlTile
+import com.rovian.forma.model.ExoCapability
+import com.rovian.forma.model.FormaNotification
+import com.rovian.forma.model.LaunchMode
+import com.rovian.forma.model.MediaAction
+import com.rovian.forma.model.MediaState
+import com.rovian.forma.model.PermissionKind
+import com.rovian.forma.model.PlatformKind
+import com.rovian.forma.model.SystemTarget
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
+
+/**
+ * Icon source layers. On Android these come from AdaptiveIconDrawable (background, foreground,
+ * monochrome); apps that only ship a flat bitmap give [full] alone, and appearances fall back
+ * to safe treatments rather than guessing a segmentation.
+ */
+class IconLayers(
+    val full: ImageBitmap,
+    val background: ImageBitmap? = null,
+    val foreground: ImageBitmap? = null,
+    val monochrome: ImageBitmap? = null,
+    val dominant: Long = 0xFF808080,
+)
+
+/**
+ * Everything Forma needs from the operating system. Each implementation does only what its
+ * platform officially supports, and reports the rest honestly (see [ControlTile.kind] and
+ * [capabilityNotes]).
+ */
+interface FormaPlatform {
+    val kind: PlatformKind
+    val deviceName: String
+
+    // Apps
+    val apps: StateFlow<List<AppInfo>>
+    fun refreshApps()
+    fun icon(app: AppInfo): IconLayers?
+    fun launch(app: AppInfo, mode: LaunchMode = LaunchMode.NORMAL)
+    fun launchPair(first: AppInfo, second: AppInfo)
+    fun openAppInfo(app: AppInfo)
+    fun uninstall(app: AppInfo)
+    fun appShortcuts(app: AppInfo): List<Pair<String, String>> = emptyList()   // id to label
+    fun launchShortcut(app: AppInfo, shortcutId: String) {}
+
+    // Storage
+    fun read(key: String): String?
+    fun write(key: String, value: String)
+
+    // Live data
+    val battery: StateFlow<BatteryState>
+    val notifications: StateFlow<List<FormaNotification>>
+    val media: StateFlow<MediaState?>
+    fun mediaAction(action: MediaAction)
+    fun dismissNotification(key: String) {}
+    fun openNotification(key: String) {}
+    suspend fun calendarEvents(days: Int = 2): List<CalendarEvent>
+    suspend fun httpGet(url: String): String?
+    suspend fun searchContacts(query: String): List<ContactHit> = emptyList()
+    fun openContact(hit: ContactHit) {}
+    fun tilt(): Flow<Offset>
+
+    // Control Centre
+    fun controlTiles(): List<ControlTile>
+    fun toggleControl(id: String)
+    fun setLevel(id: String, value: Float)
+    val controlChanges: StateFlow<Int>
+
+    // System routes and permissions
+    fun openSystem(target: SystemTarget)
+    fun hasPermission(kind: PermissionKind): Boolean
+    fun requestPermission(kind: PermissionKind)
+    val permissionChanges: StateFlow<Int>
+
+    // Default Home (Experience Manager)
+    fun isDefaultHome(): Boolean?
+    fun currentHomeLabel(): String
+    fun openHomeSettings()
+    fun requestHomeRole()
+
+    // Search and assistant
+    fun webSearch(query: String)
+    fun startVoice(onResult: (String) -> Unit)
+
+    // Wallpaper and depth
+    fun pickImage(onPicked: (ImageBitmap?) -> Unit)
+    fun saveWallpaper(image: ImageBitmap?, name: String)
+    fun loadWallpaper(name: String): ImageBitmap?
+    fun downscale(image: ImageBitmap, width: Int): ImageBitmap
+    fun setSystemWallpaper(image: ImageBitmap, home: Boolean, lock: Boolean): Boolean = false
+    suspend fun segmentSubject(image: ImageBitmap): ImageBitmap? = null
+
+    // Hosted Android widgets
+    val supportsHostedWidgets: Boolean get() = false
+    fun pickHostedWidget(onBound: (Int) -> Unit) {}
+    fun removeHostedWidget(id: Int) {}
+    @Composable
+    fun HostedWidget(id: Int, modifier: Modifier) {}
+
+    // EXO
+    fun exoCapabilities(): List<ExoCapability>
+    fun invokeCapability(cap: ExoCapability, payload: String? = null)
+    fun publishTheme(json: String) {}
+
+    // Intelligence (on-device where possible)
+    suspend fun smartReplies(messages: List<String>): List<String> = emptyList()
+    suspend fun replyToNotification(key: String, text: String): Boolean = false
+    fun runNotificationAction(key: String, action: String) {}
+    suspend fun labelImage(image: ImageBitmap): List<Pair<String, Float>> = emptyList()
+    suspend fun recognizeText(image: ImageBitmap): String = ""
+    fun addCalendarEvent(title: String, startMs: Long, endMs: Long, location: String?) {}
+    fun openMaps(query: String, navigate: Boolean = false) { webSearch(query + " map") }
+    fun openUrl(url: String) {}
+    fun dial(number: String) {}
+    fun editImage(image: ImageBitmap) {}
+
+    // Sharing and clipboard
+    fun shareText(subject: String, text: String)
+    fun clipboardText(): String?
+
+    // Accessibility
+    fun systemReducedMotion(): Boolean
+
+    /** Plain-language notes on what needs extra privileges on this platform. */
+    fun capabilityNotes(): List<Pair<String, String>>
+}
+
+val LocalPlatform = compositionLocalOf<FormaPlatform> { error("No platform") }

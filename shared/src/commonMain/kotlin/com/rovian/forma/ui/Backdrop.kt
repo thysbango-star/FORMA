@@ -1,0 +1,176 @@
+package com.rovian.forma.ui
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.Effects
+import com.rovian.forma.design.Palette
+import com.rovian.forma.model.WallpaperKind
+import com.rovian.forma.platform.FormaPlatform
+import com.rovian.forma.state.FormaStore
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.sin
+
+/** Decoded wallpaper layers, kept in memory once and reused (never re-processed per frame). */
+class WallpaperImages(private val platform: FormaPlatform) {
+    var photo by mutableStateOf<ImageBitmap?>(null); private set
+    var subject by mutableStateOf<ImageBitmap?>(null); private set
+    var sample by mutableStateOf<ImageBitmap?>(null); private set
+
+    fun reload() {
+        photo = try { platform.loadWallpaper("home") } catch (_: Throwable) { null }
+        subject = try { platform.loadWallpaper("subject") } catch (_: Throwable) { null }
+        sample = photo?.let { try { platform.downscale(it, 48) } catch (_: Throwable) { null } }
+    }
+
+    fun setPhoto(img: ImageBitmap?) {
+        platform.saveWallpaper(img, "home")
+        platform.saveWallpaper(null, "subject")
+        reload()
+    }
+
+    fun setSubject(img: ImageBitmap?) {
+        platform.saveWallpaper(img, "subject")
+        subject = img
+    }
+}
+
+fun localHour(): Int = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour
+
+/**
+ * The Rovian backdrop: the theme's light, or the user's photo, or a Rovian Depth scene. [middle]
+ * is drawn between the background and the separated subject, which is how the Dynamic Clock
+ * sits behind a person or animal.
+ */
+@Composable
+fun Wallpaper(
+    store: FormaStore,
+    images: WallpaperImages,
+    palette: Palette,
+    fx: Effects,
+    modifier: Modifier = Modifier,
+    middle: @Composable BoxScope.() -> Unit = {},
+) {
+    val spec = store.prefs.wallpaper
+    val tiltFlow = remember(fx.parallax, spec.parallax) {
+        if (fx.parallax && spec.parallax > 0f) store.platform.tilt() else flowOf(Offset.Zero)
+    }
+    val tilt: State<Offset> = tiltFlow.collectAsState(Offset.Zero)
+    val photo = images.photo
+    Box(modifier.fillMaxSize()) {
+        if (spec.kind == WallpaperKind.THEME || photo == null) {
+            ThemeBackdrop(palette, fx, store.wake, tilt, spec.parallax)
+            Box(Modifier.fillMaxSize()) { middle() }
+        } else {
+            val depth = spec.kind == WallpaperKind.DEPTH && images.subject != null
+            ParallaxImage(photo, tilt, spec.parallax * 14f, spec.blur, 1.06f)
+            if (depth) {
+                Box(Modifier.fillMaxSize()) { middle() }
+                ParallaxImage(images.subject!!, tilt, spec.parallax * 26f, 0f, 1.06f)
+            } else {
+                Box(Modifier.fillMaxSize()) { middle() }
+            }
+        }
+        // Ambient scene: warmer at golden hour, deeper at night. Gradual, computed on draw.
+        if (spec.ambient) {
+            val hour = remember(store.wake) { localHour() }
+            val warm = when (hour) { in 17..19 -> 0.10f; in 5..7 -> 0.06f; else -> 0f }
+            val night = when (hour) { in 21..23, in 0..4 -> 0.12f; else -> 0f }
+            if (warm > 0f || night > 0f) Canvas(Modifier.fillMaxSize()) {
+                if (warm > 0f) drawRect(Brush.verticalGradient(listOf(Color(0xFFFF9A4D).copy(alpha = warm), Color.Transparent)))
+                if (night > 0f) drawRect(Color(0xFF020414).copy(alpha = night))
+            }
+        }
+        if (spec.dim > 0f) Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = spec.dim * 0.6f)) }
+    }
+}
+
+@Composable
+private fun ParallaxImage(img: ImageBitmap, tilt: State<Offset>, amount: Float, blur: Float, scale: Float) {
+    Image(
+        img, null, contentScale = ContentScale.Crop,
+        modifier = Modifier.fillMaxSize()
+            .graphicsLayer {
+                scaleX = scale; scaleY = scale
+                translationX = tilt.value.x * amount * density
+                translationY = tilt.value.y * amount * density
+            }
+            .then(if (blur > 0.01f) Modifier.blur((blur * 24).dp) else Modifier)
+    )
+}
+
+@Composable
+fun ThemeBackdrop(p: Palette, fx: Effects, wake: Int = 0, tilt: State<Offset>? = null, parallax: Float = 0f, modifier: Modifier = Modifier) {
+    // Light breathes for a few seconds after waking, then holds still (no idle animation).
+    val phase = remember { Animatable(0f) }
+    LaunchedEffect(wake, fx.ambientLight) {
+        if (fx.ambientLight && !fx.reduceMotion) {
+            phase.animateTo(phase.value + 0.25f, tween(9000, easing = LinearEasing))
+        }
+    }
+    Canvas(modifier.fillMaxSize()) {
+        val t = tilt?.value ?: Offset.Zero
+        drawThemeLight(p, phase.value, Offset(t.x * parallax * 18f * density, t.y * parallax * 18f * density))
+    }
+}
+
+fun DrawScope.drawThemeLight(p: Palette, phase: Float, shift: Offset = Offset.Zero) {
+    val w = size.width; val h = size.height; val m = max(w, h)
+    drawRect(Brush.linearGradient(p.bg, start = Offset(0f, 0f), end = Offset(w, h)))
+    val a = (phase * 2 * PI).toFloat()
+    if (p.wave) {
+        // Palette-card light: one soft S-shaped wave of light across the diagonal.
+        val c1 = Offset(w * (0.30f + 0.04f * sin(a)), h * 0.42f) + shift
+        val c2 = Offset(w * (0.62f + 0.03f * cos(a)), h * 0.30f) + shift
+        drawCircle(Brush.radialGradient(listOf(p.lights[0].copy(alpha = 0.85f), p.lights[0].copy(alpha = 0f)), c1, m * 0.55f), m * 0.55f, c1)
+        drawCircle(Brush.radialGradient(listOf(p.lights[1].copy(alpha = 0.55f), p.lights[1].copy(alpha = 0f)), c2, m * 0.45f), m * 0.45f, c2)
+        val c3 = Offset(w * 1.0f, h * 0.95f) + shift
+        drawCircle(Brush.radialGradient(listOf(p.lights[3].copy(alpha = 0.9f), p.lights[3].copy(alpha = 0f)), c3, m * 0.7f), m * 0.7f, c3)
+    } else {
+        // Aurora: coloured light pooling in the deep background.
+        val spots = listOf(
+            Offset(w * (0.15f + 0.05f * sin(a)), h * (0.12f + 0.03f * cos(a))) to 0.55f,
+            Offset(w * (0.92f + 0.04f * cos(a)), h * (0.35f + 0.04f * sin(a))) to 0.45f,
+            Offset(w * (0.25f + 0.05f * cos(a)), h * (0.92f + 0.02f * sin(a))) to 0.5f,
+            Offset(w * (0.78f + 0.03f * sin(a)), h * (0.78f + 0.03f * cos(a))) to 0.4f,
+        )
+        spots.forEachIndexed { i, (c, r) ->
+            val col = p.lights.getOrElse(i) { p.accent }
+            val center = c + shift * (0.5f + i * 0.25f)
+            val radius = m * r
+            drawCircle(Brush.radialGradient(listOf(col.copy(alpha = if (p.dark) 0.42f else 0.55f), col.copy(alpha = 0f)), center, radius), radius, center)
+        }
+    }
+    p.glow?.let { g ->
+        drawRect(Brush.verticalGradient(listOf(Color.Transparent, g.copy(alpha = 0.10f)), startY = h * 0.6f))
+    }
+}

@@ -1,0 +1,194 @@
+package com.rovian.forma.ui
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
+import com.rovian.forma.design.BackdropSample
+import com.rovian.forma.design.Effects
+import com.rovian.forma.design.LocalBackdropSample
+import com.rovian.forma.design.LocalEffects
+import com.rovian.forma.design.LocalPalette
+import com.rovian.forma.design.Motion
+import com.rovian.forma.design.animatedPalette
+import com.rovian.forma.design.palette
+import com.rovian.forma.model.Prefs
+import com.rovian.forma.model.RenderProfile
+import com.rovian.forma.model.WallpaperKind
+import com.rovian.forma.platform.FormaPlatform
+import com.rovian.forma.platform.LocalPlatform
+import com.rovian.forma.state.FormaStore
+import kotlinx.coroutines.flow.flowOf
+
+enum class CentreTab { UNIFIED, NOTIFICATIONS, CONTROLS }
+
+enum class SettingsPage(val title: String) {
+    MAIN("Settings"), HOME("Home screen"), APPEARANCE("Appearance"), ICONS("Icons"), MOTION("Motion and effects"),
+    NOTIFICATIONS("Notifications"), CONTROL_CENTRE("Control Centre"), APPS("Apps"), SEARCH("Search"),
+    PRIVACY("Privacy and permissions"), EXPERIENCE("Experience Manager"), PROFILES("Profiles"),
+    EXO("EXO"), NEBULA("Nebula"), BACKUP("Backup and restore"), ABOUT("About Rovian"), WEATHER("Weather"),
+}
+
+sealed interface Route {
+    data object Library : Route
+    data class Search(val query: String = "", val nebula: Boolean = false) : Route
+    data class Centre(val tab: CentreTab) : Route
+    data class Settings(val page: SettingsPage = SettingsPage.MAIN) : Route
+    data object Themes : Route
+    data object IconStudio : Route
+    data object WallpaperStudio : Route
+    data class Folder(val id: String) : Route
+    data class AddWidget(val page: Int) : Route
+    data class Intelligence(val mode: IntelMode) : Route
+}
+
+enum class IntelMode { WRITE, SUMMARY, LOOKUP }
+
+/** Navigation stack. The Home button and Back are wired to it by each platform. */
+class FormaNav {
+    val stack = mutableStateListOf<Route>()
+    var editMode by mutableStateOf(false)
+    var homePageRequest by mutableStateOf(-1)
+    /** Content handed to Nebula intelligence (shared text, a link, or an image). */
+    var inboxText by mutableStateOf("")
+    var inboxImage by mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)
+    fun openIntelligence(mode: IntelMode, text: String = "", image: androidx.compose.ui.graphics.ImageBitmap? = null) {
+        inboxText = text; inboxImage = image; push(Route.Intelligence(mode))
+    }
+    val top: Route? get() = stack.lastOrNull()
+
+    fun push(r: Route) { if (stack.lastOrNull() != r) stack.add(r) }
+    fun replace(r: Route) { if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex); stack.add(r) }
+    fun back(): Boolean = when {
+        stack.isNotEmpty() -> { stack.removeAt(stack.lastIndex); true }
+        editMode -> { editMode = false; true }
+        else -> false
+    }
+    /** Home pressed: close everything and return to the main page. */
+    fun home() { stack.clear(); editMode = false; homePageRequest = 1 }
+}
+
+fun effectsFor(prefs: Prefs, systemReduced: Boolean): Effects {
+    val reduce = prefs.reduceMotion || systemReduced
+    return when (prefs.renderProfile) {
+        RenderProfile.FULL_SPATIAL -> Effects(prefs.renderProfile, ambientLight = !reduce, parallax = !reduce && prefs.wallpaper.parallax > 0f,
+            spatialIcons = !reduce, solid = false, shadows = true, reduceMotion = reduce, reduceTransparency = prefs.reduceTransparency)
+        RenderProfile.BALANCED -> Effects(prefs.renderProfile, ambientLight = !reduce, parallax = !reduce && prefs.wallpaper.parallax > 0.35f,
+            spatialIcons = false, solid = false, shadows = true, reduceMotion = reduce, reduceTransparency = prefs.reduceTransparency)
+        RenderProfile.ESSENTIAL -> Effects(prefs.renderProfile, ambientLight = false, parallax = false, spatialIcons = false,
+            solid = true, shadows = false, reduceMotion = reduce, reduceTransparency = true)
+    }
+}
+
+/** Provides theme, effects and platform to everything below. */
+@Composable
+fun FormaTheme(store: FormaStore, content: @Composable () -> Unit) {
+    val target = store.theme.palette()
+    val p = animatedPalette(target)
+    val fx = effectsFor(store.prefs, store.platform.systemReducedMotion())
+    val iconStyle = IconStyle(store.prefs.iconDepth, store.prefs.iconReflection, store.prefs.iconTint?.let { Color(it.toInt()) })
+    val scheme = if (p.dark) darkColorScheme(primary = p.accent, onPrimary = p.accentInk, background = p.surface, surface = p.surface, onSurface = p.ink, onBackground = p.ink)
+    else lightColorScheme(primary = p.accent, onPrimary = p.accentInk, background = p.surface, surface = p.surface, onSurface = p.ink, onBackground = p.ink)
+    CompositionLocalProvider(
+        LocalPlatform provides store.platform,
+        LocalPalette provides p,
+        LocalEffects provides fx,
+        LocalIconStyle provides iconStyle,
+    ) {
+        MaterialTheme(colorScheme = scheme) { content() }
+    }
+}
+
+@Composable
+fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onRecovered: () -> Unit = {}) {
+    val apps by store.platform.apps.collectAsState()
+    LaunchedEffect(apps) { store.ensureLayout(apps) }
+    LaunchedEffect(Unit) { store.refreshWeather(); store.publishTheme() }
+    val images = remember { WallpaperImages(store.platform).also { it.reload() } }
+    var rootSize by remember { mutableStateOf(IntSize.Zero) }
+
+    FormaTheme(store) {
+        val fx = LocalEffects.current
+        val tiltFlow = remember(fx.parallax, fx.spatialIcons) {
+            if (fx.parallax || fx.spatialIcons) store.platform.tilt() else flowOf(Offset.Zero)
+        }
+        val tilt = tiltFlow.collectAsState(Offset.Zero)
+        val sample = images.sample?.takeIf { store.prefs.wallpaper.kind != WallpaperKind.THEME && rootSize.width > 0 }
+            ?.let { BackdropSample(it, rootSize) }
+        CompositionLocalProvider(LocalTilt provides tilt, LocalBackdropSample provides sample) {
+            Box(Modifier.fillMaxSize().background(LocalPalette.current.surface).onSizeChanged { rootSize = it }) {
+                when {
+                    recovery -> RecoveryScreen(store, onRecovered)
+                    !store.prefs.onboarded -> Onboarding(store, images)
+                    else -> {
+                        HomeScreen(store, nav, images)
+                        Overlays(store, nav, images)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
+    val top = nav.top
+    AnimatedContent(
+        targetState = top,
+        transitionSpec = { overlayTransition(initialState, targetState) },
+        label = "overlay",
+    ) { route ->
+        when (route) {
+            null -> Box(Modifier.fillMaxSize())
+            Route.Library -> AppLibrary(store, nav)
+            is Route.Search -> SearchScreen(store, nav, route.query, route.nebula)
+            is Route.Centre -> ControlCentre(store, nav, route.tab)
+            is Route.Settings -> SettingsScreen(store, nav, route.page, images)
+            Route.Themes -> ThemeGallery(store, nav)
+            Route.IconStudio -> IconStudio(store, nav)
+            Route.WallpaperStudio -> WallpaperStudio(store, nav, images)
+            is Route.Folder -> FolderSheet(store, nav, route.id)
+            is Route.AddWidget -> WidgetPicker(store, nav, route.page)
+            is Route.Intelligence -> IntelligenceScreen(store, nav, route.mode)
+        }
+    }
+}
+
+private fun overlayTransition(from: Route?, to: Route?): ContentTransform {
+    val d = if (Motion.reduced) 120 else 320
+    return when {
+        to is Route.Centre -> (slideInVertically(Motion.settle()) { -it / 3 } + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
+        from is Route.Centre && to == null -> fadeIn(tween(d)) togetherWith (slideOutVertically(tween(d)) { -it / 4 } + fadeOut(tween(d)))
+        to == Route.Library -> (slideInVertically(Motion.settle()) { it / 3 } + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
+        from == Route.Library && to == null -> fadeIn(tween(d)) togetherWith (slideOutVertically(tween(d)) { it / 4 } + fadeOut(tween(d)))
+        // dialogs and sheets rise a touch past their place: scale 0.92 -> 1
+        else -> (scaleIn(Motion.rise(), initialScale = 0.92f) + fadeIn(tween(d))) togetherWith (scaleOut(tween(d), targetScale = 0.96f) + fadeOut(tween(d / 2)))
+    }
+}

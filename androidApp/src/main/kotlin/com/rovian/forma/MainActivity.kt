@@ -1,12 +1,204 @@
 package com.rovian.forma
 
+import android.app.Activity
+import android.app.Application
+import android.appwidget.AppWidgetManager
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.content.Intent
+import android.database.Cursor
+import android.database.MatrixCursor
+import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
+import android.speech.RecognizerIntent
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.asImageBitmap
+import com.rovian.forma.state.FormaStore
+import com.rovian.forma.ui.FormaApp
+import com.rovian.forma.ui.FormaNav
+import com.rovian.forma.ui.IntelMode
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent { FormaApp() }
+/** Process-wide state, so Rovian survives Activity recreation (rotation, theme changes). */
+class FormaApplication : Application() {
+    lateinit var platform: AndroidPlatform
+    lateinit var store: FormaStore
+    val nav = FormaNav()
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    override fun onCreate() {
+        super.onCreate()
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            // Remember the crash so the next launch offers a recovery screen (and a way back to One UI).
+            try { getSharedPreferences("forma-crash", MODE_PRIVATE).edit().putLong("crashedAt", System.currentTimeMillis()).commit() } catch (_: Throwable) {}
+            previous?.uncaughtException(t, e)
+        }
+        platform = AndroidPlatform(this)
+        store = FormaStore(platform, scope) { System.currentTimeMillis() }
     }
+}
+
+class MainActivity : ComponentActivity(), ActivityHost {
+    private val app get() = application as FormaApplication
+    private var recovery by mutableStateOf(false)
+
+    private var onImage: ((Uri?) -> Unit)? = null
+    private var onVoice: ((String) -> Unit)? = null
+    private var onPermission: ((Boolean) -> Unit)? = null
+    private var onWidget: ((Boolean) -> Unit)? = null
+    private var pendingWidgetId = -1
+
+    private val imagePicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> onImage?.invoke(uri); onImage = null }
+    private val voiceLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val text = r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        if (r.resultCode == Activity.RESULT_OK && text != null) onVoice?.invoke(text)
+        onVoice = null
+    }
+    private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> onPermission?.invoke(ok); onPermission = null; app.platform.onResume() }
+    private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { app.platform.onResume() }
+    private val widgetPick = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        if (r.resultCode == Activity.RESULT_OK) {
+            val info = AppWidgetManager.getInstance(this).getAppWidgetInfo(pendingWidgetId)
+            if (info?.configure != null) {
+                try {
+                    widgetConfigure.launch(Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE).setComponent(info.configure)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, pendingWidgetId))
+                    return@registerForActivityResult
+                } catch (_: Throwable) {}
+            }
+            onWidget?.invoke(true)
+        } else onWidget?.invoke(false)
+        onWidget = null
+    }
+    private val widgetConfigure = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        onWidget?.invoke(r.resultCode == Activity.RESULT_OK); onWidget = null
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
+        super.onCreate(savedInstanceState)
+        window.setBackgroundDrawableResource(android.R.color.transparent)
+        app.platform.host = this
+        val crashPrefs = getSharedPreferences("forma-crash", MODE_PRIVATE)
+        val crashedAt = crashPrefs.getLong("crashedAt", 0L)
+        recovery = crashedAt > 0 && System.currentTimeMillis() - crashedAt < 10 * 60_000L
+        crashPrefs.edit().remove("crashedAt").apply()
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (!app.nav.back() && !isDefaultHome()) { isEnabled = false; onBackPressedDispatcher.onBackPressed(); isEnabled = true }
+            }
+        })
+        handleIntent(intent, fresh = true)
+        setContent { FormaApp(app.store, app.nav, recovery) { recovery = false } }
+    }
+
+    private fun isDefaultHome() = app.platform.isDefaultHome() == true
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent, fresh = false)
+    }
+
+    private fun handleIntent(intent: Intent?, fresh: Boolean) {
+        intent ?: return
+        when {
+            intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME) -> if (!fresh) app.nav.home()
+            intent.action == Intent.ACTION_SEND && intent.type?.startsWith("image/") == true -> {
+                val uri = if (android.os.Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                if (uri != null) app.scope.launch {
+                    val bmp = withContext(Dispatchers.IO) { app.platform.decode(uri, 1600) }
+                    app.nav.openIntelligence(IntelMode.LOOKUP, image = bmp?.asImageBitmap())
+                }
+            }
+            intent.action == Intent.ACTION_SEND -> {
+                val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
+                val mode = if (Regex("https?://").containsMatchIn(text) || text.length > 400) IntelMode.SUMMARY else IntelMode.WRITE
+                app.nav.openIntelligence(mode, text)
+            }
+            intent.action == Intent.ACTION_PROCESS_TEXT -> {
+                val text = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString() ?: return
+                app.nav.openIntelligence(IntelMode.WRITE, text)
+            }
+        }
+    }
+
+    override fun onStart() { super.onStart(); try { app.platform.widgetHost.startListening() } catch (_: Throwable) {} }
+    override fun onStop() { super.onStop(); try { app.platform.widgetHost.stopListening() } catch (_: Throwable) {} }
+    override fun onResume() { super.onResume(); app.platform.onResume(); app.store.wakeUp() }
+    override fun onDestroy() { if (app.platform.host === this) app.platform.host = null; super.onDestroy() }
+
+    // ---- ActivityHost ---------------------------------------------------------------------
+
+    override fun pickImage(onPicked: (Uri?) -> Unit) {
+        onImage = onPicked
+        imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
+
+    override fun voice(onResult: (String) -> Unit) {
+        onVoice = onResult
+        try {
+            voiceLauncher.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_PROMPT, "Ask Nebula"))
+        } catch (_: Throwable) { onVoice = null }
+    }
+
+    override fun requestRuntime(permission: String, onResult: (Boolean) -> Unit) {
+        onPermission = onResult
+        permissionLauncher.launch(permission)
+    }
+
+    override fun requestRole(intent: Intent) {
+        try { roleLauncher.launch(intent) } catch (_: Throwable) { app.platform.openHomeSettings() }
+    }
+
+    override fun pickWidget(appWidgetId: Int, onDone: (Boolean) -> Unit) {
+        pendingWidgetId = appWidgetId
+        onWidget = onDone
+        try {
+            widgetPick.launch(Intent(AppWidgetManager.ACTION_APPWIDGET_PICK).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId))
+        } catch (_: Throwable) { onWidget = null; onDone(false) }
+    }
+
+    override fun start(intent: Intent) {
+        startActivity(intent)
+    }
+}
+
+/**
+ * EXO theme contract: Rovian apps that hold com.rovian.exo.permission.READ_THEME can read the
+ * current theme tokens as JSON (one row, column "json"), versioned so apps ignore what they
+ * don't understand.
+ */
+class ThemeProvider : ContentProvider() {
+    companion object { val URI: Uri = Uri.parse("content://com.rovian.forma.exo.theme/current") }
+    override fun onCreate() = true
+    override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?): Cursor {
+        val json = try { File(context!!.filesDir, "exo-theme.json").readText() } catch (_: Throwable) { "{}" }
+        return MatrixCursor(arrayOf("version", "json")).apply { addRow(arrayOf<Any>(1, json)) }
+    }
+    override fun getType(uri: Uri) = "application/json"
+    override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+    override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?) = 0
+    override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = 0
 }
