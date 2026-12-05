@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import com.rovian.forma.design.BuiltInThemes
 import com.rovian.forma.design.Motion
 import com.rovian.forma.design.ThemeSpec
+import com.rovian.forma.design.resolve
+import com.rovian.forma.model.Look
 import com.rovian.forma.model.AppInfo
 import com.rovian.forma.model.AppPair
 import com.rovian.forma.model.ExportBundle
@@ -98,6 +100,18 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
     val allThemes: List<ThemeSpec> get() = BuiltInThemes.all + prefs.customThemes
     val theme: ThemeSpec get() = allThemes.firstOrNull { it.id == prefs.themeId } ?: BuiltInThemes.WarmWhite
 
+    /** Whether the phone (or Windows) is in dark mode; set by the UI, used by Follow the phone. */
+    var systemDark by mutableStateOf(false)
+
+    /** The theme as it is shown: the chosen theme in the person's Look (Spatial Glass light and dark). */
+    val activeTheme: ThemeSpec get() = theme.resolve(prefs.look, systemDark)
+
+    fun setLook(look: Look) {
+        if (look == prefs.look) return
+        updatePrefs { it.copy(look = look) }
+        publishTheme()
+    }
+
     fun applyTheme(id: String) {
         if (id == prefs.themeId) return
         updatePrefs { it.copy(previousThemeId = it.themeId, themeId = id) }
@@ -118,7 +132,7 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
     }
 
     fun publishTheme() {
-        try { platform.publishTheme(FormaJson.encodeToString(ThemeSpec.serializer(), theme)) } catch (_: Throwable) {}
+        try { platform.publishTheme(FormaJson.encodeToString(ThemeSpec.serializer(), activeTheme)) } catch (_: Throwable) {}
     }
 
     // ---- Icons --------------------------------------------------------------------------

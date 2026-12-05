@@ -1,5 +1,6 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.GlassRole
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -412,7 +413,7 @@ private fun LazyListScope.profilesPage(store: FormaStore) {
         GroupCard { SettingRow("Add starter profiles", "Spatial Glass, Minimal, Productivity, Gaming and Creative, based on your current layout", Icons.Rounded.AutoAwesome, onClick = { store.createPresetProfiles() }) }
     }
     items(store.profiles, key = { it.id }) { pr ->
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg()).padding(Space.s4), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), GlassRole.SOLID).padding(Space.s4), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 T(pr.name, TypeScale.headline)
                 Muted("${store.allThemes.firstOrNull { it.id == pr.themeId }?.name ?: "Theme"} · ${pr.iconAppearance?.label ?: "Theme icons"} · ${pr.layout.pages.size} pages", TypeScale.caption)

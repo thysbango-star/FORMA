@@ -1,5 +1,6 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.GlassRole
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -172,12 +173,11 @@ fun Modifier.fadeTrailingEdge(show: Boolean, width: Dp = 28.dp): Modifier =
 @Composable
 fun GlassPanel(
     modifier: Modifier = Modifier,
-    material: MaterialKind? = null,
+    role: GlassRole = GlassRole.SECONDARY,
     padding: Dp = Space.s4,
-    strength: Float = 1f,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.glass(shapeLg(), material, strength).padding(padding), content = content)
+    Column(modifier.glass(shapeLg(), role).padding(padding), content = content)
 }
 
 @Composable
@@ -196,7 +196,7 @@ fun PillButton(
 ) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(50)
-    val base = if (primary) Modifier.clip(shape).background(p.accent) else Modifier.glass(shape, strength = 1.2f)
+    val base = if (primary) Modifier.clip(shape).background(p.accent) else Modifier.glass(shape, GlassRole.SOLID)
     Row(
         modifier.pressable(enabled = enabled, onClick = onClick).then(base).heightIn(min = 44.dp)
             .padding(horizontal = Space.s4, vertical = Space.s2).graphicsLayer { alpha = if (enabled) 1f else 0.45f },
@@ -213,7 +213,7 @@ fun RoundIconButton(icon: ImageVector, contentDescription: String?, modifier: Mo
     val p = LocalPalette.current
     Box(
         modifier.size(size).pressable(focusShape = CircleShape, onClick = onClick)
-            .then(if (active) Modifier.clip(CircleShape).background(p.accent) else Modifier.glass(CircleShape)),
+            .then(if (active) Modifier.clip(CircleShape).background(p.accent) else Modifier.glass(CircleShape, GlassRole.SOLID)),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, contentDescription, tint = if (active) p.accentInk else p.ink, modifier = Modifier.size(size * 0.45f)) }
 }
@@ -414,7 +414,7 @@ fun Divider() {
 
 @Composable
 fun GroupCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().glass(shapeLg(), strength = 1.1f), content = content)
+    Column(modifier.fillMaxWidth().glass(shapeLg(), GlassRole.SOLID), content = content)
 }
 
 @Composable
@@ -480,7 +480,7 @@ fun RovianTextField(
 ) {
     val p = LocalPalette.current
     Row(
-        modifier.heightIn(min = 48.dp).glass(RoundedCornerShape(50), strength = 1.3f).padding(horizontal = Space.s4),
+        modifier.heightIn(min = 48.dp).glass(RoundedCornerShape(50), GlassRole.SOLID).padding(horizontal = Space.s4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) { Icon(leading, null, tint = p.inkMuted, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(Space.s2)) }

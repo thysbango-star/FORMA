@@ -1,5 +1,7 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.GlassRole
+import com.rovian.forma.design.asRole
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -58,7 +60,6 @@ import com.rovian.forma.design.TypeScale
 import com.rovian.forma.design.glass
 import com.rovian.forma.design.shapeXl
 import com.rovian.forma.model.HomeItem
-import com.rovian.forma.model.MaterialKind
 import com.rovian.forma.model.MediaAction
 import com.rovian.forma.model.PermissionKind
 import com.rovian.forma.model.WidgetKind
@@ -73,7 +74,8 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun WidgetView(store: FormaStore, nav: FormaNav, item: HomeItem.Widget, edit: Boolean) {
-    val material = item.material ?: store.theme.widgetMaterial
+    // Widgets sit straight on the wallpaper: Secondary glass, unless this widget was given its own material.
+    val material = item.material.asRole()
     when (item.kind) {
         WidgetKind.SPATIAL_CLOCK -> SpatialSlabClock(Modifier.fillMaxSize())
         WidgetKind.HOSTED -> Box(Modifier.fillMaxSize().clip(shapeXl())) {
@@ -86,12 +88,12 @@ fun WidgetView(store: FormaStore, nav: FormaNav, item: HomeItem.Widget, edit: Bo
 }
 
 @Composable
-fun WidgetFrame(material: MaterialKind, content: @Composable BoxScope.() -> Unit) {
+fun WidgetFrame(material: GlassRole = GlassRole.SECONDARY, content: @Composable BoxScope.() -> Unit) {
     Box(Modifier.fillMaxSize().glass(shapeXl(), material, elevation = 6.dp).padding(Space.s4), content = content)
 }
 
 @Composable
-private fun WidgetStack(store: FormaStore, nav: FormaNav, item: HomeItem.Widget, material: MaterialKind) {
+private fun WidgetStack(store: FormaStore, nav: FormaNav, item: HomeItem.Widget, material: GlassRole) {
     val kinds = item.stack.ifEmpty { listOf(WidgetKind.CLOCK) }
     val pager = rememberPagerState { kinds.size }
     val p = LocalPalette.current
@@ -324,7 +326,7 @@ private fun MusicWidget(store: FormaStore, nav: FormaNav) {
             }
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                 IconAction(Icons.Rounded.SkipPrevious, "Previous", glyph = 28.dp) { platform.mediaAction(MediaAction.PREVIOUS) }
-                Box(Modifier.size(42.dp).glass(CircleShape, MaterialKind.GLASS, strength = 2f, active = true).pressable { platform.mediaAction(MediaAction.PLAY_PAUSE) }, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(42.dp).glass(CircleShape, GlassRole.SOLID, active = true).pressable { platform.mediaAction(MediaAction.PLAY_PAUSE) }, contentAlignment = Alignment.Center) {
                     Icon(if (m.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Play or pause", tint = p.ink, modifier = Modifier.size(26.dp))
                 }
                 IconAction(Icons.Rounded.SkipNext, "Next", glyph = 28.dp) { platform.mediaAction(MediaAction.NEXT) }
@@ -462,7 +464,7 @@ fun WidgetPicker(store: FormaStore, nav: FormaNav, page: Int) {
                     Column(Modifier.pressable { store.addWidget(k, page); nav.back() }) {
                         Box(Modifier.fillMaxWidth().height(150.dp)) {
                             if (k == WidgetKind.SPATIAL_CLOCK) SpatialSlabClock(Modifier.fillMaxSize())
-                            else WidgetFrame(store.theme.widgetMaterial) { WidgetBody(store, nav, if (k == WidgetKind.STACK) WidgetKind.CALENDAR else k, 2, 2) }
+                            else WidgetFrame { WidgetBody(store, nav, if (k == WidgetKind.STACK) WidgetKind.CALENDAR else k, 2, 2) }
                         }
                         Row(Modifier.padding(Space.s2), verticalAlignment = Alignment.CenterVertically) {
                             T(k.label, TypeScale.callout, modifier = Modifier.weight(1f))

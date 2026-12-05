@@ -1,5 +1,6 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.GlassRole
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -196,7 +197,7 @@ private fun LargeTile(store: FormaStore, t: ControlTile, editing: Boolean, modif
     val click = tileAction(store, t, editing)
     Row(
         modifier.height(68.dp).pressable(onLongClick = { store.platform.toggleControl(t.id + ":settings") }, onClick = click)
-            .glass(shapeLg(), strength = if (on) 1.6f else 1.1f, active = on).padding(horizontal = Space.s3),
+            .glass(shapeLg(), GlassRole.PRIMARY, active = on).padding(horizontal = Space.s3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(40.dp).clip(CircleShape).background(if (on) p.ink else p.surface2), contentAlignment = Alignment.Center) {
@@ -220,7 +221,7 @@ private fun SmallTile(store: FormaStore, t: ControlTile, editing: Boolean, modif
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(1f).pressable(onLongClick = { store.platform.toggleControl(t.id + ":settings") }, onClick = click)
-                .then(if (on) Modifier.clip(CircleShape).background(p.ink) else Modifier.glass(CircleShape, strength = 1.4f)),
+                .then(if (on) Modifier.clip(CircleShape).background(p.ink) else Modifier.glass(CircleShape, GlassRole.PRIMARY)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(controlIcon(t.id), t.label, tint = if (on) p.surface else p.ink.copy(alpha = if (t.kind == ControlKind.UNAVAILABLE) 0.35f else 1f), modifier = Modifier.size(22.dp))
@@ -264,7 +265,7 @@ private fun stateText(t: ControlTile) = when (t.kind) {
 private fun LevelSlider(store: FormaStore, t: ControlTile, icon: androidx.compose.ui.graphics.vector.ImageVector) {
     val p = LocalPalette.current
     var v by remember(t.level) { mutableStateOf(t.level ?: 0.5f) }
-    Row(Modifier.fillMaxWidth().padding(bottom = Space.s3).heightIn(min = 56.dp).glass(RoundedCornerShape(50), strength = 1.2f).padding(horizontal = Space.s4),
+    Row(Modifier.fillMaxWidth().padding(bottom = Space.s3).heightIn(min = 56.dp).glass(RoundedCornerShape(50), GlassRole.PRIMARY).padding(horizontal = Space.s4),
         verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, tint = p.ink, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(Space.s3))
@@ -279,14 +280,14 @@ private fun MediaCard(store: FormaStore) {
     val platform = store.platform
     val media by platform.media.collectAsState()
     val m = media ?: return
-    Row(Modifier.fillMaxWidth().padding(bottom = Space.s3).glass(shapeXl(), strength = 1.3f).padding(Space.s4), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(bottom = Space.s3).glass(shapeXl(), GlassRole.PRIMARY).padding(Space.s4), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).pressable { platform.mediaAction(MediaAction.OPEN) }) {
             Muted(m.app, TypeScale.caption)
             T(m.title, TypeScale.headline, maxLines = 1)
             Muted(m.artist, TypeScale.callout, maxLines = 1)
         }
         IconAction(Icons.Rounded.SkipPrevious, "Previous", glyph = 30.dp) { platform.mediaAction(MediaAction.PREVIOUS) }
-        Box(Modifier.size(48.dp).glass(CircleShape, strength = 2f, active = true).pressable { platform.mediaAction(MediaAction.PLAY_PAUSE) }, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(48.dp).glass(CircleShape, GlassRole.SOLID, active = true).pressable { platform.mediaAction(MediaAction.PLAY_PAUSE) }, contentAlignment = Alignment.Center) {
             Icon(if (m.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Play or pause", tint = p.ink, modifier = Modifier.size(28.dp))
         }
         IconAction(Icons.Rounded.SkipNext, "Next", glyph = 30.dp) { platform.mediaAction(MediaAction.NEXT) }
@@ -383,7 +384,7 @@ private fun NotificationGroup(store: FormaStore, group: List<FormaNotification>,
     val first = group.maxBy { it.time }
     val p = LocalPalette.current
     Column(Modifier.fillMaxWidth().padding(bottom = Space.s3).animateContentSize()) {
-        Column(Modifier.fillMaxWidth().glass(shapeLg(), strength = 1.3f).pressable(scaleDown = 0.98f) { open = !open }.padding(Space.s4)) {
+        Column(Modifier.fillMaxWidth().glass(shapeLg(), GlassRole.PRIMARY).pressable(scaleDown = 0.98f) { open = !open }.padding(Space.s4)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 T(first.appLabel, TypeScale.caption.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f))
                 Badge("${group.size}")
@@ -423,7 +424,7 @@ private fun NotificationCard(store: FormaStore, n: FormaNotification, inGroup: B
     val replies by produceState(emptyList<String>(), n.key, canReply) {
         value = if (canReply && n.conversation) try { platform.smartReplies(listOf(n.text)) } catch (_: Throwable) { emptyList() } else emptyList()
     }
-    Column(Modifier.fillMaxWidth().padding(bottom = if (inGroup) 0.dp else Space.s3).glass(shapeLg(), strength = 1.3f)
+    Column(Modifier.fillMaxWidth().padding(bottom = if (inGroup) 0.dp else Space.s3).glass(shapeLg(), GlassRole.PRIMARY)
         .pressable(scaleDown = 0.98f, onLongClick = { replying = !replying }) { platform.openNotification(n.key) }.padding(Space.s4)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             store.platform.apps.value.firstOrNull { it.packageName == n.packageName }?.let { a ->

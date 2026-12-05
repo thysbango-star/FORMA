@@ -66,7 +66,7 @@ import com.rovian.forma.design.glass
 import com.rovian.forma.design.shapeXl
 import com.rovian.forma.model.CalendarEvent
 import com.rovian.forma.model.ClockStyle
-import com.rovian.forma.model.MaterialKind
+import com.rovian.forma.design.GlassRole
 import com.rovian.forma.model.MediaAction
 import com.rovian.forma.model.PermissionKind
 import com.rovian.forma.state.FormaStore
@@ -270,7 +270,7 @@ fun PromptBar(
                 drawRoundRect(brush, cornerRadius = CornerRadius(r), style = Stroke(width = 2.2f.dp.toPx()), alpha = 0.55f + 0.35f * (1f - s))
                 drawRoundRect(brush, cornerRadius = CornerRadius(r), style = Stroke(width = 7.dp.toPx()), alpha = 0.10f + 0.12f * (1f - s))
             }
-            .glass(RoundedCornerShape(50), MaterialKind.DEEP)
+            .glass(RoundedCornerShape(50), GlassRole.SPATIAL)
             .pressable(scaleDown = 0.98f, onClick = onClick)
             .padding(start = Space.s4, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -338,7 +338,7 @@ fun SpatialSlabClock(modifier: Modifier = Modifier, slabHeight: Dp = 0.dp) {
         val digits = (h.value * 0.95f).roundToInt()
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(two(now.hour), two(now.minute)).forEach { part ->
-                Box(Modifier.fillMaxWidth().height(h).glass(shapeXl(), MaterialKind.CRYSTAL, strength = 1.2f), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().height(h).glass(shapeXl(), GlassRole.SECONDARY), contentAlignment = Alignment.Center) {
                     T(part, TypeScale.display.copy(fontSize = digits.sp, lineHeight = digits.sp, fontWeight = FontWeight.Light,
                         letterSpacing = (-0.02).sp * digits / 10), p.ink, maxLines = 1)
                 }

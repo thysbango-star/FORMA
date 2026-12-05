@@ -35,6 +35,12 @@ enum class MaterialKind(val label: String) {
     FROST("Frost"), POLISHED("Polished"), DEEP("Deep glass"), SOLID("Solid"),
 }
 
+/** Which look a theme shows in. Native keeps the theme as designed; the others derive its partner look. */
+@Serializable
+enum class Look(val label: String) {
+    NATIVE("As designed"), LIGHT("Light"), DARK("Dark"), SYSTEM("Follow the phone"),
+}
+
 @Serializable
 enum class RenderProfile(val label: String, val blurb: String) {
     FULL_SPATIAL("Full Spatial", "Animated light, parallax and dimensional icons. For high-performance devices."),
@@ -144,6 +150,7 @@ data class Prefs(
     val themeId: String = "warm-white",
     val previousThemeId: String? = null,
     val customThemes: List<com.rovian.forma.design.ThemeSpec> = emptyList(),
+    val look: Look = Look.NATIVE,
     val iconAppearance: IconAppearance? = null,      // null = follow theme
     val iconOverrides: Map<String, IconAppearance> = emptyMap(),
     val iconSize: Float = 1f,

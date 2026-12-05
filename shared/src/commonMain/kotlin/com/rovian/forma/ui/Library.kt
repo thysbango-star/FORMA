@@ -1,5 +1,6 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.GlassRole
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -210,7 +211,7 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
         }
         AnimatedVisibility(a != null, modifier = Modifier.align(Alignment.Center), enter = scaleIn(Motion.land(), 0.85f) + fadeIn(), exit = scaleOut(targetScale = 0.9f) + fadeOut()) {
             val app = a ?: return@AnimatedVisibility
-            Column(Modifier.padding(Space.s6).widthIn(max = 360.dp).fillMaxWidth().glass(shapeLg(), MaterialKind.DEEP, elevation = 16.dp).padding(vertical = Space.s2)
+            Column(Modifier.padding(Space.s6).widthIn(max = 360.dp).fillMaxWidth().glass(shapeLg(), GlassRole.SPATIAL).padding(vertical = Space.s2)
                 .verticalScroll(rememberScrollState())) {
                 Row(Modifier.padding(Space.s4), verticalAlignment = Alignment.CenterVertically) {
                     AppIcon(app, store.appearanceFor(app.key), 44.dp)

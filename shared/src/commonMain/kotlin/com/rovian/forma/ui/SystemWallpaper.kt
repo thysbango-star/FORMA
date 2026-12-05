@@ -38,13 +38,14 @@ fun SystemWallpaperSync(store: FormaStore, images: WallpaperImages, screen: IntS
     val platform = store.platform
     if (!platform.canSetSystemWallpaper || !store.prefs.syncSystemWallpaper || !store.prefs.onboarded) return
     val spec = store.prefs.wallpaper
-    val themeId = store.prefs.themeId
+    val active = store.activeTheme
+    val themeId = active.id + if (active.dark) ":dark" else ":light"
     val photo = images.photo
     val key = wallpaperKey(themeId, spec, images.sample, screen)
     LaunchedEffect(key) {
         if (screen.width <= 0 || screen.height <= 0 || key == store.prefs.systemWallpaperKey) return@LaunchedEffect
         delay(1500) // let sliders and quick theme browsing settle first
-        val target = store.theme.palette()
+        val target = active.palette()
         val ok = withContext(Dispatchers.Default) {
             try {
                 val usePhoto = spec.kind != WallpaperKind.THEME && photo != null

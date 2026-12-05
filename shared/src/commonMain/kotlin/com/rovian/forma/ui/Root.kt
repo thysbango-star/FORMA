@@ -1,5 +1,7 @@
 package com.rovian.forma.ui
 
+import kotlin.math.roundToInt
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
@@ -37,7 +39,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
-import com.rovian.forma.design.BackdropSample
+import com.rovian.forma.design.makeBackdropSample
 import com.rovian.forma.design.Effects
 import com.rovian.forma.design.LocalBackdropSample
 import com.rovian.forma.design.LocalEffects
@@ -116,7 +118,10 @@ fun effectsFor(prefs: Prefs, systemReduced: Boolean): Effects {
 /** Provides theme, effects and platform to everything below. */
 @Composable
 fun FormaTheme(store: FormaStore, content: @Composable () -> Unit) {
-    val target = store.theme.palette()
+    val systemDark = isSystemInDarkTheme()
+    LaunchedEffect(systemDark) { store.systemDark = systemDark }
+    val active = store.activeTheme
+    val target = remember(active) { active.palette() }
     val p = animatedPalette(target)
     val fx = effectsFor(store.prefs, store.platform.systemReducedMotion())
     val iconStyle = IconStyle(store.prefs.iconDepth, store.prefs.iconReflection, store.prefs.iconTint?.let { Color(it.toInt()) })
@@ -147,8 +152,19 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
             if (fx.parallax || fx.spatialIcons) store.platform.tilt() else flowOf(Offset.Zero)
         }
         val tilt = tiltFlow.collectAsState(Offset.Zero)
-        val sample = images.sample?.takeIf { store.prefs.wallpaper.kind != WallpaperKind.THEME && rootSize.width > 0 }
-            ?.let { BackdropSample(it, rootSize) }
+        // Glass reads a small softened copy of whatever is behind it: the photo, or the theme's own light.
+        val photoSample = images.sample?.takeIf { store.prefs.wallpaper.kind != WallpaperKind.THEME }
+        val active = store.activeTheme
+        val sample = remember(photoSample, active, rootSize) {
+            when {
+                rootSize.width <= 0 || rootSize.height <= 0 -> null
+                photoSample != null -> makeBackdropSample(photoSample, rootSize, photo = true)
+                else -> try {
+                    val h = (48f * rootSize.height / rootSize.width).roundToInt().coerceIn(24, 240)
+                    makeBackdropSample(renderWallpaper(active.palette(), null, 0f, IntSize(48, h)), rootSize, photo = false)
+                } catch (_: Throwable) { null }
+            }
+        }
         SystemWallpaperSync(store, images, rootSize)
         CompositionLocalProvider(LocalTilt provides tilt, LocalBackdropSample provides sample) {
             Box(Modifier.fillMaxSize().background(LocalPalette.current.surface).onSizeChanged { rootSize = it }) {

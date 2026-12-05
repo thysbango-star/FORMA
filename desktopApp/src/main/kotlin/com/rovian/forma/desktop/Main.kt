@@ -81,6 +81,8 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
             ImageIO.write(img, "png", File(dir, "$name.png"))
         } catch (e: Throwable) { File(dir, "$name.error.txt").writeText(e.toString()) }
     }
+    // Spatial Glass contrast report for every theme in both looks; CI fails on any FAIL line.
+    try { File(dir, "contrast.txt").writeText(com.rovian.forma.design.glassReport()) } catch (e: Throwable) { File(dir, "contrast.error.txt").writeText(e.toString()) }
     store.updatePrefs { Prefs() }
     store.resetLayout()
     shot("00-onboarding-hello", 3500)
@@ -116,5 +118,15 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
         nav.push(Route.Centre(CentreTab.UNIFIED)); shot("theme-${(i + 1).toString().padStart(2, '0')}-${t.id}-centre", 2200)
         nav.home()
     }
+    // ...and each theme in its other look (derived light or dark).
+    com.rovian.forma.design.BuiltInThemes.all.forEachIndexed { i, t ->
+        val look = if (t.dark) com.rovian.forma.model.Look.LIGHT else com.rovian.forma.model.Look.DARK
+        store.setLook(look); store.applyTheme(t.id); nav.home()
+        val tag = "glass-${(i + 1).toString().padStart(2, '0')}-${t.id}-${look.name.lowercase()}"
+        shot("$tag-home", 3200)
+        nav.push(Route.Centre(CentreTab.UNIFIED)); shot("$tag-centre", 2200)
+        nav.home()
+    }
+    store.setLook(com.rovian.forma.model.Look.NATIVE)
     store.applyTheme("warm-white")
 }

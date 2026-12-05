@@ -1,5 +1,8 @@
 package com.rovian.forma.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import com.rovian.forma.design.GlassRole
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -75,7 +78,7 @@ fun Onboarding(store: FormaStore, images: WallpaperImages) {
         Wallpaper(store, images, p, LocalEffects.current)
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars).padding(Space.s5)) {
             if (step > 0) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                repeat(steps - 1) { i -> Box(Modifier.weight(1f).height(4.dp).glass(CircleShape, active = i < step, strength = if (i < step) 4f else 1f)) }
+                repeat(steps - 1) { i -> Box(Modifier.weight(1f).height(4.dp).then(if (i < step) Modifier.clip(CircleShape).background(LocalPalette.current.ink) else Modifier.glass(CircleShape, GlassRole.SOLID))) }
             }
             AnimatedContent(step, Modifier.weight(1f), transitionSpec = {
                 (fadeIn(tween(320)) + scaleIn(Motion.rise(), initialScale = 0.94f)) togetherWith fadeOut(tween(160))

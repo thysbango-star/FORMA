@@ -53,6 +53,11 @@ data class ThemeSpec(
     val dockTiles: Boolean = false,   // dock = a row of tiles (no shelf)
     val horizon: Boolean = false,     // warm-white horizon wallpaper with a small figure
     val tileShadow: Boolean = false,
+    // Spatial Glass (v4): the theme's key (glass tint and temperature), glow (dark rim) and second light.
+    // 0 = derive from accent, highlight and lights.
+    val glassKey: Long = 0L,
+    val glassGlow: Long = 0L,
+    val glassSecond: Long = 0L,
 )
 
 @Immutable
@@ -80,6 +85,7 @@ data class Palette(
     val dockTiles: Boolean = false,
     val horizon: Boolean = false,
     val tileShadow: Boolean = false,
+    val glass: GlassTokens = GlassTokens.Default,
 )
 
 private fun c(v: Long) = Color(v.toInt())
@@ -94,6 +100,7 @@ fun ThemeSpec.palette() = Palette(
     widgetMaterial = widgetMaterial, corner = cornerScale, glow = glow?.let(::c), wave = wave, spec = this,
     surface2 = if (surface2 != 0L) c(surface2) else if (dark) lerpColor(c(surface), Color.White, 0.08f) else lerpColor(c(surface), Color.Black, 0.04f),
     iconTiles = iconTiles, dockTiles = dockTiles, horizon = horizon, tileShadow = tileShadow,
+    glass = deriveGlass(this, background.map(::c), c(ink)),
 )
 
 val LocalPalette = compositionLocalOf { BuiltInThemes.WarmWhite.palette() }
@@ -108,11 +115,8 @@ fun contrast(a: Color, b: Color): Float {
  * Ink for large text on a glass widget: the theme's ink, unless the light part of the wallpaper
  * behind the tile makes it unreadable, then the theme's deep surface colour instead.
  */
-fun Palette.widgetInk(topLeft: Boolean = true): Color {
-    if (iconTiles) return ink
-    val behind = lerpColor(if (topLeft) bg.first() else bg[bg.size / 2], glassTint, glassAlpha)
-    return if (contrast(ink, behind) >= 3f) ink else if (contrast(surface, behind) > contrast(ink, behind)) surface else ink
-}
+@Suppress("UNUSED_PARAMETER")
+fun Palette.widgetInk(topLeft: Boolean = true): Color = ink  // Spatial Glass raises opacity until ink reads on every stop
 
 /** Animated palette: a theme change cross-fades every role instead of swapping in one frame. */
 @Composable
@@ -132,13 +136,14 @@ fun animatedPalette(target: Palette): Palette {
     val hi by animateColorAsState(target.highlight, spec)
     val surface by animateColorAsState(target.surface, spec)
     val tint by animateColorAsState(target.glassTint, spec)
+    val glassTint by animateColorAsState(target.glass.tint, spec)
     val ga by animateFloatAsState(target.glassAlpha, tween(650))
     val ba by animateFloatAsState(target.borderAlpha, tween(650))
     val corner by animateFloatAsState(target.corner, tween(450))
     return target.copy(
         bg = listOf(b0, b1, b2, b3), lights = listOf(l0, l1, l2, l3), ink = ink, inkMuted = muted,
         accent = accent, accentInk = accentInk, highlight = hi, surface = surface, glassTint = tint,
-        glassAlpha = ga, borderAlpha = ba, corner = corner,
+        glassAlpha = ga, borderAlpha = ba, corner = corner, glass = target.glass.copy(tint = glassTint),
     )
 }
 
@@ -155,6 +160,7 @@ object BuiltInThemes {
         highlight = 0xFF1769FF, surface = 0xFFFFFFFF, surface2 = 0xFFF1F0EC, glassTint = 0xFFFFFFFF,
         glassAlpha = 0.86f, borderAlpha = 0.9f, material = MaterialKind.MATTE, widgetMaterial = MaterialKind.SOLID,
         iconAppearance = IconAppearance.MONO, cornerScale = 1f,
+        glassKey = 0xFFD9D4C8, glassGlow = 0xFFFFFFFF, glassSecond = 0L,
     )
     /** The same composition at night: graphite tiles, light glyphs. */
     val Graphite = WarmWhite.copy(
@@ -166,6 +172,7 @@ object BuiltInThemes {
         ink = 0xFFF2F2F0, inkMuted = 0xB3F2F2F0, accent = 0xFF4C8DFF, accentInk = 0xFFFFFFFF,
         highlight = 0xFF4C8DFF, surface = 0xFF232428, surface2 = 0xFF2C2D32, glassTint = 0xFF2A2B2F,
         glassAlpha = 0.9f, borderAlpha = 0.18f,
+        glassKey = 0xFF3A3B40, glassGlow = 0xFFC9CCD3, glassSecond = 0L,
     )
     val Rovian = ThemeSpec(
         id = "rovian", name = "Rovian Spatial", category = "Spatial",
@@ -176,6 +183,7 @@ object BuiltInThemes {
         ink = 0xFFF5F7FA, inkMuted = 0x99F5F7FA, accent = 0xFF1769FF, accentInk = 0xFFF5F7FA,
         highlight = 0xFFA8C7FF, surface = 0xFF080B12, glassTint = 0xFFFFFFFF,
         iconAppearance = IconAppearance.GLASS,
+        glassKey = 0xFF1769FF, glassGlow = 0xFFA8C7FF, glassSecond = 0xFF935ABC,
     )
     val RovianLight = Rovian.copy(
         id = "rovian-light", name = "Rovian Arctic", category = "Light",
@@ -186,6 +194,7 @@ object BuiltInThemes {
         ink = 0xFF080B12, inkMuted = 0x99080B12, accent = 0xFF1769FF, accentInk = 0xFFF5F7FA,
         highlight = 0xFF1769FF, surface = 0xFFF5F7FA, glassTint = 0xFFFFFFFF, glassAlpha = 0.55f, borderAlpha = 0.7f,
         material = MaterialKind.FROST, widgetMaterial = MaterialKind.FROST,
+        glassKey = 0xFFA8C7FF, glassGlow = 0xFF1769FF, glassSecond = 0xFFD7C3F0,
     )
     val OceanDepths = ThemeSpec(
         id = "ocean-depths", name = "Ocean Depths", category = "Natural",
@@ -196,6 +205,7 @@ object BuiltInThemes {
         ink = 0xFFD7F9EE, inkMuted = 0xA6D7F9EE, accent = 0xFF36D9C6, accentInk = 0xFF062A4A,
         highlight = 0xFFD7F9EE, surface = 0xFF062A4A, glassTint = 0xFFD7F9EE, glassAlpha = 0.16f,
         material = MaterialKind.CRYSTAL, widgetMaterial = MaterialKind.CRYSTAL, iconAppearance = IconAppearance.GLASS,
+        glassKey = 0xFF36D9C6, glassGlow = 0xFFD7F9EE, glassSecond = 0xFF0D7F7B,
     )
     val IvoryTaupe = ThemeSpec(
         id = "ivory-taupe", name = "Ivory Taupe", category = "Minimal",
@@ -207,6 +217,7 @@ object BuiltInThemes {
         highlight = 0xFFA89A8C, surface = 0xFFFAF6EC, glassTint = 0xFFFAF6EC, glassAlpha = 0.6f, borderAlpha = 0.6f,
         material = MaterialKind.MATTE, widgetMaterial = MaterialKind.MATTE, iconAppearance = IconAppearance.TINTED,
         cornerScale = 0.85f,
+        glassKey = 0xFFA89A8C, glassGlow = 0xFFFAF6EC, glassSecond = 0xFFE6D8C8,
     )
     val ArcticBloom = ThemeSpec(
         id = "arctic-bloom", name = "Arctic Bloom", category = "Colourful",
@@ -217,6 +228,7 @@ object BuiltInThemes {
         ink = 0xFF29275A, inkMuted = 0xA629275A, accent = 0xFF2861FF, accentInk = 0xFFFFFFFF,
         highlight = 0xFF2861FF, surface = 0xFFE6FBFF, glassTint = 0xFFFFFFFF, glassAlpha = 0.45f, borderAlpha = 0.7f,
         material = MaterialKind.FROST, widgetMaterial = MaterialKind.FROST, iconAppearance = IconAppearance.GLASS,
+        glassKey = 0xFF7EE6FF, glassGlow = 0xFF2861FF, glassSecond = 0xFFC9A6FF,
     )
     val TerracottaDusk = ThemeSpec(
         id = "terracotta-dusk", name = "Terracotta Dusk", category = "Cinematic",
@@ -227,6 +239,7 @@ object BuiltInThemes {
         ink = 0xFFFFE6D9, inkMuted = 0xB3FFE6D9, accent = 0xFFFF8A6B, accentInk = 0xFF3A1730,
         highlight = 0xFFFFE6D9, surface = 0xFF5B2E56, glassTint = 0xFFFFE6D9, glassAlpha = 0.18f,
         material = MaterialKind.POLISHED, widgetMaterial = MaterialKind.GLASS, iconAppearance = IconAppearance.ORIGINAL,
+        glassKey = 0xFFFF8A6B, glassGlow = 0xFFFFE6D9, glassSecond = 0xFF5B2E56,
     )
     val AuroraBlend = ThemeSpec(
         id = "aurora-blend", name = "Aurora Blend", category = "Light",
@@ -238,6 +251,7 @@ object BuiltInThemes {
         highlight = 0xFF8EB7FF, surface = 0xFFFFE3E8, glassTint = 0xFFFFFFFF, glassAlpha = 0.5f, borderAlpha = 0.75f,
         material = MaterialKind.FROST, widgetMaterial = MaterialKind.FROST, iconAppearance = IconAppearance.TINTED,
         cornerScale = 1.1f,
+        glassKey = 0xFFC6B8FF, glassGlow = 0xFF8EB7FF, glassSecond = 0xFFFFE3E8,
     )
     val SunsetDrift = ThemeSpec(
         id = "sunset-drift", name = "Sunset Drift", category = "Cinematic",
@@ -248,6 +262,7 @@ object BuiltInThemes {
         ink = 0xFFFFF1E4, inkMuted = 0xB3FFF1E4, accent = 0xFFE76A3C, accentInk = 0xFFFFF1E4,
         highlight = 0xFFFFD8B4, surface = 0xFF4B2145, glassTint = 0xFFFFE9D6, glassAlpha = 0.18f,
         material = MaterialKind.GLASS, widgetMaterial = MaterialKind.DEEP, iconAppearance = IconAppearance.GLASS,
+        glassKey = 0xFFE76A3C, glassGlow = 0xFFFFD8B4, glassSecond = 0xFFC0809B,
     )
     val Ember = ThemeSpec(
         id = "ember", name = "Ember Signal", category = "Futuristic",
@@ -259,6 +274,7 @@ object BuiltInThemes {
         highlight = 0xFFFFC23F, surface = 0xFF000000, glassTint = 0xFFFFFFFF, glassAlpha = 0.07f, borderAlpha = 0.28f,
         material = MaterialKind.POLISHED, widgetMaterial = MaterialKind.POLISHED, iconAppearance = IconAppearance.DARK,
         glow = 0xFFFF7A1A, cornerScale = 0.9f,
+        glassKey = 0xFFFF7A1A, glassGlow = 0xFFFFC23F, glassSecond = 0xFFE8321E,
     )
     val VioletSlab = ThemeSpec(
         id = "violet-slab", name = "Violet Slab", category = "Glass",
@@ -270,6 +286,7 @@ object BuiltInThemes {
         highlight = 0xFFD9C2FF, surface = 0xFF3B1C8F, glassTint = 0xFFE9DDFF, glassAlpha = 0.2f, borderAlpha = 0.45f,
         material = MaterialKind.CRYSTAL, widgetMaterial = MaterialKind.CRYSTAL, iconAppearance = IconAppearance.SPATIAL,
         cornerScale = 1.15f,
+        glassKey = 0xFF6C3BE0, glassGlow = 0xFFD9C2FF, glassSecond = 0xFFF2A65A,
     )
 
     val all = listOf(WarmWhite, Graphite, Rovian, RovianLight, OceanDepths, VioletSlab, Ember, ArcticBloom, AuroraBlend, TerracottaDusk, SunsetDrift, IvoryTaupe)

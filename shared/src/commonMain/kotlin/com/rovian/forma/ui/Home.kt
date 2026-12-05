@@ -1,5 +1,8 @@
 package com.rovian.forma.ui
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import com.rovian.forma.design.GlassRole
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -305,7 +308,7 @@ private fun PageGrid(
 fun FolderIcon(store: FormaStore, folder: HomeItem.Folder, iconSize: Dp, index: Int, modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(iconSize).clearAndSetSemantics { contentDescription = "Folder, " + folder.name }
-            .glass(RoundedCornerShape(iconSize * 0.27f), strength = 1.3f).padding(iconSize * 0.12f)) {
+            .glass(RoundedCornerShape(iconSize * 0.27f), GlassRole.SECONDARY).padding(iconSize * 0.12f)) {
             val apps = folder.appKeys.take(4).mapNotNull { store.appByKey(it) }
             val mini = (iconSize - iconSize * 0.24f - 4.dp) / 2
             apps.forEachIndexed { i, a ->
@@ -323,13 +326,13 @@ fun FolderIcon(store: FormaStore, folder: HomeItem.Folder, iconSize: Dp, index: 
 fun SearchLabel(modifier: Modifier = Modifier, onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
-        modifier.clip(RoundedCornerShape(50)).background(p.surface.copy(alpha = if (p.dark) 0.6f else 0.72f))
-            .pressable(scaleDown = 0.95f, onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
+        modifier.glass(RoundedCornerShape(50), GlassRole.SPATIAL)
+            .pressable(scaleDown = 0.95f, onClick = onClick).padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Rounded.Search, null, tint = p.inkMuted, modifier = Modifier.size(14.dp))
+        Icon(Icons.Rounded.Search, null, tint = p.ink, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(5.dp))
-        T("Search", TypeScale.caption.copy(fontWeight = FontWeight.Medium), p.inkMuted)
+        T("Search", TypeScale.caption.copy(fontWeight = FontWeight.Medium), p.ink)
     }
 }
 
@@ -350,9 +353,14 @@ private fun Dock(store: FormaStore, apps: List<AppInfo>, size: Dp, badges: Map<S
     if (apps.isEmpty()) return
     val p = LocalPalette.current
     // Tile themes need no shelf; glass themes get a shelf that hugs its icons, never a full-width pill.
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Row(
+    // Ambient glow: the theme's light pooling behind the dock shelf (never behind text).
+    val glow = p.glass.ambient.let { it.copy(alpha = (it.alpha * 2.2f).coerceAtMost(0.45f)) }
+    Box(Modifier.fillMaxWidth().then(if (p.dockTiles) Modifier else Modifier.drawBehind {
+        val c = Offset(size.width / 2f, size.height * 0.62f); val r = size.width * 0.55f
+        drawCircle(Brush.radialGradient(listOf(glow, Color.Transparent), c, r), r, c)
+    }), contentAlignment = Alignment.Center) { Row(
         Modifier.padding(horizontal = if (p.dockTiles) Space.s3 else Space.s4)
-            .then(if (p.dockTiles) Modifier.fillMaxWidth() else Modifier.glass(shapeXl(), store.theme.material, elevation = 8.dp))
+            .then(if (p.dockTiles) Modifier.fillMaxWidth() else Modifier.glass(shapeXl(), GlassRole.SPATIAL_ICONS))
             .padding(vertical = if (p.dockTiles) Space.s2 else Space.s3, horizontal = Space.s3),
         horizontalArrangement = if (p.dockTiles) Arrangement.SpaceEvenly else Arrangement.spacedBy(Space.s4),
         verticalAlignment = Alignment.CenterVertically,
@@ -372,7 +380,7 @@ private fun EditBar(store: FormaStore, nav: FormaNav, page: Int, moving: HomeIte
     val p = LocalPalette.current
     Column(Modifier.fillMaxWidth().padding(horizontal = Space.s4, vertical = Space.s2)) {
         if (moving != null) {
-            Row(Modifier.fillMaxWidth().glass(shapeLg()).padding(Space.s3), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().glass(shapeLg(), GlassRole.SPATIAL).padding(Space.s3), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.OpenWith, null, tint = p.ink)
                 Spacer(Modifier.width(Space.s2))
                 T("Tap an empty space to place it. Tap an app to make a folder.", TypeScale.callout, modifier = Modifier.weight(1f))
@@ -400,7 +408,7 @@ private fun ItemMenu(
 ) {
     val p = LocalPalette.current
     val platform = store.platform
-    Column(Modifier.widthIn(max = 360.dp).fillMaxWidth().glass(shapeLg(), MaterialKind.DEEP, elevation = 16.dp).padding(vertical = Space.s2)
+    Column(Modifier.widthIn(max = 360.dp).fillMaxWidth().glass(shapeLg(), GlassRole.SPATIAL).padding(vertical = Space.s2)
         .verticalScroll(rememberScrollState())) {
         fun close(block: () -> Unit) { onDismiss(); block() }
         if (app != null) {
@@ -430,8 +438,9 @@ private fun ItemMenu(
                 }
                 Muted("Material", TypeScale.caption, modifier = Modifier.padding(horizontal = Space.s4, vertical = Space.s1))
                 Row(Modifier.padding(horizontal = Space.s4)) {
-                    ChoiceChips(listOf<MaterialKind?>(null) + MaterialKind.entries.filter { it != MaterialKind.SOLID }, item.material,
-                        { it?.label?.removePrefix("Vibecode ") ?: "Theme" }) { store.setWidgetMaterial(item.id, it) }
+                    // Spatial Glass: a widget is Glass (Secondary), Frosted or Solid.
+                    ChoiceChips(listOf<MaterialKind?>(null, MaterialKind.FROST, MaterialKind.SOLID), item.material,
+                        { when (it) { null -> "Glass"; MaterialKind.SOLID -> "Solid"; else -> "Frosted" } }) { store.setWidgetMaterial(item.id, it) }
                 }
                 if (item.kind == WidgetKind.STACK) {
                     Muted("In this stack", TypeScale.caption, modifier = Modifier.padding(horizontal = Space.s4, vertical = Space.s1))
@@ -441,7 +450,7 @@ private fun ItemMenu(
                             Row { row.forEach { k ->
                                 val on = k in item.stack
                                 Box(Modifier.padding(4.dp).pressable { store.setStack(item.id, if (on) item.stack - k else item.stack + k) }
-                                    .then(if (on) Modifier.clip(RoundedCornerShape(50)).background(p.ink) else Modifier.glass(RoundedCornerShape(50)))
+                                    .then(if (on) Modifier.clip(RoundedCornerShape(50)).background(p.ink) else Modifier.glass(RoundedCornerShape(50), GlassRole.SOLID))
                                     .padding(horizontal = 12.dp, vertical = 8.dp)) { T(k.label, TypeScale.callout, if (on) p.surface else p.ink) }
                             } }
                         }
@@ -479,7 +488,7 @@ fun FolderSheet(store: FormaStore, nav: FormaNav, id: String) {
     var name by remember(id) { mutableStateOf(folder?.name ?: "") }
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)).pointerInput(Unit) { detectTapGestures { nav.back() } }, contentAlignment = Alignment.Center) {
         if (folder == null) return@Box
-        Column(Modifier.padding(Space.s6).fillMaxWidth().glass(shapeXl(), elevation = 20.dp).padding(Space.s5)
+        Column(Modifier.padding(Space.s6).fillMaxWidth().glass(shapeXl(), GlassRole.SECONDARY, elevation = 8.dp).padding(Space.s5)
             .pointerInput(Unit) { detectTapGestures { } }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (renaming) {

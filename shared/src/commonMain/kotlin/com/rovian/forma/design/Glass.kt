@@ -13,15 +13,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.Dp
@@ -49,12 +54,49 @@ data class Effects(
 val LocalEffects = compositionLocalOf { Effects() }
 
 /**
- * A tiny, pre-softened copy of the photo wallpaper. Glass panels draw the slice of it that sits
- * behind them, which reads as frosted glass without paying for a live backdrop blur every frame
- * ("blur once, reuse"). Null for theme backdrops, which are already smooth light.
+ * A tiny copy of the wallpaper (the photo, or the theme's own light), softened once at three
+ * strengths. Glass draws the slice of it that sits behind it, which reads as frosted glass
+ * without paying for a live blur every frame ("sample once, reuse"), and runs the same on a
+ * Galaxy A56 as on a flagship.
  */
 @Immutable
-data class BackdropSample(val image: ImageBitmap, val rootSize: IntSize)
+class BackdropSample(
+    val sharp: ImageBitmap,
+    val soft: ImageBitmap,
+    val softer: ImageBitmap,
+    val rootSize: IntSize,
+    /** The wallpaper's average colour; photo wallpapers nudge the glass tint 15% towards it. */
+    val average: Color,
+    val photo: Boolean,
+) {
+    fun forRole(role: GlassRole): ImageBitmap = when (role) {
+        GlassRole.SECONDARY -> sharp
+        GlassRole.FROSTED -> softer
+        else -> soft
+    }
+}
+
+/** Builds the softened copies from a small (about 48 px wide) wallpaper image. Cheap; run on change only. */
+fun makeBackdropSample(src: ImageBitmap, rootSize: IntSize, photo: Boolean): BackdropSample =
+    BackdropSample(src, shrink(src, 2), shrink(src, 4), rootSize, averageColor(src), photo)
+
+private fun shrink(src: ImageBitmap, f: Int): ImageBitmap {
+    val w = (src.width / f).coerceAtLeast(2); val h = (src.height / f).coerceAtLeast(2)
+    val out = ImageBitmap(w, h)
+    val paint = Paint().apply { filterQuality = FilterQuality.High }
+    Canvas(out).drawImageRect(src, IntOffset.Zero, IntSize(src.width, src.height), IntOffset.Zero, IntSize(w, h), paint)
+    return out
+}
+
+private fun averageColor(src: ImageBitmap): Color {
+    val px = IntArray(src.width * src.height)
+    try { src.readPixels(px) } catch (_: Throwable) { return Color(0xFF808080) }
+    if (px.isEmpty()) return Color(0xFF808080)
+    var r = 0L; var g = 0L; var b = 0L
+    for (v in px) { r += (v shr 16) and 0xFF; g += (v shr 8) and 0xFF; b += v and 0xFF }
+    val n = px.size
+    return Color((r / n).toInt(), (g / n).toInt(), (b / n).toInt())
+}
 
 val LocalBackdropSample = compositionLocalOf<BackdropSample?> { null }
 
@@ -69,51 +111,83 @@ fun shapeMd(): Shape = rovianShape(Radii.md, LocalPalette.current.corner)
 @Composable
 fun shapeSm(): Shape = rovianShape(Radii.sm, LocalPalette.current.corner)
 
+/** How a per-widget material choice maps onto Spatial Glass roles. */
+fun MaterialKind?.asRole(): GlassRole = when (this) {
+    MaterialKind.SOLID -> GlassRole.SOLID
+    MaterialKind.MATTE, MaterialKind.FROST -> GlassRole.FROSTED
+    else -> GlassRole.SECONDARY
+}
+
 /**
- * Rovian Spatial Glass. Use for things that float: bars, sheets, popovers, widgets, tiles.
- * Do not stack glass on glass. Text on glass is always palette.ink.
+ * Rovian Spatial Glass. Ask for a [role]; the theme and look decide the rest. Glass is for what
+ * floats: never put glass inside glass (anything inside a glass surface is [GlassRole.SOLID]).
+ * Text on glass is always palette.ink, which the tokens guarantee reaches its contrast floor.
  */
 fun Modifier.glass(
     shape: Shape,
-    material: MaterialKind? = null,
-    strength: Float = 1f,
+    role: GlassRole = GlassRole.SECONDARY,
     elevation: Dp = 0.dp,
     active: Boolean = false,
 ): Modifier = composed {
     val p = LocalPalette.current
     val fx = LocalEffects.current
     val sample = LocalBackdropSample.current
-    val kind = when {
-        fx.solid || fx.reduceTransparency -> MaterialKind.SOLID
-        else -> material ?: p.material
-    }
-    if (p.iconTiles) {
-        // Rovian Spatial: content surfaces are solid; the floating layer is a nearly opaque satin.
-        val fill = if (active) lerpColor(p.surface, p.ink, 0.07f) else p.surface
-        val lift = if (elevation > 0.dp && fx.shadows) Modifier.shadow(if (p.tileShadow) elevation.coerceAtMost(12.dp) else 0.dp, shape,
-            ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)) else Modifier
+    val g = p.glass
+    val r = if (fx.solid || fx.reduceTransparency) GlassRole.SOLID else role
+    // Warm White and Graphite keep their solid foundation for content; glass reaches only their floating layer.
+    if (r == GlassRole.SOLID || (p.iconTiles && (r == GlassRole.SECONDARY || r == GlassRole.FROSTED))) {
+        val fill = when {
+            p.iconTiles -> if (active) lerpColor(p.surface, p.ink, 0.07f) else p.surface
+            p.dark -> lerpColor(p.glass.tint, Color.White, if (active) 0.16f else 0.08f)
+            else -> lerpColor(Color.White, p.glass.tint, if (active) 0.6f else 0.25f)
+        }
+        val lift = if (elevation > 0.dp && fx.shadows && (!p.iconTiles || p.tileShadow)) Modifier.shadow(elevation.coerceAtMost(12.dp), shape,
+            ambientColor = Color.Black.copy(alpha = 0.08f), spotColor = Color.Black.copy(alpha = 0.08f)) else Modifier
         return@composed this.then(lift).clip(shape).drawBehind { drawRect(fill) }
-            .border(1.dp, p.ink.copy(alpha = if (p.dark) 0.06f else 0.05f), shape)
+            .border(1.dp, p.ink.copy(alpha = if (p.dark) 0.08f else 0.06f), shape)
+    }
+    val spatial = r == GlassRole.SPATIAL || r == GlassRole.SPATIAL_ICONS
+    val lift = when {
+        !fx.shadows -> Modifier
+        spatial -> Modifier.shadow((g.shadowBlur / 3f).dp, shape, ambientColor = g.shadow, spotColor = g.shadow)
+        elevation > 0.dp -> Modifier.shadow(elevation.coerceAtMost(8.dp), shape,
+            ambientColor = Color.Black.copy(alpha = if (p.dark) 0.3f else 0.06f), spotColor = Color.Black.copy(alpha = if (p.dark) 0.3f else 0.06f))
+        else -> Modifier
     }
     var origin by remember { mutableStateOf(Offset.Zero) }
-    val base = if (elevation > 0.dp && fx.shadows && kind != MaterialKind.CRYSTAL) {
-        Modifier.shadow(elevation, shape, ambientColor = Color.Black.copy(alpha = 0.25f), spotColor = Color.Black.copy(alpha = 0.3f))
-    } else Modifier
+    val finish = p.material
     this
-        .then(base)
+        .then(lift)
         .clip(shape)
         .onGloballyPositioned { if (sample != null) origin = it.positionInRoot() }
-        .drawBehind {
-            if (sample != null && kind != MaterialKind.SOLID) drawBackdropSlice(sample, origin)
-            drawMaterial(kind, p, strength, active)
+        .drawWithCache {
+            val outline = shape.createOutline(size, layoutDirection, this)
+            val opacity = (g.opacity(r) + if (active) 0.06f else 0f).coerceAtMost(1f)
+            val tint = if (sample?.photo == true) lerpColor(g.tint, sample.average, 0.15f) else g.tint
+            val reflection = Brush.linearGradient(listOf(g.reflection, g.reflection.copy(alpha = 0f)),
+                start = Offset.Zero, end = Offset(size.width * 0.45f, size.height * 1.1f))
+            val rim = Brush.linearGradient(listOf(g.rimTop, g.rimTop.copy(alpha = g.rimTop.alpha * 0.3f), g.rimBottom),
+                start = Offset.Zero, end = Offset(size.width, size.height))
+            val filter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(g.saturation) })
+            onDrawBehind {
+                if (sample != null) drawBackdropSlice(sample.forRole(r), sample.rootSize, origin, filter)
+                drawRect(tint.copy(alpha = opacity))
+                drawRect(reflection)
+                drawFinish(finish, p)
+                if (g.lens.alpha > 0.01f) {
+                    drawOutline(outline, g.lens.copy(alpha = g.lens.alpha * 0.35f), style = Stroke(14.dp.toPx()))
+                    drawOutline(outline, g.lens.copy(alpha = g.lens.alpha * 0.55f), style = Stroke(5.dp.toPx()))
+                }
+                if (active) drawRect(p.ink.copy(alpha = 0.04f))
+                drawOutline(outline, rim, style = Stroke(3.dp.toPx()))
+                drawOutline(outline, g.edge, style = Stroke(1.dp.toPx()))
+            }
         }
-        .border(1.dp, borderBrush(kind, p, active), shape)
 }
 
-private fun DrawScope.drawBackdropSlice(sample: BackdropSample, origin: Offset) {
-    val img = sample.image
-    val rw = sample.rootSize.width.toFloat().coerceAtLeast(1f)
-    val rh = sample.rootSize.height.toFloat().coerceAtLeast(1f)
+private fun DrawScope.drawBackdropSlice(img: ImageBitmap, rootSize: IntSize, origin: Offset, filter: ColorFilter) {
+    val rw = rootSize.width.toFloat().coerceAtLeast(1f)
+    val rh = rootSize.height.toFloat().coerceAtLeast(1f)
     val s = max(rw / img.width, rh / img.height)
     val offX = (rw - img.width * s) / 2f
     val offY = (rh - img.height * s) / 2f
@@ -125,76 +199,24 @@ private fun DrawScope.drawBackdropSlice(sample: BackdropSample, origin: Offset) 
         image = img,
         srcOffset = IntOffset(sx, sy), srcSize = IntSize(sw, sh),
         dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
-        alpha = 0.9f, filterQuality = FilterQuality.Low,
+        colorFilter = filter, filterQuality = FilterQuality.Low,
     )
 }
 
-private fun DrawScope.drawMaterial(kind: MaterialKind, p: Palette, strength: Float, active: Boolean) {
-    val t = p.glassTint
-    val a = (p.glassAlpha * strength * (if (active) 1.8f else 1f)).coerceIn(0f, 1f)
-    val darkSheen = if (p.dark) Color.White else Color.White
+/** Each theme keeps its finish on top of the role: Crystal's specular corner, Polished's sheen, Ember's glow. */
+private fun DrawScope.drawFinish(kind: MaterialKind, p: Palette) {
     when (kind) {
-        MaterialKind.GLASS -> {
-            drawRect(Brush.verticalGradient(listOf(t.copy(alpha = (a * 1.35f).coerceAtMost(1f)), t.copy(alpha = a * 0.7f))))
-            topLine(darkSheen.copy(alpha = 0.35f))
-        }
         MaterialKind.CRYSTAL -> {
-            drawRect(Brush.linearGradient(listOf(t.copy(alpha = a * 1.1f), t.copy(alpha = a * 0.35f), t.copy(alpha = a * 0.9f)),
-                start = Offset.Zero, end = Offset(size.width, size.height)))
-            // specular bloom in the upper-left, like light caught in thick glass
-            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.28f * strength), Color.Transparent),
-                center = Offset(size.width * 0.18f, size.height * 0.1f), radius = max(size.width, size.height) * 0.55f),
-                radius = max(size.width, size.height) * 0.55f, center = Offset(size.width * 0.18f, size.height * 0.1f))
-            // refraction edge at the bottom
-            drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.12f)), startY = size.height * 0.75f))
-            topLine(Color.White.copy(alpha = 0.6f))
+            val r = max(size.width, size.height) * 0.55f
+            val c = Offset(size.width * 0.16f, size.height * 0.08f)
+            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = if (p.dark) 0.10f else 0.20f), Color.Transparent), c, r), r, c)
         }
-        MaterialKind.MATTE -> drawRect(t.copy(alpha = (a * 2.4f).coerceIn(0.35f, 0.92f)))
-        MaterialKind.FROST -> {
-            drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = (a * 1.6f).coerceIn(0.25f, 0.85f)),
-                t.copy(alpha = (a * 1.2f).coerceIn(0.2f, 0.75f)))))
-            topLine(Color.White.copy(alpha = 0.7f))
-        }
-        MaterialKind.POLISHED -> {
-            drawRect(t.copy(alpha = a))
-            drawRect(Brush.verticalGradient(
-                0f to Color.White.copy(alpha = 0.22f * strength), 0.45f to Color.White.copy(alpha = 0.04f),
-                0.46f to Color.Transparent, 1f to Color.White.copy(alpha = 0.05f)))
-            topLine(Color.White.copy(alpha = 0.55f))
-            p.glow?.let { g ->
-                drawRect(Brush.verticalGradient(listOf(Color.Transparent, g.copy(alpha = 0.18f)), startY = size.height * 0.7f))
-            }
-        }
-        MaterialKind.DEEP -> {
-            drawRect(Color.Black.copy(alpha = 0.38f))
-            drawRect(t.copy(alpha = a * 0.5f))
-            topLine(Color.White.copy(alpha = 0.18f))
-        }
-        MaterialKind.SOLID -> {
-            val solid = if (p.dark) lerpColor(p.surface, Color.White, if (active) 0.16f else 0.08f)
-            else lerpColor(p.surface, Color.Black, if (active) 0.08f else 0.03f)
-            drawRect(solid)
-        }
+        MaterialKind.POLISHED -> drawRect(Brush.verticalGradient(
+            0f to Color.White.copy(alpha = if (p.dark) 0.07f else 0.14f), 0.45f to Color.White.copy(alpha = 0.02f), 0.46f to Color.Transparent))
+        else -> Unit
     }
-}
-
-private fun DrawScope.topLine(color: Color) {
-    drawRect(Brush.verticalGradient(listOf(color, Color.Transparent), endY = 2.5f * density), size = Size(size.width, 2.5f * density))
-}
-
-private fun borderBrush(kind: MaterialKind, p: Palette, active: Boolean): Brush {
-    val base = if (p.dark) Color.White else Color.White
-    val a = p.borderAlpha * (if (active) 1.4f else 1f)
-    return when (kind) {
-        MaterialKind.SOLID -> Brush.linearGradient(listOf(p.ink.copy(alpha = 0.08f), p.ink.copy(alpha = 0.08f)))
-        MaterialKind.MATTE -> Brush.linearGradient(listOf(p.ink.copy(alpha = 0.10f), p.ink.copy(alpha = 0.06f)))
-        MaterialKind.CRYSTAL -> Brush.linearGradient(listOf(base.copy(alpha = (a * 2f).coerceAtMost(1f)), base.copy(alpha = a * 0.3f), base.copy(alpha = a)))
-        MaterialKind.POLISHED -> {
-            val g = p.glow
-            if (g != null) Brush.verticalGradient(listOf(base.copy(alpha = a), g.copy(alpha = 0.55f)))
-            else Brush.verticalGradient(listOf(base.copy(alpha = a * 1.5f), base.copy(alpha = a * 0.3f)))
-        }
-        else -> Brush.verticalGradient(listOf(base.copy(alpha = (a * 1.4f).coerceAtMost(1f)), base.copy(alpha = a * 0.4f)))
+    p.glow?.let { glow ->
+        drawRect(Brush.verticalGradient(listOf(Color.Transparent, glow.copy(alpha = 0.12f)), startY = size.height * 0.7f))
     }
 }
 
@@ -205,20 +227,29 @@ fun lerpColor(a: Color, b: Color, t: Float): Color = Color(
     alpha = a.alpha + (b.alpha - a.alpha) * t,
 )
 
-
 /**
- * Background for full-screen overlays. The Home layer behind is already blurred and dimmed by
- * the root (a real frosted backdrop), so this adds a calm tinted scrim that keeps text readable.
+ * Background for full-screen overlays (Settings, studios, the drawer, Control Centre): Frosted
+ * glass over the softest wallpaper sample, so Home's tiles never show through behind controls.
+ * Warm White and Graphite keep their solid canvas.
  */
 fun Modifier.overlaySurface(): Modifier = composed {
     val p = LocalPalette.current
     val fx = LocalEffects.current
+    val sample = LocalBackdropSample.current
     val solid = fx.solid || fx.reduceTransparency || p.iconTiles
-    val base = if (p.iconTiles) p.bg.getOrElse(1) { p.surface } else if (p.dark) Color.Black else Color.White
-    val a = when { p.iconTiles -> 1f; solid -> 0.92f; p.dark -> 0.5f; else -> 0.6f }
+    val g = p.glass
     this.drawBehind {
-        drawRect(base.copy(alpha = a))
-        drawRect(p.glassTint.copy(alpha = if (solid) 0f else p.glassAlpha * 0.35f))
-        drawRect(Brush.verticalGradient(listOf(p.accent.copy(alpha = if (solid) 0f else 0.06f), Color.Transparent), endY = size.height * 0.4f))
+        if (solid) {
+            drawRect(if (p.iconTiles) p.bg.getOrElse(1) { p.surface } else lerpColor(g.tint, if (p.dark) Color.Black else Color.White, 0.2f))
+            return@drawBehind
+        }
+        if (sample != null) {
+            drawImage(sample.softer, srcOffset = IntOffset.Zero, srcSize = IntSize(sample.softer.width, sample.softer.height),
+                dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Low)
+        } else {
+            drawRect(Brush.linearGradient(p.bg, start = Offset.Zero, end = Offset(size.width, size.height)))
+        }
+        drawRect(g.tint.copy(alpha = g.frosted))
+        drawRect(Brush.verticalGradient(listOf(g.reflection.copy(alpha = g.reflection.alpha * 0.5f), Color.Transparent), endY = size.height * 0.3f))
     }
 }

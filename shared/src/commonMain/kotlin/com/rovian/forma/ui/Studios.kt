@@ -1,5 +1,9 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.model.Look
+import com.rovian.forma.design.LocalBackdropSample
+import com.rovian.forma.design.resolve
+import com.rovian.forma.design.GlassRole
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -69,13 +73,14 @@ private fun Color.toLong(): Long {
  */
 @Composable
 fun ThemePreview(spec: ThemeSpec, store: FormaStore, modifier: Modifier = Modifier) {
-    val pal = spec.palette()
+    val look = store.prefs.look; val sysDark = store.systemDark
+    val pal = remember(spec, look, sysDark) { spec.resolve(look, sysDark).palette() }
     val now = rememberNow()
     val apps = remember(store.platform.apps.value) {
         val all = store.platform.apps.value
         all.filter { !it.isSystem }.let { if (it.size >= 12) it else (it + all.filter { a -> a.isSystem }) }.take(12)
     }
-    CompositionLocalProvider(LocalPalette provides pal) {
+    CompositionLocalProvider(LocalPalette provides pal, LocalBackdropSample provides null) {
         androidx.compose.foundation.layout.BoxWithConstraints(modifier.clip(RoundedCornerShape(24.dp))) {
             ThemeBackdrop(pal, com.rovian.forma.design.Effects(ambientLight = false))
             val cell = (maxWidth - 16.dp) / 4
@@ -83,7 +88,7 @@ fun ThemePreview(spec: ThemeSpec, store: FormaStore, modifier: Modifier = Modifi
             Column(Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 12.dp)) {
                 Row(Modifier.fillMaxWidth()) {
                     // The date widget, two cells square, as on the benchmark Home.
-                    Box(Modifier.size(cell * 2).padding(cell * 0.07f).glass(RoundedCornerShape(cell * 0.32f), spec.widgetMaterial), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(cell * 2).padding(cell * 0.07f).glass(RoundedCornerShape(cell * 0.32f), GlassRole.SECONDARY), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             T(dateLine(now).take(3).uppercase(), TypeScale.caption.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.sp, fontSize = (cell.value * 0.2f).sp), pal.ink)
                             T("${now.dayOfMonth}", TypeScale.title1.copy(fontWeight = FontWeight.SemiBold, fontSize = (cell.value * 0.62f).sp, lineHeight = (cell.value * 0.66f).sp), pal.ink)
@@ -99,11 +104,11 @@ fun ThemePreview(spec: ThemeSpec, store: FormaStore, modifier: Modifier = Modifi
                     Row { row.forEach { a -> Box(Modifier.size(cell), contentAlignment = Alignment.Center) { AppIcon(a, spec.iconAppearance, icon) } } }
                 }
                 Spacer(Modifier.weight(1f))
-                Box(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 6.dp).size(cell * 1.1f, cell * 0.3f).glass(RoundedCornerShape(50), spec.material))
+                Box(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 6.dp).size(cell * 1.1f, cell * 0.3f).glass(RoundedCornerShape(50), GlassRole.SPATIAL))
                 val dock = apps.drop(8).take(4).ifEmpty { apps.take(4) }
                 Row(
                     Modifier.align(Alignment.CenterHorizontally)
-                        .then(if (pal.dockTiles) Modifier else Modifier.glass(RoundedCornerShape(cell * 0.4f), spec.material).padding(horizontal = 4.dp)),
+                        .then(if (pal.dockTiles) Modifier else Modifier.glass(RoundedCornerShape(cell * 0.4f), GlassRole.SPATIAL_ICONS).padding(horizontal = 4.dp)),
                 ) { dock.forEach { a -> Box(Modifier.size(cell * 0.92f), contentAlignment = Alignment.Center) { AppIcon(a, spec.iconAppearance, icon * 0.92f) } } }
             }
         }
@@ -121,6 +126,13 @@ fun ThemeGallery(store: FormaStore, nav: FormaNav) {
             ScreenHeader("Themes", onBack = { nav.back() })
             LazyVerticalGrid(GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s4),
                 horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalArrangement = Arrangement.spacedBy(Space.s4)) {
+                item(span = { GridItemSpan(2) }) {
+                    // Spatial Glass: every theme in its own look, light, dark, or following the phone.
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+                        SectionTitle("Look")
+                        ChoiceChips(Look.entries, store.prefs.look, { it.label }) { store.setLook(it) }
+                    }
+                }
                 item(span = { GridItemSpan(2) }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
                         PillButton("Revert", Icons.Rounded.Undo, enabled = store.prefs.previousThemeId != null) { store.revertTheme() }
@@ -152,8 +164,9 @@ fun ThemeGallery(store: FormaStore, nav: FormaNav) {
 @Composable
 private fun ThemeEditor(store: FormaStore, original: ThemeSpec, onClose: () -> Unit) {
     var spec by remember { mutableStateOf(original) }
-    val pal = spec.palette()
-    CompositionLocalProvider(LocalPalette provides pal) {
+    val look = store.prefs.look; val sysDark = store.systemDark
+    val pal = remember(spec, look, sysDark) { spec.resolve(look, sysDark).palette() }
+    CompositionLocalProvider(LocalPalette provides pal, LocalBackdropSample provides null) {
         Box(Modifier.fillMaxSize()) {
             ThemeBackdrop(pal, com.rovian.forma.design.Effects(ambientLight = true))
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
@@ -162,10 +175,10 @@ private fun ThemeEditor(store: FormaStore, original: ThemeSpec, onClose: () -> U
                     item {
                         Muted(spec.description, TypeScale.callout, modifier = Modifier.padding(bottom = Space.s3))
                         Row(horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
-                            Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), spec.widgetMaterial).padding(Space.s4)) {
+                            Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), GlassRole.SECONDARY).padding(Space.s4)) {
                                 Column { val now = rememberNow(); Muted("Widget", TypeScale.section); T(hm(now), TypeScale.title1.copy(fontWeight = FontWeight.Light)); Muted(dateLine(now), TypeScale.caption) }
                             }
-                            Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), spec.material).padding(Space.s4)) {
+                            Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), GlassRole.PRIMARY).padding(Space.s4)) {
                                 Column { Muted("Surface", TypeScale.section); T(spec.material.label, TypeScale.callout); Box(Modifier.padding(top = 8.dp).clip(RoundedCornerShape(50)).background(pal.accent).padding(horizontal = 12.dp, vertical = 6.dp)) { T("Accent", TypeScale.caption, pal.accentInk) } }
                             }
                         }
@@ -202,7 +215,7 @@ private fun ThemeEditor(store: FormaStore, original: ThemeSpec, onClose: () -> U
                 }
             }
             Row(Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.systemBars).padding(Space.s4).fillMaxWidth()
-                .glass(shapeLg(), MaterialKind.DEEP, elevation = 12.dp).padding(Space.s3), horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                .glass(shapeLg(), GlassRole.SPATIAL).padding(Space.s3), horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
                 val changed = spec != original
                 if (changed) PillButton("Reset", Icons.Rounded.Restore) { spec = original }
                 if (changed) PillButton("Save as mine", Icons.Rounded.BookmarkAdd) { val saved = store.saveCustomTheme(spec.copy(name = if (spec.basedOn == null) spec.name + " (mine)" else spec.name)); store.applyTheme(saved.id); onClose() }

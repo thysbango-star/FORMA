@@ -93,6 +93,11 @@ jobs:
           name: Rovian-UI-preview
           path: Rovian-UI-preview.zip
           if-no-files-found: warn
+      - name: Spatial Glass contrast check
+        run: |
+          test -f tour/contrast.txt || { echo "contrast report missing"; ls tour; exit 1; }
+          cat tour/contrast.txt
+          if grep -q FAIL tour/contrast.txt; then echo "A glass material is below its contrast floor"; exit 1; fi
 
   android-smoke:
     name: Android emulator smoke test
