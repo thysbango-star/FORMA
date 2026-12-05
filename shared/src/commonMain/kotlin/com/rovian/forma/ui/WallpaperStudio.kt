@@ -92,7 +92,7 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                     Row(Modifier.padding(top = Space.s3), horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
                         PillButton("Choose photo", Icons.Rounded.Image, primary = images.photo == null) {
                             platform.pickImage { img ->
-                                if (img != null) { images.setPhoto(img); set { it.copy(kind = WallpaperKind.PHOTO) }; status = null }
+                                if (img != null) { images.updatePhoto(img); set { it.copy(kind = WallpaperKind.PHOTO) }; status = null }
                             }
                         }
                         if (images.photo != null) PillButton("Analyse for depth", Icons.Rounded.Layers, enabled = !working) {
@@ -101,7 +101,7 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                                 val sub = try { platform.segmentSubject(images.photo!!) } catch (_: Throwable) { null }
                                 working = false
                                 if (sub == null) status = "This photo doesn't have a clear subject to separate, or depth isn't available on this device. It still works as a normal wallpaper."
-                                else { images.setSubject(sub); set { it.copy(kind = WallpaperKind.DEPTH) }; status = "Depth ready. The clock now sits behind the subject." }
+                                else { images.updateSubject(sub); set { it.copy(kind = WallpaperKind.DEPTH) }; status = "Depth ready. The clock now sits behind the subject." }
                             }
                         }
                     }
@@ -144,7 +144,7 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                             SettingRow("Set as lock screen wallpaper", "The lock screen itself stays Samsung's; Rovian can't replace it.", Icons.Rounded.Lock, onClick = {
                                 status = if (platform.setSystemWallpaper(images.photo!!, home = false, lock = true)) "Set as the lock screen wallpaper." else "Couldn't set the lock screen wallpaper on this device."
                             })
-                            SettingRow("Remove photo", null, Icons.Rounded.Delete, onClick = { images.setPhoto(null); set { it.copy(kind = WallpaperKind.THEME) } })
+                            SettingRow("Remove photo", null, Icons.Rounded.Delete, onClick = { images.updatePhoto(null); set { it.copy(kind = WallpaperKind.THEME) } })
                         }
                     }
                 }

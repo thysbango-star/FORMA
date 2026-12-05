@@ -52,13 +52,13 @@ class WallpaperImages(private val platform: FormaPlatform) {
         sample = photo?.let { try { platform.downscale(it, 48) } catch (_: Throwable) { null } }
     }
 
-    fun setPhoto(img: ImageBitmap?) {
+    fun updatePhoto(img: ImageBitmap?) {
         platform.saveWallpaper(img, "home")
         platform.saveWallpaper(null, "subject")
         reload()
     }
 
-    fun setSubject(img: ImageBitmap?) {
+    fun updateSubject(img: ImageBitmap?) {
         platform.saveWallpaper(img, "subject")
         subject = img
     }
