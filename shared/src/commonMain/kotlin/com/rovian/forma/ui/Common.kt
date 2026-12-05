@@ -279,9 +279,8 @@ fun SettingRow(
 
 @Composable
 fun Badge(text: String, color: Color = LocalPalette.current.ink) {
-    Box(Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.07f)).padding(horizontal = 8.dp, vertical = 2.dp)) {
-        T(text, TypeScale.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.sp), LocalPalette.current.inkMuted, maxLines = 1)
-    }
+    // Plain muted text, no pill: it labels, it doesn't decorate.
+    T(text, TypeScale.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.sp), LocalPalette.current.inkMuted, maxLines = 1)
 }
 
 @Composable

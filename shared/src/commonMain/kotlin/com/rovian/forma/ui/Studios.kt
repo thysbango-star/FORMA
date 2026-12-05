@@ -71,7 +71,10 @@ private fun Color.toLong(): Long {
 fun ThemePreview(spec: ThemeSpec, store: FormaStore, modifier: Modifier = Modifier) {
     val pal = spec.palette()
     val now = rememberNow()
-    val apps = remember(store.platform.apps.value) { store.platform.apps.value.filter { !it.isSystem }.ifEmpty { store.platform.apps.value }.take(12) }
+    val apps = remember(store.platform.apps.value) {
+        val all = store.platform.apps.value
+        all.filter { !it.isSystem }.let { if (it.size >= 12) it else (it + all.filter { a -> a.isSystem }) }.take(12)
+    }
     CompositionLocalProvider(LocalPalette provides pal) {
         androidx.compose.foundation.layout.BoxWithConstraints(modifier.clip(RoundedCornerShape(24.dp))) {
             ThemeBackdrop(pal, com.rovian.forma.design.Effects(ambientLight = false))

@@ -129,7 +129,7 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                 item { SectionTitle("Adjust") }
                 item {
                     GroupCard {
-                        SliderRow("Dim", spec.dim, 0f..0.8f, "${(spec.dim * 100).toInt()}%") { v -> set { it.copy(dim = v) } }
+                        if (spec.kind != WallpaperKind.THEME) SliderRow("Dim", spec.dim, 0f..0.8f, "${(spec.dim * 100).toInt()}%") { v -> set { it.copy(dim = v) } }
                         if (spec.kind != WallpaperKind.THEME) SliderRow("Blur", spec.blur, 0f..1f) { v -> set { it.copy(blur = v) } }
                         SliderRow("Motion parallax", spec.parallax, 0f..1f) { v -> set { it.copy(parallax = v) } }
                         ToggleRow("Ambient light", "Warmer at golden hour, deeper at night. Uses the clock only, no location.", spec.ambient) { v -> set { it.copy(ambient = v) } }

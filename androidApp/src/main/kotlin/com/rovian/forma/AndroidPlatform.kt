@@ -179,6 +179,10 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
      * well-known package names (including Samsung's own apps), then a few word clues.
      */
     private fun category(ai: ApplicationInfo): AppCategory {
+        val pkg = ai.packageName.lowercase()
+        // A few apps declare a category people wouldn't look in (Messages as social, the Google app as audio).
+        if (listOf("messaging", "mms", "dialer", "contacts", "incallui", "android.gm", ".email", "mail").any { pkg.contains(it) }) return AppCategory.COMMUNICATION
+        if (pkg.contains("googlequicksearchbox")) return AppCategory.TOOLS
         when (ai.category) {
             ApplicationInfo.CATEGORY_GAME -> return AppCategory.GAMES
             ApplicationInfo.CATEGORY_AUDIO, ApplicationInfo.CATEGORY_VIDEO -> return AppCategory.MEDIA
@@ -277,7 +281,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                 if (a < 16) continue
                 val dr = ((c shr 16) and 0xFF) - br; val dg = ((c shr 8) and 0xFF) - bgc; val db = (c and 0xFF) - bb
                 val dist = Math.sqrt((dr * dr + dg * dg + db * db).toDouble()) / 441.0
-                val k = ((dist - 0.10) / 0.18).coerceIn(0.0, 1.0)
+                // Long shadows and soft gradients sit close to the background colour; only the symbol stands clear of it.
+                val k = ((dist - 0.20) / 0.14).coerceIn(0.0, 1.0)
                 val ga = (k * a).toInt()
                 if (ga > 0) out[i] = (ga shl 24) or 0xFFFFFF
                 val x = i % w; val y = i / w

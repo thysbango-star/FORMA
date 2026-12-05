@@ -110,7 +110,8 @@ fun Wallpaper(
                 if (night > 0f) drawRect(Color(0xFF020414).copy(alpha = night))
             }
         }
-        if (spec.dim > 0f) Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = spec.dim * 0.6f)) }
+        // Dim is for photos; the theme's own light is already tuned, so it never greys it.
+        if (spec.dim > 0f && spec.kind != WallpaperKind.THEME && photo != null) Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = spec.dim * 0.6f)) }
     }
 }
 

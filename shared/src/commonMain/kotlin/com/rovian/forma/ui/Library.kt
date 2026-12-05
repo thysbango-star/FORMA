@@ -282,8 +282,9 @@ private fun AppGrid(
     val entries: List<GridEntry> = remember(apps, letters, top) {
         buildList {
             top.forEach { (title, list) -> add(GridEntry.Header(title)); list.forEach { add(GridEntry.App(it, title)) } }
-            if (letters) apps.groupBy { letterOf(it.label) }.forEach { (l, list) -> add(GridEntry.Header(l)); list.forEach { add(GridEntry.App(it, l)) } }
-            else apps.forEach { add(GridEntry.App(it, "")) }
+            // One continuous grid (no half-empty rows under each letter); the index at the side still jumps by letter.
+            if (top.isNotEmpty() && apps.isNotEmpty()) add(GridEntry.Header(if (letters) "A to Z" else "Apps"))
+            apps.forEach { add(GridEntry.App(it, if (letters) "az" else "")) }
         }
     }
     Row(Modifier.fillMaxSize()) {
@@ -304,10 +305,11 @@ private fun AppGrid(
             }
         }
         if (letters && apps.size > 12) {
-            val heads = entries.withIndex().filter { (_, e) -> e is GridEntry.Header && (e.text.length == 1) }
+            // First grid position of each letter, in the order the apps appear.
+            val firstOf = LinkedHashMap<String, Int>()
+            entries.forEachIndexed { idx, e -> if (e is GridEntry.App && e.group == "az") firstOf.getOrPut(letterOf(e.app.label)) { idx } }
             Column(Modifier.padding(end = 2.dp).align(Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
-                heads.forEach { (idx, e) ->
-                    val l = (e as GridEntry.Header).text
+                firstOf.forEach { (l, idx) ->
                     Box(Modifier.size(width = 24.dp, height = 18.dp).pressable(scaleDown = 0.8f) { scope.launch { grid.animateScrollToItem(idx) } }, contentAlignment = Alignment.Center) {
                         T(l, TypeScale.label, p.inkMuted)
                     }
