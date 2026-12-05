@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Space
 import com.rovian.forma.design.TypeScale
@@ -71,7 +72,7 @@ import kotlinx.coroutines.launch
 fun ControlCentre(store: FormaStore, nav: FormaNav, tab: CentreTab) {
     var current by remember { mutableStateOf(tab) }
     Box(
-        Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.8f)
+        Modifier.fillMaxSize().overlaySurface()
             .pointerInput(Unit) {
                 var total = 0f
                 detectVerticalDragGestures(onDragStart = { total = 0f }, onDragEnd = { if (total < -90.dp.toPx()) nav.back() }) { c, dy -> total += dy; if (total < 0) c.consume() }

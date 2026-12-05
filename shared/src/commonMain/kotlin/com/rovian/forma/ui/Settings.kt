@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Space
 import com.rovian.forma.design.TypeScale
@@ -51,7 +52,7 @@ import com.rovian.forma.state.FormaStore
 @Composable
 fun SettingsScreen(store: FormaStore, nav: FormaNav, page: SettingsPage, images: WallpaperImages) {
     var query by remember { mutableStateOf("") }
-    Box(Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.6f)) {
+    Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             ScreenHeader(page.title, onBack = { nav.back() })
             LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {

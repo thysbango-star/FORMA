@@ -35,6 +35,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Space
 import com.rovian.forma.design.TypeScale
@@ -130,7 +131,7 @@ fun SearchScreen(store: FormaStore, nav: FormaNav, initial: String, nebula: Bool
         if (query.isBlank()) emptyList() else caps.filter { it.label.contains(query, true) || it.appLabel.contains(query, true) || it.capability.contains(query, true) }
     }
 
-    Box(Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.6f)) {
+    Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars).imePadding()) {
             Row(Modifier.padding(horizontal = Space.s4, vertical = Space.s3), verticalAlignment = Alignment.CenterVertically) {
                 RovianTextField(query, { query = it }, if (nebula) "Ask Nebula anything" else "Search apps, settings and more",

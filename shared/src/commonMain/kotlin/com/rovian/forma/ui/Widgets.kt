@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Space
 import com.rovian.forma.design.TypeScale
@@ -373,7 +374,7 @@ private fun SuggestionsWidget(store: FormaStore) {
 fun WidgetPicker(store: FormaStore, nav: FormaNav, page: Int) {
     val p = LocalPalette.current
     Column(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))) {
-        Column(Modifier.fillMaxSize().padding(top = 40.dp).glass(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp), MaterialKind.DEEP)) {
+        Column(Modifier.fillMaxSize().padding(top = 40.dp).clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)).overlaySurface()) {
             ScreenHeader("Add a widget", onBack = { nav.back() })
             val kinds = WidgetKind.entries.filter { it != WidgetKind.HOSTED }
             LazyVerticalGrid(GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s3), verticalArrangement = Arrangement.spacedBy(Space.s3),

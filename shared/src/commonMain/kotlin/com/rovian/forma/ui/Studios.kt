@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.BuiltInThemes
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Space
@@ -97,7 +98,7 @@ fun ThemeGallery(store: FormaStore, nav: FormaNav) {
     val e = editing
     if (e != null) { ThemeEditor(store, e, onClose = { editing = null }); return }
     val p = LocalPalette.current
-    Box(Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.6f)) {
+    Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             ScreenHeader("Themes", onBack = { nav.back() })
             LazyVerticalGrid(GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s4),
@@ -208,7 +209,7 @@ fun IconStudio(store: FormaStore, nav: FormaNav) {
     val apps by store.platform.apps.collectAsState()
     val prefs = store.prefs
     val preview = remember(apps) { apps.filter { !it.isSystem }.ifEmpty { apps }.take(16) }
-    Box(Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.4f)) {
+    Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             ScreenHeader("Icon Studio", onBack = { nav.back() })
             LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {

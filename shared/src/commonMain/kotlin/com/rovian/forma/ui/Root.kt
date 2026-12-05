@@ -27,6 +27,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
@@ -148,7 +151,16 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
                     recovery -> RecoveryScreen(store, onRecovered)
                     !store.prefs.onboarded -> Onboarding(store, images)
                     else -> {
-                        HomeScreen(store, nav, images)
+                        val overlay = nav.top != null
+                        val blur by androidx.compose.animation.core.animateDpAsState(
+                            if (overlay && !fx.solid) 26.dp else 0.dp, androidx.compose.animation.core.tween(if (Motion.reduced) 0 else 280))
+                        val dim by androidx.compose.animation.core.animateFloatAsState(
+                            if (overlay) 0.94f else 1f, androidx.compose.animation.core.tween(if (Motion.reduced) 0 else 280))
+                        Box(Modifier.fillMaxSize()
+                            .graphicsLayer { scaleX = dim.coerceAtLeast(0.96f); scaleY = dim.coerceAtLeast(0.96f) }
+                            .then(if (blur > 0.5.dp) Modifier.blur(blur) else Modifier)) {
+                            HomeScreen(store, nav, images)
+                        }
                         Overlays(store, nav, images)
                     }
                 }

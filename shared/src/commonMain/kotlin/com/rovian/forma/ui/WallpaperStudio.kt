@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalEffects
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Space
@@ -57,7 +58,7 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
     var showLayer by remember { mutableStateOf("all") }
     fun set(block: (com.rovian.forma.model.WallpaperSpec) -> com.rovian.forma.model.WallpaperSpec) = store.updatePrefs { it.copy(wallpaper = block(it.wallpaper)) }
 
-    Box(Modifier.fillMaxSize().glass(RectangleShape, MaterialKind.DEEP, strength = 1.4f)) {
+    Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             ScreenHeader("Wallpaper and Depth", onBack = { nav.back() })
             LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {

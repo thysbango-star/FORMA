@@ -196,3 +196,21 @@ fun lerpColor(a: Color, b: Color, t: Float): Color = Color(
     blue = a.blue + (b.blue - a.blue) * t,
     alpha = a.alpha + (b.alpha - a.alpha) * t,
 )
+
+
+/**
+ * Background for full-screen overlays. The Home layer behind is already blurred and dimmed by
+ * the root (a real frosted backdrop), so this adds a calm tinted scrim that keeps text readable.
+ */
+fun Modifier.overlaySurface(): Modifier = composed {
+    val p = LocalPalette.current
+    val fx = LocalEffects.current
+    val solid = fx.solid || fx.reduceTransparency
+    val base = if (p.dark) Color.Black else Color.White
+    val a = when { solid -> 0.92f; p.dark -> 0.5f; else -> 0.6f }
+    this.drawBehind {
+        drawRect(base.copy(alpha = a))
+        drawRect(p.glassTint.copy(alpha = if (solid) 0f else p.glassAlpha * 0.35f))
+        drawRect(Brush.verticalGradient(listOf(p.accent.copy(alpha = if (solid) 0f else 0.06f), Color.Transparent), endY = size.height * 0.4f))
+    }
+}

@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Motion
 import com.rovian.forma.design.Space
@@ -93,7 +94,7 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
         }
     }
 
-    Box(Modifier.fillMaxSize().glass(androidx.compose.ui.graphics.RectangleShape, MaterialKind.DEEP, strength = 1.6f)) {
+    Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             Row(Modifier.padding(horizontal = Space.s4, vertical = Space.s3), verticalAlignment = Alignment.CenterVertically) {
                 RovianTextField(query, { query = it }, "Search ${visible.size} apps", Modifier.weight(1f), Icons.Rounded.Search,
