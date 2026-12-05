@@ -356,7 +356,8 @@ private fun Dock(store: FormaStore, apps: List<AppInfo>, size: Dp, badges: Map<S
     // Ambient glow: the theme's light pooling behind the dock shelf (never behind text).
     val glow = p.glass.ambient.let { it.copy(alpha = (it.alpha * 2.2f).coerceAtMost(0.45f)) }
     Box(Modifier.fillMaxWidth().then(if (p.dockTiles) Modifier else Modifier.drawBehind {
-        val c = Offset(size.width / 2f, size.height * 0.62f); val r = size.width * 0.55f
+        val area = this.size
+        val c = Offset(area.width / 2f, area.height * 0.62f); val r = area.width * 0.55f
         drawCircle(Brush.radialGradient(listOf(glow, Color.Transparent), c, r), r, c)
     }), contentAlignment = Alignment.Center) { Row(
         Modifier.padding(horizontal = if (p.dockTiles) Space.s3 else Space.s4)
