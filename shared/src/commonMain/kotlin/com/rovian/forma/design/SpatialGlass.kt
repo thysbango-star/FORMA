@@ -118,7 +118,8 @@ fun deriveGlass(spec: ThemeSpec, bg: List<Color>, ink: Color): GlassTokens {
     fun floor(start: Float, tint: Color, need: Float): Float {
         var a = start
         fun worst(x: Float) = stops.minOf { contrast(ink, lerpColor(it, tint, x)) }
-        while (worst(a) < need && a < 0.98f) a = (a + 0.02f).coerceAtMost(0.98f)
+        // A small margin above the floor keeps rounding and screen variance from landing on the line.
+        while (worst(a) < need + 0.05f && a < 0.98f) a = (a + 0.02f).coerceAtMost(0.98f)
         return a
     }
     return if (!spec.dark) {
@@ -235,7 +236,7 @@ fun glassReport(): String = buildString {
         append(t.id).append(if (wantDark) " dark" else " light")
         for ((name, a, need) in rows) {
             val w = worst(a)
-            append("  ").append(name).append(' ').append((a * 100).toInt()).append("% ")
+            append("  ").append(name).append(' ').append((a * 100 + 0.5f).toInt()).append("% ")
             append((w * 10).toInt() / 10f).append(if (w + 0.005f < need) " FAIL" else "")
         }
         append('\n')
