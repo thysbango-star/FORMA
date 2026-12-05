@@ -52,6 +52,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -113,10 +117,11 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
     LaunchedEffect(nav.editMode) { if (!nav.editMode) moving = null }
 
     val iconSize = ((if (LocalPalette.current.iconTiles) 72 else 58) * prefs.iconSize).dp
-    Box(Modifier.fillMaxSize()) {
+    val homeHeight = remember { IntArray(1) }
+    Box(Modifier.fillMaxSize().onSizeChanged { homeHeight[0] = it.height }) {
         Wallpaper(store, images, p, LocalEffects.current) {
             if (prefs.wallpaper.kind == WallpaperKind.DEPTH && prefs.wallpaper.depthClock && pager.currentPage == 0) {
-                DepthClock(prefs.wallpaper.clockStyle, prefs.wallpaper.clockY)
+                DepthClock(prefs.wallpaper.clockStyle, prefs.wallpaper.clockY, wallpaperInk(p, prefs.wallpaper, images.sample, prefs.wallpaper.clockY))
             }
         }
         Column(
@@ -178,7 +183,14 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
         AnimatedVisibility(m != null, enter = fadeIn(tween(160)), exit = fadeOut(tween(140))) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f)).pointerInput(Unit) { detectTapGestures { menu = null } })
         }
-        AnimatedVisibility(m != null, enter = scaleIn(Motion.land(), initialScale = 0.85f) + fadeIn(tween(120)), exit = scaleOut(tween(120), targetScale = 0.9f) + fadeOut(tween(120))) {
+        // The menu grows out of the item that was pressed, not out of the middle of the screen.
+        val screenH = homeHeight[0].toFloat().coerceAtLeast(1f)
+        val pivot = remember { FloatArray(1) { 0.5f } } // kept after close so the exit shrinks back to the item
+        if (m != null) pivot[0] = (m.anchorY / screenH).coerceIn(0.05f, 0.95f)
+        val origin = TransformOrigin(0.5f, pivot[0])
+        AnimatedVisibility(m != null,
+            enter = scaleIn(Motion.land(), initialScale = 0.6f, transformOrigin = origin) + fadeIn(tween(Motion.QUICK)),
+            exit = scaleOut(tween(Motion.QUICK), targetScale = 0.8f, transformOrigin = origin) + fadeOut(tween(Motion.QUICK))) {
             val target = m ?: menu
             if (target != null) {
                 BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = Space.s6)) {
@@ -200,6 +212,7 @@ private fun onSwipeDown(store: FormaStore, nav: FormaNav, xFraction: Float) {
     when (store.prefs.swipeDown) {
         SwipeDownAction.NOTHING -> {}
         SwipeDownAction.SEARCH -> nav.push(Route.Search())
+        SwipeDownAction.APP_DRAWER -> nav.push(Route.Library)
         SwipeDownAction.NOTIFICATIONS -> nav.push(Route.Centre(CentreTab.NOTIFICATIONS))
         SwipeDownAction.CONTROL_CENTRE -> nav.push(
             Route.Centre(
@@ -291,7 +304,8 @@ private fun PageGrid(
 @Composable
 fun FolderIcon(store: FormaStore, folder: HomeItem.Folder, iconSize: Dp, index: Int, modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(iconSize).glass(RoundedCornerShape(iconSize * 0.27f), strength = 1.3f).padding(iconSize * 0.12f)) {
+        Box(Modifier.size(iconSize).clearAndSetSemantics { contentDescription = "Folder, " + folder.name }
+            .glass(RoundedCornerShape(iconSize * 0.27f), strength = 1.3f).padding(iconSize * 0.12f)) {
             val apps = folder.appKeys.take(4).mapNotNull { store.appByKey(it) }
             val mini = (iconSize - iconSize * 0.24f - 4.dp) / 2
             apps.forEachIndexed { i, a ->
@@ -335,11 +349,13 @@ private fun PageDots(count: Int, current: Int, onSelect: (Int) -> Unit) {
 private fun Dock(store: FormaStore, apps: List<AppInfo>, size: Dp, badges: Map<String, Int>, onLaunch: (AppInfo) -> Unit, onLong: (AppInfo, Float) -> Unit) {
     if (apps.isEmpty()) return
     val p = LocalPalette.current
-    Row(
-        Modifier.padding(horizontal = if (p.dockTiles) Space.s3 else Space.s4).fillMaxWidth()
-            .then(if (p.dockTiles) Modifier else Modifier.glass(shapeXl(), store.theme.material, elevation = 8.dp))
+    // Tile themes need no shelf; glass themes get a shelf that hugs its icons, never a full-width pill.
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Row(
+        Modifier.padding(horizontal = if (p.dockTiles) Space.s3 else Space.s4)
+            .then(if (p.dockTiles) Modifier.fillMaxWidth() else Modifier.glass(shapeXl(), store.theme.material, elevation = 8.dp))
             .padding(vertical = if (p.dockTiles) Space.s2 else Space.s3, horizontal = Space.s3),
-        horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = if (p.dockTiles) Arrangement.SpaceEvenly else Arrangement.spacedBy(Space.s4),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         apps.forEachIndexed { i, a ->
             val yHolder = remember { FloatArray(1) }
@@ -348,7 +364,7 @@ private fun Dock(store: FormaStore, apps: List<AppInfo>, size: Dp, badges: Map<S
                 AppIcon(a, store.appearanceFor(a.key), size, 40 + i, badges[a.packageName] ?: 0)
             }
         }
-    }
+    } }
 }
 
 @Composable
@@ -425,8 +441,8 @@ private fun ItemMenu(
                             Row { row.forEach { k ->
                                 val on = k in item.stack
                                 Box(Modifier.padding(4.dp).pressable { store.setStack(item.id, if (on) item.stack - k else item.stack + k) }
-                                    .then(if (on) Modifier.clip(RoundedCornerShape(50)).background(p.accent) else Modifier.glass(RoundedCornerShape(50)))
-                                    .padding(horizontal = 12.dp, vertical = 6.dp)) { T(k.label, TypeScale.caption, if (on) p.accentInk else p.ink) }
+                                    .then(if (on) Modifier.clip(RoundedCornerShape(50)).background(p.ink) else Modifier.glass(RoundedCornerShape(50)))
+                                    .padding(horizontal = 12.dp, vertical = 8.dp)) { T(k.label, TypeScale.callout, if (on) p.surface else p.ink) }
                             } }
                         }
                     }

@@ -49,6 +49,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
@@ -302,12 +303,12 @@ fun ThinkingPill(label: String, modifier: Modifier = Modifier) {
 
 /** Big clock used by the Depth wallpaper (drawn between the photo and the separated subject). */
 @Composable
-fun DepthClock(style: ClockStyle, y: Float) {
+fun DepthClock(style: ClockStyle, y: Float, ink: Color = Color.White) {
     val now = rememberNow()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().offset(y = maxHeight * y), horizontalAlignment = Alignment.CenterHorizontally) {
-            T(dateLine(now), TypeScale.headline, Color.White.copy(alpha = 0.9f))
-            ClockText(hm(now), style, 112)
+            T(dateLine(now), TypeScale.headline, ink.copy(alpha = 0.9f))
+            ClockText(hm(now), style, 112, ink)
         }
     }
 }
@@ -321,7 +322,8 @@ fun ClockText(text: String, style: ClockStyle, sizeSp: Int, color: Color = Color
         ClockStyle.FUTURISTIC -> T(text, base.copy(fontWeight = FontWeight.Thin, letterSpacing = (sizeSp / 12).sp), color)
         ClockStyle.TRANSPARENT -> T(text, base.copy(fontWeight = FontWeight.SemiBold), color.copy(alpha = 0.55f))
         ClockStyle.SPATIAL -> Box {
-            T(text, base.copy(fontWeight = FontWeight.SemiBold), Color.Black.copy(alpha = 0.18f), modifier = Modifier.offset(2.dp, 4.dp))
+            val shadow = if (color.luminance() > 0.5f) Color.Black.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.35f)
+            T(text, base.copy(fontWeight = FontWeight.SemiBold), shadow, modifier = Modifier.offset(2.dp, 4.dp))
             T(text, base.copy(fontWeight = FontWeight.SemiBold), color.copy(alpha = 0.92f))
         }
     }

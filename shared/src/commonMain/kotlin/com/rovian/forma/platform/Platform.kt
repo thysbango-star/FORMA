@@ -32,6 +32,11 @@ class IconLayers(
     val foreground: ImageBitmap? = null,
     val monochrome: ImageBitmap? = null,
     val dominant: Long = 0xFF808080,
+    /**
+     * A one-colour symbol cut out of the whole icon (white, with alpha), made when the app has no
+     * usable themed-icon layer. Covers the full icon frame, unlike [monochrome] which is a 108 dp layer.
+     */
+    val glyph: ImageBitmap? = null,
 )
 
 /**
@@ -100,6 +105,8 @@ interface FormaPlatform {
     fun loadWallpaper(name: String): ImageBitmap?
     fun downscale(image: ImageBitmap, width: Int): ImageBitmap
     fun setSystemWallpaper(image: ImageBitmap, home: Boolean, lock: Boolean): Boolean = false
+    /** True where Rovian can set the phone's own wallpaper (Android). */
+    val canSetSystemWallpaper: Boolean get() = false
     suspend fun segmentSubject(image: ImageBitmap): ImageBitmap? = null
 
     // Hosted Android widgets

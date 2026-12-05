@@ -12,12 +12,29 @@ adb exec-out screencap -p > $OUT/00-onboarding.png
 adb shell am start -W -n com.rovian.forma/.MainActivity --ez forma_demo true --es forma_route home
 sleep 8
 adb exec-out screencap -p > $OUT/01-home.png
-for r in glance centre library search write themes icons settings; do
+for r in glance centre library search write themes icons settings wallpaper motion; do
   adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route $r
   sleep 6
   adb exec-out screencap -p > $OUT/02-$r.png
 done
+# The app drawer: swipe sideways from "All apps" to the next categories.
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route library
+sleep 4
+for i in 1 2 3; do
+  adb shell input swipe 900 1300 150 1300 220
+  sleep 2
+  adb exec-out screencap -p > $OUT/03-drawer-$i.png
+done
 adb shell input keyevent KEYCODE_BACK
+sleep 2
+# The phone's own wallpaper should now match Rovian's: check the lock screen and Android's record.
+adb shell dumpsys wallpaper > $OUT/wallpaper.txt 2>&1 || true
+adb shell input keyevent KEYCODE_SLEEP
+sleep 2
+adb shell input keyevent KEYCODE_WAKEUP
+sleep 3
+adb exec-out screencap -p > $OUT/04-lock-screen.png
+adb shell wm dismiss-keyguard || true
 sleep 2
 adb logcat -d > $OUT/logcat.txt
 grep -E "FATAL EXCEPTION|AndroidRuntime" -A 30 $OUT/logcat.txt > $OUT/crashes.txt || true

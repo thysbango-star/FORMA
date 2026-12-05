@@ -96,7 +96,7 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
     // ---- Themes -------------------------------------------------------------------------
 
     val allThemes: List<ThemeSpec> get() = BuiltInThemes.all + prefs.customThemes
-    val theme: ThemeSpec get() = allThemes.firstOrNull { it.id == prefs.themeId } ?: BuiltInThemes.Rovian
+    val theme: ThemeSpec get() = allThemes.firstOrNull { it.id == prefs.themeId } ?: BuiltInThemes.WarmWhite
 
     fun applyTheme(id: String) {
         if (id == prefs.themeId) return
@@ -105,7 +105,7 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
     }
 
     fun revertTheme() { prefs.previousThemeId?.let { applyTheme(it) } }
-    fun restoreDefaultTheme() = applyTheme(BuiltInThemes.Rovian.id)
+    fun restoreDefaultTheme() = applyTheme(BuiltInThemes.WarmWhite.id)
 
     fun saveCustomTheme(spec: ThemeSpec): ThemeSpec {
         val s = if (BuiltInThemes.all.any { it.id == spec.id } || spec.id.isBlank()) spec.copy(id = "custom-" + newId(), basedOn = spec.id) else spec
@@ -209,6 +209,10 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
     /** One-time move to Rovian Spatial (v3) for existing installs; personal themes and data are kept. */
     private fun migrateDesign() {
         if (prefs.designVersion >= 3) return
+        // Keep the person's current Home as a profile before the new design replaces it.
+        if (layout.pages.any { it.items.isNotEmpty() }) {
+            profiles = profiles + com.rovian.forma.model.Profile(newId(), "My Home before Rovian Spatial", layout, prefs.themeId, prefs.iconAppearance, prefs.wallpaper, prefs.showLabels)
+        }
         prefs = prefs.copy(
             designVersion = 3, previousThemeId = prefs.themeId, themeId = BuiltInThemes.WarmWhite.id, iconAppearance = null,
             island = false, nebulaEnabled = false, showLabels = false, iconSize = 1f,

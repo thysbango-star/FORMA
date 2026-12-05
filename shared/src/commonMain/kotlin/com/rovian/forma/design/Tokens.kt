@@ -55,6 +55,8 @@ object TypeScale {
     val callout = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp)
     val caption = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.02.em, lineHeight = 16.sp)
     val label = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Normal, lineHeight = 13.sp)
+    /** Section labels: sentence case, never tracked capitals. */
+    val section = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 18.sp)
 }
 
 /**

@@ -83,6 +83,10 @@ import com.rovian.forma.model.SystemTarget
 import com.rovian.forma.platform.FormaPlatform
 import com.rovian.forma.platform.IconLayers
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.awaitClose
@@ -127,7 +131,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     private val components = HashMap<String, Pair<ComponentName, UserHandle>>()
     private val iconCache = object : LruCache<String, IconLayers>(64 * 1024 * 1024) {
         override fun sizeOf(key: String, value: IconLayers): Int =
-            listOfNotNull(value.full, value.background, value.foreground, value.monochrome).sumOf { it.width * it.height * 4 }
+            listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph).sumOf { it.width * it.height * 4 }
     }
 
     init {
@@ -170,23 +174,39 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         }
     }
 
-    private fun category(ai: ApplicationInfo): AppCategory = when (ai.category) {
-        ApplicationInfo.CATEGORY_GAME -> AppCategory.GAMES
-        ApplicationInfo.CATEGORY_AUDIO, ApplicationInfo.CATEGORY_VIDEO -> AppCategory.MEDIA
-        ApplicationInfo.CATEGORY_IMAGE -> AppCategory.PHOTOS
-        ApplicationInfo.CATEGORY_SOCIAL -> AppCategory.SOCIAL
-        ApplicationInfo.CATEGORY_NEWS -> AppCategory.NEWS
-        ApplicationInfo.CATEGORY_MAPS -> AppCategory.MAPS
-        ApplicationInfo.CATEGORY_PRODUCTIVITY -> AppCategory.PRODUCTIVITY
-        else -> {
-            val p = ai.packageName
-            when {
-                p.contains("messag") || p.contains("whatsapp") || p.contains("telegram") || p.contains("dialer") || p.contains("mail") -> AppCategory.COMMUNICATION
-                p.contains("bank") || p.contains("pay") || p.contains("wallet") || p.contains("fnb") || p.contains("capitec") || p.contains("absa") -> AppCategory.FINANCE
-                p.contains("shop") || p.contains("takealot") || p.contains("amazon") -> AppCategory.SHOPPING
-                p.startsWith("com.samsung") || p.startsWith("com.android") || p.startsWith("com.sec") -> AppCategory.SYSTEM
-                else -> AppCategory.TOOLS
-            }
+    /**
+     * Sorts an app into a drawer category: the category the app declares to Android first, then
+     * well-known package names (including Samsung's own apps), then a few word clues.
+     */
+    private fun category(ai: ApplicationInfo): AppCategory {
+        when (ai.category) {
+            ApplicationInfo.CATEGORY_GAME -> return AppCategory.GAMES
+            ApplicationInfo.CATEGORY_AUDIO, ApplicationInfo.CATEGORY_VIDEO -> return AppCategory.MEDIA
+            ApplicationInfo.CATEGORY_IMAGE -> return AppCategory.PHOTOS
+            ApplicationInfo.CATEGORY_SOCIAL -> return AppCategory.SOCIAL
+            ApplicationInfo.CATEGORY_NEWS -> return AppCategory.NEWS
+            ApplicationInfo.CATEGORY_MAPS -> return AppCategory.MAPS
+            ApplicationInfo.CATEGORY_PRODUCTIVITY -> return AppCategory.PRODUCTIVITY
+        }
+        @Suppress("DEPRECATION")
+        if ((ai.flags and ApplicationInfo.FLAG_IS_GAME) != 0) return AppCategory.GAMES
+        val p = ai.packageName.lowercase()
+        fun has(vararg words: String) = words.any { p.contains(it) }
+        return when {
+            has("game", "supercell", "king.", "rovio", "mojang", "roblox", "pubg", "garena", "miniclip", "activision", "ea.gp", "gameloft", "playrix", "zynga") -> AppCategory.GAMES
+            has("whatsapp", "telegram", "signal", "messag", "dialer", "contacts", "android.gm", "mail", "outlook", "skype", "viber", "incallui", "phone", "teams", "zoom", "meet") -> AppCategory.COMMUNICATION
+            has("instagram", "facebook", "katana", "tiktok", "musically", "twitter", "snapchat", "threads", "reddit", "linkedin", "pinterest", "discord", "tumblr", "bereal") -> AppCategory.SOCIAL
+            has("spotify", "music", "deezer", "soundcloud", "podcast", "audible", "netflix", "youtube", "showmax", "dstv", "primevideo", "avod", "disney", "hbo", "video", "radio", "shazam", "tidal", "twitch", "player") -> AppCategory.MEDIA
+            has("gallery", "camera", "photo", "snapseed", "lightroom", "picsart", "vsco", "canva", "capcut", "editor") -> AppCategory.PHOTOS
+            has("maps", "waze", "uber", "bolt", "lyft", "navigation", "transit", "airbnb", "booking", "flight", "travel", "gps") -> AppCategory.MAPS
+            has("bank", "pay", "wallet", "fnb", "capitec", "absa", "nedbank", "standardbank", "tymebank", "discovery", "invest", "crypto", "binance", "luno", "finance", "money") -> AppCategory.FINANCE
+            has("shop", "takealot", "amazon", "ebay", "aliexpress", "temu", "shein", "checkers", "woolworths", "makro", "mrd", "store.") && !has("android.vending") -> AppCategory.SHOPPING
+            has("news", "news24", "bbc", "cnn", "flipboard", "feedly", "medium") -> AppCategory.NEWS
+            has("docs", "sheets", "slides", "office", "word", "excel", "powerpoint", "notion", "notes", "keep", "calendar", "drive", "dropbox", "onedrive", "todo", "task", "evernote", "slack", "trello", "pdf", "reminder") -> AppCategory.PRODUCTIVITY
+            has("settings", "android.vending", "packageinstaller", "sec.android.app.launcher", "samsung.android.app.galaxy", "bixby", "smartthings", "samsung.android.oneconnect", "knox", "securefolder", "devicecare", "lool", "android.systemui") -> AppCategory.SYSTEM
+            has("calculator", "clock", "weather", "file", "myfiles", "recorder", "scanner", "translate", "flashlight", "compass", "browser", "chrome", "firefox", "opera", "sbrowser", "vpn", "keyboard") -> AppCategory.TOOLS
+            p.startsWith("com.samsung") || p.startsWith("com.sec") || p.startsWith("com.android") || p.startsWith("com.google.android") -> AppCategory.SYSTEM
+            else -> AppCategory.OTHER
         }
     }
 
@@ -205,14 +225,69 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                 val bg = d.background?.let { render(it, 192) }
                 val fg = d.foreground?.let { render(it, 192) }
                 val mono = if (Build.VERSION.SDK_INT >= 33) d.monochrome?.let { render(it, 192) } else null
-                IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = mono, dominant = dominant(bg ?: fg))
+                val usableMono = mono?.takeIf { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.5f }
+                val glyph = if (usableMono == null) extractGlyph(render(d, 128).asAndroidBitmap()) else null
+                IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg), glyph = glyph)
             } else {
                 val full = render(badged, 160)
-                IconLayers(full = full, dominant = dominant(full))
+                IconLayers(full = full, dominant = dominant(full), glyph = extractGlyph(render(d, 128).asAndroidBitmap()))
             }
             iconCache.put(app.key, layers); layers
         } catch (_: Throwable) { null }
     }
+
+    /** Share of the icon's inner area covered by opaque pixels (0..1). */
+    private fun coverage(b: Bitmap, inset: Boolean): Float {
+        val w = b.width; val h = b.height
+        val x0 = if (inset) w / 6 else w / 10; val y0 = if (inset) h / 6 else h / 10
+        val step = ((w - 2 * x0) / 32).coerceAtLeast(1)
+        var on = 0; var n = 0
+        var y = y0
+        while (y < h - y0) {
+            var x = x0
+            while (x < w - x0) { n++; if ((b.getPixel(x, y) ushr 24) > 128) on++; x += step }
+            y += step
+        }
+        return if (n == 0) 0f else on.toFloat() / n
+    }
+
+    /**
+     * Cuts the symbol out of a whole icon for Rovian Mono: finds the icon's own background colour
+     * on a ring inside its shape, then keeps only pixels clearly different from it, as white with
+     * alpha. Returns null when no clean symbol stands out (a photo, a busy icon).
+     */
+    private fun extractGlyph(src: Bitmap): ImageBitmap? = try {
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h); src.getPixels(px, 0, w, 0, 0, w, h)
+        val rs = ArrayList<Int>(); val gs = ArrayList<Int>(); val bs = ArrayList<Int>()
+        val cx = w / 2.0; val cy = h / 2.0; val rad = w * 0.36
+        for (i in 0 until 72) {
+            val a = i * Math.PI * 2 / 72
+            val x = (cx + Math.cos(a) * rad).toInt().coerceIn(0, w - 1); val y = (cy + Math.sin(a) * rad).toInt().coerceIn(0, h - 1)
+            val c = px[y * w + x]
+            if ((c ushr 24) > 200) { rs += (c shr 16) and 0xFF; gs += (c shr 8) and 0xFF; bs += c and 0xFF }
+        }
+        if (rs.size < 24) null else {
+            rs.sort(); gs.sort(); bs.sort()
+            val br = rs[rs.size / 2]; val bgc = gs[gs.size / 2]; val bb = bs[bs.size / 2]
+            val out = IntArray(w * h)
+            var on = 0; var n = 0
+            for (i in px.indices) {
+                val c = px[i]; val a = c ushr 24
+                if (a < 16) continue
+                val dr = ((c shr 16) and 0xFF) - br; val dg = ((c shr 8) and 0xFF) - bgc; val db = (c and 0xFF) - bb
+                val dist = Math.sqrt((dr * dr + dg * dg + db * db).toDouble()) / 441.0
+                val k = ((dist - 0.10) / 0.18).coerceIn(0.0, 1.0)
+                val ga = (k * a).toInt()
+                if (ga > 0) out[i] = (ga shl 24) or 0xFFFFFF
+                val x = i % w; val y = i / w
+                if (x > w / 6 && x < w - w / 6 && y > h / 6 && y < h - h / 6) { n++; if (ga > 128) on++ }
+            }
+            val cov = if (n == 0) 0f else on.toFloat() / n
+            if (cov < 0.03f || cov > 0.55f) null
+            else Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888).asImageBitmap()
+        }
+    } catch (_: Throwable) { null }
 
     private fun render(d: Drawable, size: Int): ImageBitmap {
         val b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
@@ -377,7 +452,23 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         start(Intent(Intent.ACTION_VIEW, Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_URI, hit.id)))
     }
 
-    override fun tilt(): Flow<Offset> = callbackFlow {
+    /** True while Forma is on screen; the motion sensor only runs then. Set by MainActivity. */
+    private val visible = MutableStateFlow(false)
+    fun setVisible(v: Boolean) { visible.value = v }
+
+    /**
+     * One shared tilt stream for the wallpaper and the icons: the gravity sensor is registered
+     * only while Forma is visible and someone is listening, and released half a second after.
+     */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val sharedTilt: Flow<Offset> by lazy {
+        visible.flatMapLatest { on -> if (on) sensorTilt() else flowOf(Offset.Zero) }
+            .shareIn(scope, SharingStarted.WhileSubscribed(500), replay = 1)
+    }
+
+    override fun tilt(): Flow<Offset> = sharedTilt
+
+    private fun sensorTilt(): Flow<Offset> = callbackFlow {
         val sm = ctx.getSystemService(SensorManager::class.java)
         val sensor = sm.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
         if (sensor == null) { trySend(Offset.Zero); awaitClose { }; return@callbackFlow }
@@ -673,6 +764,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         val h = (b.height * width.toFloat() / b.width).toInt().coerceAtLeast(1)
         return Bitmap.createScaledBitmap(b, width, h, true).asImageBitmap()
     }
+
+    override val canSetSystemWallpaper: Boolean get() = true
 
     override fun setSystemWallpaper(image: ImageBitmap, home: Boolean, lock: Boolean): Boolean = try {
         val flags = (if (home) WallpaperManager.FLAG_SYSTEM else 0) or (if (lock) WallpaperManager.FLAG_LOCK else 0)

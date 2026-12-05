@@ -8,6 +8,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import com.rovian.forma.model.IconAppearance
 import com.rovian.forma.model.MaterialKind
 import kotlinx.serialization.Serializable
@@ -95,7 +96,23 @@ fun ThemeSpec.palette() = Palette(
     iconTiles = iconTiles, dockTiles = dockTiles, horizon = horizon, tileShadow = tileShadow,
 )
 
-val LocalPalette = compositionLocalOf { BuiltInThemes.Rovian.palette() }
+val LocalPalette = compositionLocalOf { BuiltInThemes.WarmWhite.palette() }
+
+/** WCAG contrast ratio between two colours (1..21). */
+fun contrast(a: Color, b: Color): Float {
+    val la = a.luminance(); val lb = b.luminance()
+    return (maxOf(la, lb) + 0.05f) / (minOf(la, lb) + 0.05f)
+}
+
+/**
+ * Ink for large text on a glass widget: the theme's ink, unless the light part of the wallpaper
+ * behind the tile makes it unreadable, then the theme's deep surface colour instead.
+ */
+fun Palette.widgetInk(topLeft: Boolean = true): Color {
+    if (iconTiles) return ink
+    val behind = lerpColor(if (topLeft) bg.first() else bg[bg.size / 2], glassTint, glassAlpha)
+    return if (contrast(ink, behind) >= 3f) ink else if (contrast(surface, behind) > contrast(ink, behind)) surface else ink
+}
 
 /** Animated palette: a theme change cross-fades every role instead of swapping in one frame. */
 @Composable

@@ -205,13 +205,8 @@ private fun LazyListScope.appearancePage(store: FormaStore, nav: FormaNav) {
 private fun LazyListScope.motionPage(store: FormaStore) {
     val prefs = store.prefs
     item { SectionTitle("Rendering profile") }
-    items(RenderProfile.entries) { rp ->
-        val on = prefs.renderProfile == rp
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), active = on, strength = if (on) 1.5f else 1f)
-            .pressable(scaleDown = 0.98f) { store.updatePrefs { it.copy(renderProfile = rp) } }.padding(Space.s4), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { T(rp.label, TypeScale.headline); Muted(rp.blurb, TypeScale.caption) }
-            if (on) Icon(Icons.Rounded.CheckCircle, null, tint = LocalPalette.current.accent)
-        }
+    item {
+        OptionList(RenderProfile.entries, prefs.renderProfile, { it.label }, { it.blurb }) { rp -> store.updatePrefs { it.copy(renderProfile = rp) } }
     }
     item { SectionTitle("Motion") }
     item {
@@ -265,13 +260,8 @@ private fun LazyListScope.notificationsPage(store: FormaStore) {
 private fun LazyListScope.centrePage(store: FormaStore) {
     val prefs = store.prefs
     item { SectionTitle("Layout") }
-    items(CentreMode.entries) { m ->
-        val on = prefs.centreMode == m
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), active = on, strength = if (on) 1.5f else 1f)
-            .pressable(scaleDown = 0.98f) { store.updatePrefs { it.copy(centreMode = m) } }.padding(Space.s4), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { T(m.label, TypeScale.headline); Muted(m.blurb, TypeScale.caption) }
-            if (on) Icon(Icons.Rounded.CheckCircle, null, tint = LocalPalette.current.accent)
-        }
+    item {
+        OptionList(CentreMode.entries, prefs.centreMode, { it.label }, { it.blurb }) { m -> store.updatePrefs { it.copy(centreMode = m) } }
     }
     item {
         GroupCard(Modifier.padding(top = Space.s4)) {
@@ -311,7 +301,7 @@ private fun LazyListScope.appsPage(store: FormaStore) {
             prefs.appPairs.forEach { pair ->
                 val a = store.appByKey(pair.first); val b = store.appByKey(pair.second)
                 if (a != null && b != null) SettingRow("${a.label} + ${b.label}", "Opens in split screen", Icons.Rounded.ViewAgenda, onClick = { store.platform.launchPair(a, b) }) {
-                    Icon(Icons.Rounded.Delete, "Remove", tint = LocalPalette.current.inkMuted, modifier = Modifier.size(20.dp).pressable { store.removePair(pair.id) })
+                    ConfirmDelete("pair", verb = "Remove") { store.removePair(pair.id) }
                 }
             }
             val recent = store.recents(2)
@@ -361,7 +351,7 @@ private fun LazyListScope.experiencePage(store: FormaStore) {
         val current = remember(tick) { platform.currentHomeLabel() }
         GroupCard {
             Column(Modifier.padding(Space.s5)) {
-                Muted("ACTIVE HOME EXPERIENCE", TypeScale.caption)
+                Muted("Active Home experience", TypeScale.section)
                 T(current, TypeScale.title2, modifier = Modifier.padding(top = 4.dp))
                 Muted(when (isDefault) {
                     true -> "Rovian is your Home screen. One UI is still installed and untouched."
@@ -388,7 +378,7 @@ private fun LazyListScope.experiencePage(store: FormaStore) {
                         "Go to Apps › Choose default apps › Home app.",
                         "Choose Rovian.",
                     ).forEachIndexed { i, s ->
-                        Row(Modifier.padding(vertical = 4.dp)) { T("${i + 1}.", TypeScale.callout, LocalPalette.current.accent); Spacer(Modifier.width(Space.s2)); T(s, TypeScale.callout) }
+                        Row(Modifier.padding(vertical = 4.dp)) { T("${i + 1}.", TypeScale.callout, LocalPalette.current.inkMuted); Spacer(Modifier.width(Space.s2)); T(s, TypeScale.callout) }
                     }
                     Muted("Or just open the Rovian app from One UI and tap Make Rovian my Home screen. Your layout, widgets, profiles and EXO account are kept while you're away.", TypeScale.caption, modifier = Modifier.padding(top = Space.s2))
                 }
@@ -429,7 +419,7 @@ private fun LazyListScope.profilesPage(store: FormaStore) {
             }
             PillButton("Use", primary = true) { store.applyProfile(pr.id) }
             Spacer(Modifier.width(Space.s2))
-            Icon(Icons.Rounded.Delete, "Delete", tint = LocalPalette.current.inkMuted, modifier = Modifier.size(22.dp).pressable { store.deleteProfile(pr.id) })
+            ConfirmDelete(pr.name) { store.deleteProfile(pr.id) }
         }
     }
     item { Muted("Switching profiles changes the layout, theme, icons and wallpaper together, and you can switch back any time.", TypeScale.caption, modifier = Modifier.padding(Space.s3)) }
@@ -440,7 +430,7 @@ private fun LazyListScope.exoPage(store: FormaStore) {
     item {
         GroupCard {
             Column(Modifier.padding(Space.s5)) {
-                Muted("EXO HOME", TypeScale.caption)
+                Muted("EXO Home", TypeScale.section)
                 T(if (caps.isEmpty()) "No Rovian apps connected" else "${caps.map { it.packageName }.distinct().size} Rovian apps connected", TypeScale.title2, modifier = Modifier.padding(top = 4.dp))
                 Muted("EXO finds Rovian apps through documented Android intents. Each app keeps its own permissions; Rovian never reads another app's private data.", TypeScale.callout, modifier = Modifier.padding(top = 4.dp))
             }

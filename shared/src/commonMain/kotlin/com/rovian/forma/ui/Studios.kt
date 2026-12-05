@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.BuiltInThemes
 import com.rovian.forma.design.LocalPalette
@@ -62,31 +63,45 @@ private fun Color.toLong(): Long {
     return ((a.toLong() and 0xFF) shl 24) or ((r.toLong() and 0xFF) shl 16) or ((g.toLong() and 0xFF) shl 8) or (b.toLong() and 0xFF)
 }
 
-/** A miniature Home screen drawn entirely with one theme's tokens. */
+/**
+ * A miniature of the real Home layout (date widget, app tiles, search, dock) drawn with one
+ * theme's tokens, so the gallery shows what applying the theme will look like.
+ */
 @Composable
 fun ThemePreview(spec: ThemeSpec, store: FormaStore, modifier: Modifier = Modifier) {
     val pal = spec.palette()
+    val now = rememberNow()
+    val apps = remember(store.platform.apps.value) { store.platform.apps.value.filter { !it.isSystem }.ifEmpty { store.platform.apps.value }.take(12) }
     CompositionLocalProvider(LocalPalette provides pal) {
-        Box(modifier.clip(RoundedCornerShape(24.dp))) {
+        androidx.compose.foundation.layout.BoxWithConstraints(modifier.clip(RoundedCornerShape(24.dp))) {
             ThemeBackdrop(pal, com.rovian.forma.design.Effects(ambientLight = false))
-            Column(Modifier.fillMaxSize().padding(10.dp)) {
-                Row(Modifier.fillMaxWidth().height(52.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.weight(1f).fillMaxSize().glass(RoundedCornerShape(14.dp), spec.widgetMaterial).padding(6.dp)) {
-                        T("24°", TypeScale.headline, pal.ink)
+            val cell = (maxWidth - 16.dp) / 4
+            val icon = cell * 0.72f
+            Column(Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 12.dp)) {
+                Row(Modifier.fillMaxWidth()) {
+                    // The date widget, two cells square, as on the benchmark Home.
+                    Box(Modifier.size(cell * 2).padding(cell * 0.07f).glass(RoundedCornerShape(cell * 0.32f), spec.widgetMaterial), contentAlignment = Alignment.Center) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            T(dateLine(now).take(3).uppercase(), TypeScale.caption.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.sp, fontSize = (cell.value * 0.2f).sp), pal.ink)
+                            T("${now.dayOfMonth}", TypeScale.title1.copy(fontWeight = FontWeight.SemiBold, fontSize = (cell.value * 0.62f).sp, lineHeight = (cell.value * 0.66f).sp), pal.ink)
+                        }
                     }
-                    Box(Modifier.weight(1f).fillMaxSize().glass(RoundedCornerShape(14.dp), spec.widgetMaterial).padding(6.dp)) {
-                        T("09:41", TypeScale.headline.copy(fontWeight = FontWeight.Light), pal.ink)
+                    Column {
+                        apps.take(4).chunked(2).forEach { row ->
+                            Row { row.forEach { a -> Box(Modifier.size(cell), contentAlignment = Alignment.Center) { AppIcon(a, spec.iconAppearance, icon) } } }
+                        }
                     }
+                }
+                apps.drop(4).take(4).let { row ->
+                    Row { row.forEach { a -> Box(Modifier.size(cell), contentAlignment = Alignment.Center) { AppIcon(a, spec.iconAppearance, icon) } } }
                 }
                 Spacer(Modifier.weight(1f))
-                val apps = store.platform.apps.value.take(8)
-                apps.chunked(4).forEach { row ->
-                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        row.forEach { a -> AppIcon(a, spec.iconAppearance, 26.dp) }
-                    }
-                }
-                Spacer(Modifier.height(6.dp))
-                Box(Modifier.fillMaxWidth().height(22.dp).glass(RoundedCornerShape(50), spec.material))
+                Box(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 6.dp).size(cell * 1.1f, cell * 0.3f).glass(RoundedCornerShape(50), spec.material))
+                val dock = apps.drop(8).take(4).ifEmpty { apps.take(4) }
+                Row(
+                    Modifier.align(Alignment.CenterHorizontally)
+                        .then(if (pal.dockTiles) Modifier else Modifier.glass(RoundedCornerShape(cell * 0.4f), spec.material).padding(horizontal = 4.dp)),
+                ) { dock.forEach { a -> Box(Modifier.size(cell * 0.92f), contentAlignment = Alignment.Center) { AppIcon(a, spec.iconAppearance, icon * 0.92f) } } }
             }
         }
     }
@@ -106,17 +121,17 @@ fun ThemeGallery(store: FormaStore, nav: FormaNav) {
                 item(span = { GridItemSpan(2) }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
                         PillButton("Revert", Icons.Rounded.Undo, enabled = store.prefs.previousThemeId != null) { store.revertTheme() }
-                        PillButton("Default Rovian", Icons.Rounded.Restore) { store.restoreDefaultTheme() }
+                        PillButton("Restore default", Icons.Rounded.Restore) { store.restoreDefaultTheme() }
                     }
                 }
                 items(store.allThemes, key = { it.id }) { spec ->
                     val active = spec.id == store.prefs.themeId
                     Column(Modifier.pressable { editing = spec }) {
                         ThemePreview(spec, store, Modifier.fillMaxWidth().aspectRatio(0.62f)
-                            .then(if (active) Modifier.border(2.dp, p.accent, RoundedCornerShape(24.dp)) else Modifier))
+                            .then(if (active) Modifier.border(2.dp, p.ink, RoundedCornerShape(24.dp)) else Modifier))
                         Row(Modifier.padding(top = Space.s2), verticalAlignment = Alignment.CenterVertically) {
                             T(spec.name, TypeScale.callout.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f), maxLines = 1)
-                            if (active) Icon(Icons.Rounded.CheckCircle, "Active", tint = p.accent, modifier = Modifier.size(18.dp))
+                            if (active) Icon(Icons.Rounded.CheckCircle, "In use", tint = p.ink, modifier = Modifier.size(18.dp))
                         }
                         Muted(spec.category + if (spec.basedOn != null) " · Personal" else "", TypeScale.caption)
                     }
@@ -145,10 +160,10 @@ private fun ThemeEditor(store: FormaStore, original: ThemeSpec, onClose: () -> U
                         Muted(spec.description, TypeScale.callout, modifier = Modifier.padding(bottom = Space.s3))
                         Row(horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
                             Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), spec.widgetMaterial).padding(Space.s4)) {
-                                Column { Muted("WIDGET", TypeScale.caption); T("24°", TypeScale.title1.copy(fontWeight = FontWeight.Light)); Muted("Partly cloudy", TypeScale.caption) }
+                                Column { val now = rememberNow(); Muted("Widget", TypeScale.section); T(hm(now), TypeScale.title1.copy(fontWeight = FontWeight.Light)); Muted(dateLine(now), TypeScale.caption) }
                             }
                             Box(Modifier.weight(1f).height(110.dp).glass(shapeXl(), spec.material).padding(Space.s4)) {
-                                Column { Muted("SURFACE", TypeScale.caption); T(spec.material.label, TypeScale.callout); Box(Modifier.padding(top = 8.dp).clip(RoundedCornerShape(50)).background(pal.accent).padding(horizontal = 12.dp, vertical = 6.dp)) { T("Accent", TypeScale.caption, pal.accentInk) } }
+                                Column { Muted("Surface", TypeScale.section); T(spec.material.label, TypeScale.callout); Box(Modifier.padding(top = 8.dp).clip(RoundedCornerShape(50)).background(pal.accent).padding(horizontal = 12.dp, vertical = 6.dp)) { T("Accent", TypeScale.caption, pal.accentInk) } }
                             }
                         }
                         Row(Modifier.fillMaxWidth().padding(vertical = Space.s4), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -228,16 +243,10 @@ fun IconStudio(store: FormaStore, nav: FormaNav) {
                 item { SectionTitle("Appearance") }
                 item {
                     Column {
-                        IconAppearance.entries.forEach { a ->
-                            val on = store.globalAppearance == a
-                            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), active = on, strength = if (on) 1.5f else 1f)
-                                .pressable(scaleDown = 0.98f) { store.updatePrefs { it.copy(iconAppearance = a) } }.padding(Space.s3), verticalAlignment = Alignment.CenterVertically) {
-                                preview.firstOrNull()?.let { AppIcon(it, a, 40.dp) }
-                                Spacer(Modifier.width(Space.s3))
-                                Column(Modifier.weight(1f)) { T(a.label, TypeScale.headline); Muted(a.blurb, TypeScale.caption) }
-                                if (on) Icon(Icons.Rounded.CheckCircle, null, tint = p.accent)
-                            }
-                        }
+                        OptionList(
+                            IconAppearance.entries, store.globalAppearance, { it.label }, { it.blurb },
+                            leading = { a -> preview.firstOrNull()?.let { AppIcon(it, a, 40.dp) } },
+                        ) { a -> store.updatePrefs { it.copy(iconAppearance = a) } }
                         if (prefs.iconAppearance != null) PillButton("Follow the theme's choice", Icons.Rounded.Palette, modifier = Modifier.padding(top = Space.s2)) {
                             store.updatePrefs { it.copy(iconAppearance = null) }
                         }

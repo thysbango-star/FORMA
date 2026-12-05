@@ -110,11 +110,10 @@ private fun Hello() {
     var show by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(400); show = true }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        GlassRing(72.dp, spinning = !show)
-        Spacer(Modifier.height(Space.s6))
+        // No orb, no glow: the horizon behind is the identity; the words carry the moment.
         if (show) TextReveal("Hello", TypeScale.display.copy(fontSize = 64.sp, fontWeight = FontWeight.SemiBold), LocalPalette.current.ink, 900)
         Spacer(Modifier.height(Space.s3))
-        if (show) TextReveal("Welcome to Rovian. Beautiful software should also be effortless.", TypeScale.body, LocalPalette.current.inkMuted, 1400)
+        if (show) TextReveal("Your new Home screen takes a minute to set up. One UI stays installed, one tap away.", TypeScale.body, LocalPalette.current.inkMuted, 1400)
     }
 }
 
@@ -132,7 +131,7 @@ private fun ChooseTheme(store: FormaStore) {
             val on = store.prefs.themeId == t.id
             Column(Modifier.width(150.dp).pressable { store.applyTheme(t.id) }) {
                 ThemePreview(t, store, Modifier.fillMaxWidth().aspectRatio(0.6f)
-                    .then(if (on) Modifier.border(2.dp, LocalPalette.current.accent, RoundedCornerShape(24.dp)) else Modifier))
+                    .then(if (on) Modifier.border(2.dp, LocalPalette.current.ink, RoundedCornerShape(24.dp)) else Modifier))
                 T(t.name, TypeScale.callout, modifier = Modifier.padding(top = Space.s2), maxLines = 1)
             }
         }
@@ -144,15 +143,10 @@ private fun ChooseIcons(store: FormaStore) {
     val apps by store.platform.apps.collectAsState()
     StepTitle("Icon appearance", "Original keeps every app's branding. Glass and Spatial turn icons into crafted objects.")
     val sample = apps.filter { !it.isSystem }.ifEmpty { apps }.take(4)
-    IconAppearance.entries.forEach { a ->
-        val on = store.globalAppearance == a
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), active = on, strength = if (on) 1.5f else 1f)
-            .pressable(scaleDown = 0.98f) { store.updatePrefs { it.copy(iconAppearance = a) } }.padding(Space.s3), verticalAlignment = Alignment.CenterVertically) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { sample.forEachIndexed { i, app -> AppIcon(app, a, 36.dp, i) } }
-            Spacer(Modifier.width(Space.s3))
-            Column(Modifier.weight(1f)) { T(a.label, TypeScale.headline); Muted(a.blurb, TypeScale.caption, maxLines = 2) }
-        }
-    }
+    OptionList(
+        IconAppearance.entries, store.globalAppearance, { it.label }, { it.blurb },
+        leading = { a -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { sample.take(3).forEachIndexed { i, app -> AppIcon(app, a, 32.dp, i) } } },
+    ) { a -> store.updatePrefs { it.copy(iconAppearance = a) } }
 }
 
 @Composable
@@ -166,25 +160,13 @@ private fun ChooseNavigation(store: FormaStore) {
         }
     }
     Spacer(Modifier.height(Space.s3))
-    CentreMode.entries.forEach { m ->
-        val on = store.prefs.centreMode == m
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), active = on, strength = if (on) 1.5f else 1f)
-            .pressable(scaleDown = 0.98f) { store.updatePrefs { it.copy(centreMode = m) } }.padding(Space.s4)) {
-            Column { T(m.label, TypeScale.headline); Muted(m.blurb, TypeScale.caption) }
-        }
-    }
+    OptionList(CentreMode.entries, store.prefs.centreMode, { it.label }, { it.blurb }) { m -> store.updatePrefs { it.copy(centreMode = m) } }
 }
 
 @Composable
 private fun ChooseProfile(store: FormaStore) {
     StepTitle("Effects and performance", "Rovian adapts its glass and motion to your device. Balanced suits most phones, including the Galaxy A series.")
-    RenderProfile.entries.forEach { rp ->
-        val on = store.prefs.renderProfile == rp
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(shapeLg(), active = on, strength = if (on) 1.5f else 1f)
-            .pressable(scaleDown = 0.98f) { store.updatePrefs { it.copy(renderProfile = rp) } }.padding(Space.s4)) {
-            Column { T(rp.label, TypeScale.headline); Muted(rp.blurb, TypeScale.caption) }
-        }
-    }
+    OptionList(RenderProfile.entries, store.prefs.renderProfile, { it.label }, { it.blurb }) { rp -> store.updatePrefs { it.copy(renderProfile = rp) } }
 }
 
 @Composable

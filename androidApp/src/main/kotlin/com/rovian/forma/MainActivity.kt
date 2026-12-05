@@ -132,7 +132,9 @@ class MainActivity : ComponentActivity(), ActivityHost {
             "icons" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.IconStudio) }
             "settings" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.EXPERIENCE)) }
             "write" -> { app.nav.home(); app.nav.openIntelligence(IntelMode.WRITE, "Dinner is booked for Friday at 19:30 at the Marble Restaurant. i will bring the the cake.") }
-            "glance" -> { app.nav.home(); app.nav.homePageRequest = 0 }
+            "glance" -> { app.nav.home(); app.nav.homePageRequest = 1 }
+            "wallpaper" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.WallpaperStudio) }
+            "motion" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.MOTION)) }
         }
         when {
             intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME) -> if (!fresh) app.nav.home()
@@ -155,8 +157,8 @@ class MainActivity : ComponentActivity(), ActivityHost {
         }
     }
 
-    override fun onStart() { super.onStart(); try { app.platform.widgetHost.startListening() } catch (_: Throwable) {} }
-    override fun onStop() { super.onStop(); try { app.platform.widgetHost.stopListening() } catch (_: Throwable) {} }
+    override fun onStart() { super.onStart(); app.platform.setVisible(true); try { app.platform.widgetHost.startListening() } catch (_: Throwable) {} }
+    override fun onStop() { super.onStop(); app.platform.setVisible(false); try { app.platform.widgetHost.stopListening() } catch (_: Throwable) {} }
     override fun onResume() { super.onResume(); app.platform.onResume(); app.store.wakeUp() }
     override fun onDestroy() { if (app.platform.host === this) app.platform.host = null; super.onDestroy() }
 

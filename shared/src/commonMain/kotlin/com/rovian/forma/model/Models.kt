@@ -14,8 +14,8 @@ data class AppInfo(
 
 enum class AppCategory(val label: String) {
     SOCIAL("Social"), COMMUNICATION("Communication"), PRODUCTIVITY("Productivity"),
-    MEDIA("Music & video"), PHOTOS("Photos"), GAMES("Games"), NEWS("News"),
-    MAPS("Navigation"), TOOLS("Tools"), SHOPPING("Shopping"), FINANCE("Finance"),
+    MEDIA("Music and video"), PHOTOS("Photos"), GAMES("Games"), NEWS("News"),
+    MAPS("Maps and travel"), TOOLS("Tools"), SHOPPING("Shopping"), FINANCE("Finance"),
     SYSTEM("System"), OTHER("Other")
 }
 
@@ -31,8 +31,8 @@ enum class IconAppearance(val label: String, val blurb: String) {
 
 @Serializable
 enum class MaterialKind(val label: String) {
-    GLASS("Vibecode Glass"), CRYSTAL("Vibecode Crystal"), MATTE("Vibecode Matte"),
-    FROST("Vibecode Frost"), POLISHED("Vibecode Polished"), DEEP("Deep glass"), SOLID("Solid"),
+    GLASS("Clear glass"), CRYSTAL("Crystal"), MATTE("Matted glass"),
+    FROST("Frost"), POLISHED("Polished"), DEEP("Deep glass"), SOLID("Solid"),
 }
 
 @Serializable
@@ -103,7 +103,7 @@ data class HomeLayout(
 
 @Serializable
 enum class SwipeDownAction(val label: String) {
-    CONTROL_CENTRE("Rovian Control Centre"), NOTIFICATIONS("Rovian notifications"), SEARCH("Search"), NOTHING("Nothing")
+    CONTROL_CENTRE("Control Centre"), NOTIFICATIONS("Notifications"), APP_DRAWER("App drawer"), SEARCH("Search"), NOTHING("Nothing")
 }
 
 @Serializable
@@ -153,6 +153,9 @@ data class Prefs(
     val showLabels: Boolean = false,
     val spacing: Float = 1f,
     val renderProfile: RenderProfile = RenderProfile.BALANCED,
+    /** Keep the phone's own wallpaper (start-up, lock screen) the same as Rovian's. */
+    val syncSystemWallpaper: Boolean = true,
+    val systemWallpaperKey: String = "",
     val reduceMotion: Boolean = false,
     val reduceTransparency: Boolean = false,
     val motionIntensity: Float = 1f,

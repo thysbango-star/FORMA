@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,8 +27,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
+
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -234,8 +235,8 @@ private fun SmallTile(store: FormaStore, t: ControlTile, editing: Boolean, modif
 private fun EditArrows(store: FormaStore, id: String) {
     val p = LocalPalette.current
     Row {
-        Icon(Icons.Rounded.ChevronLeft, "Move earlier", tint = p.ink, modifier = Modifier.size(22.dp).pressable { move(store, id, -1) })
-        Icon(Icons.Rounded.ChevronRight, "Move later", tint = p.ink, modifier = Modifier.size(22.dp).pressable { move(store, id, 1) })
+        IconAction(Icons.Rounded.ChevronLeft, "Move earlier", tint = p.ink) { move(store, id, -1) }
+        IconAction(Icons.Rounded.ChevronRight, "Move later", tint = p.ink) { move(store, id, 1) }
     }
 }
 
@@ -263,14 +264,12 @@ private fun stateText(t: ControlTile) = when (t.kind) {
 private fun LevelSlider(store: FormaStore, t: ControlTile, icon: androidx.compose.ui.graphics.vector.ImageVector) {
     val p = LocalPalette.current
     var v by remember(t.level) { mutableStateOf(t.level ?: 0.5f) }
-    Row(Modifier.fillMaxWidth().padding(bottom = Space.s3).glass(RoundedCornerShape(50), strength = 1.2f).padding(horizontal = Space.s4),
+    Row(Modifier.fillMaxWidth().padding(bottom = Space.s3).heightIn(min = 56.dp).glass(RoundedCornerShape(50), strength = 1.2f).padding(horizontal = Space.s4),
         verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, t.label, tint = p.ink, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(Space.s2))
-        Slider(v, { v = it; store.platform.setLevel(t.id, it) }, Modifier.weight(1f),
-            enabled = t.kind != ControlKind.UNAVAILABLE,
-            colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = p.ink, inactiveTrackColor = p.ink.copy(alpha = 0.15f)))
-        if (t.kind == ControlKind.NEEDS_PERMISSION) Badge("Allow")
+        Icon(icon, null, tint = p.ink, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(Space.s3))
+        RovianSlider(v, { v = it; store.platform.setLevel(t.id, it) }, modifier = Modifier.weight(1f), label = t.label)
+        if (t.kind == ControlKind.NEEDS_PERMISSION) { Spacer(Modifier.width(Space.s2)); Badge("Allow") }
     }
 }
 
@@ -286,11 +285,11 @@ private fun MediaCard(store: FormaStore) {
             T(m.title, TypeScale.headline, maxLines = 1)
             Muted(m.artist, TypeScale.callout, maxLines = 1)
         }
-        Icon(Icons.Rounded.SkipPrevious, "Previous", tint = p.ink, modifier = Modifier.size(32.dp).pressable { platform.mediaAction(MediaAction.PREVIOUS) })
+        IconAction(Icons.Rounded.SkipPrevious, "Previous", glyph = 30.dp) { platform.mediaAction(MediaAction.PREVIOUS) }
         Box(Modifier.size(48.dp).glass(CircleShape, strength = 2f, active = true).pressable { platform.mediaAction(MediaAction.PLAY_PAUSE) }, contentAlignment = Alignment.Center) {
             Icon(if (m.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Play or pause", tint = p.ink, modifier = Modifier.size(28.dp))
         }
-        Icon(Icons.Rounded.SkipNext, "Next", tint = p.ink, modifier = Modifier.size(32.dp).pressable { platform.mediaAction(MediaAction.NEXT) })
+        IconAction(Icons.Rounded.SkipNext, "Next", glyph = 30.dp) { platform.mediaAction(MediaAction.NEXT) }
     }
 }
 
@@ -318,7 +317,7 @@ private fun NotificationList(store: FormaStore, nav: FormaNav) {
     val prefs = store.prefs
     if (!platform.hasPermission(PermissionKind.NOTIFICATIONS)) {
         GroupCard(Modifier.padding(bottom = Space.s4)) {
-            EmptyNote(Icons.Rounded.NotificationsActive, "See notifications in Rovian", PermissionKind.NOTIFICATIONS.why, "Allow access") {
+            EmptyNote(Icons.Rounded.NotificationsActive, "Show them here", PermissionKind.NOTIFICATIONS.why, "Allow access") {
                 platform.requestPermission(PermissionKind.NOTIFICATIONS)
             }
         }

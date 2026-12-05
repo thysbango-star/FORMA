@@ -21,6 +21,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -85,14 +87,17 @@ fun AppIcon(
     index: Int = 0,
     badge: Int = 0,
     modifier: Modifier = Modifier,
+    describe: Boolean = true,
 ) {
     val platform = LocalPlatform.current
+    // Icons are drawn, so they carry the app's name for screen readers (unless a label shows it).
+    val described = if (describe) modifier.semantics { contentDescription = app.label } else modifier
     // Icons decode off the main thread; a cached icon shows on the first frame.
     val layers by androidx.compose.runtime.produceState(platform.cachedIcon(app), app.key) {
         if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { platform.icon(app) }
     }
-    if (appearance == IconAppearance.MONO) MonoIcon(layers, size, badge, modifier)
-    else IconArt(layers, app.label, appearance, size, index, badge, modifier)
+    if (appearance == IconAppearance.MONO) MonoIcon(layers, size, badge, described)
+    else IconArt(layers, app.label, appearance, size, index, badge, described)
 }
 
 /**
@@ -114,6 +119,7 @@ fun MonoIcon(layers: IconLayers?, size: Dp, badge: Int = 0, modifier: Modifier =
             val glyphScale = if (p.iconTiles) 0.62f else 0.9f
             val ink = ColorFilter.tint(p.ink, BlendMode.SrcIn)
             when {
+                l.glyph != null -> layer(l.glyph, 1f, false, ink, glyphScale * 1.18f)
                 l.monochrome != null -> layer(l.monochrome, 1f, true, ink, glyphScale * 1.18f)
                 l.foreground != null -> layer(l.foreground, 1f, true, ink, glyphScale * 1.18f)
                 else -> layer(l.full, 0.92f, false, grayscale, glyphScale * 0.8f)
@@ -210,7 +216,7 @@ fun LabeledIcon(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        AppIcon(app, appearance, size, index, badge)
+        AppIcon(app, appearance, size, index, badge, describe = !showLabel)
         if (showLabel) {
             androidx.compose.material3.Text(
                 app.label, style = TypeScale.label, color = LocalPalette.current.ink, maxLines = 1,

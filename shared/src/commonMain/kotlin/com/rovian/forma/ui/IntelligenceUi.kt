@@ -174,7 +174,7 @@ private fun PanelHeader(title: String, nav: FormaNav) {
         Icon(Icons.Rounded.AutoAwesome, null, tint = Color(0xFFD9C8FF), modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(Space.s2))
         T(title, TypeScale.headline, Ink, modifier = Modifier.weight(1f))
-        Icon(Icons.Rounded.Close, "Close", tint = Ink.copy(alpha = 0.7f), modifier = Modifier.size(24.dp).pressable { nav.back() })
+        IconAction(Icons.Rounded.Close, "Close", tint = Ink.copy(alpha = 0.7f), glyph = 24.dp) { nav.back() }
     }
 }
 

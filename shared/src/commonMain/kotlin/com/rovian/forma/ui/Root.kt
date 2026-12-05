@@ -14,6 +14,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -29,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -146,6 +149,7 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
         val tilt = tiltFlow.collectAsState(Offset.Zero)
         val sample = images.sample?.takeIf { store.prefs.wallpaper.kind != WallpaperKind.THEME && rootSize.width > 0 }
             ?.let { BackdropSample(it, rootSize) }
+        SystemWallpaperSync(store, images, rootSize)
         CompositionLocalProvider(LocalTilt provides tilt, LocalBackdropSample provides sample) {
             Box(Modifier.fillMaxSize().background(LocalPalette.current.surface).onSizeChanged { rootSize = it }) {
                 when {
@@ -170,8 +174,8 @@ private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) 
         transitionSpec = { overlayTransition(initialState, targetState) },
         label = "overlay",
     ) { route ->
-        when (route) {
-            null -> Box(Modifier.fillMaxSize())
+        if (route == null) { Box(Modifier.fillMaxSize()); return@AnimatedContent }
+        WidthCap { when (route) {
             Route.Library -> AppLibrary(store, nav)
             is Route.Search -> SearchScreen(store, nav, route.query, route.nebula)
             is Route.Centre -> ControlCentre(store, nav, route.tab)
@@ -182,6 +186,20 @@ private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) 
             is Route.Folder -> FolderSheet(store, nav, route.id)
             is Route.AddWidget -> WidgetPicker(store, nav, route.page)
             is Route.Intelligence -> IntelligenceScreen(store, nav, route.mode)
+        } }
+    }
+}
+
+/**
+ * On wide windows (tablets, laptops) panels keep a readable width and sit centred, instead of
+ * stretching settings rows and app grids across the whole screen.
+ */
+@Composable
+private fun WidthCap(content: @Composable () -> Unit) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (maxWidth <= 720.dp) content()
+        else Box(Modifier.fillMaxSize().background(LocalPalette.current.bg[1]), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
+            Box(Modifier.widthIn(max = 680.dp).fillMaxHeight()) { content() }
         }
     }
 }
@@ -192,6 +210,9 @@ private fun overlayTransition(from: Route?, to: Route?): ContentTransform {
         to is Route.Centre -> (slideInVertically(Motion.settle()) { -it / 3 } + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
         from is Route.Centre && to == null -> fadeIn(tween(d)) togetherWith (slideOutVertically(tween(d)) { -it / 4 } + fadeOut(tween(d)))
         to == Route.Library -> (slideInVertically(Motion.settle()) { it / 3 } + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
+        // Search grows out of the Search label at the bottom of Home, and shrinks back into it.
+        to is Route.Search && from == null -> (scaleIn(Motion.rise(), initialScale = 0.9f, transformOrigin = TransformOrigin(0.5f, 0.94f)) + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
+        from is Route.Search && to == null -> fadeIn(tween(d)) togetherWith (scaleOut(tween(d), targetScale = 0.92f, transformOrigin = TransformOrigin(0.5f, 0.94f)) + fadeOut(tween(d / 2)))
         from == Route.Library && to == null -> fadeIn(tween(d)) togetherWith (slideOutVertically(tween(d)) { it / 4 } + fadeOut(tween(d)))
         // dialogs and sheets rise a touch past their place: scale 0.92 -> 1
         else -> (scaleIn(Motion.rise(), initialScale = 0.92f) + fadeIn(tween(d))) togetherWith (scaleOut(tween(d), targetScale = 0.96f) + fadeOut(tween(d / 2)))

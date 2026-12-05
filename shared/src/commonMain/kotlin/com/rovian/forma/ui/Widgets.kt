@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.em
 import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalPalette
+import com.rovian.forma.design.widgetInk
 import com.rovian.forma.design.Space
 import com.rovian.forma.design.TypeScale
 import com.rovian.forma.design.glass
@@ -138,10 +139,11 @@ private fun DateWidget(store: FormaStore) {
         store.platform.apps.value.firstOrNull { it.packageName.contains("calendar", true) }?.let { store.launch(it) }
     }, contentAlignment = Alignment.Center) {
         val unit = maxHeight.value
+        val ink = p.widgetInk()
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            T(weekdayShort[now.dayOfWeek.ordinal], TypeScale.title1.copy(fontSize = (unit * 0.2f).sp, lineHeight = (unit * 0.22f).sp, fontWeight = FontWeight.Bold), p.ink)
+            T(weekdayShort[now.dayOfWeek.ordinal], TypeScale.title1.copy(fontSize = (unit * 0.2f).sp, lineHeight = (unit * 0.22f).sp, fontWeight = FontWeight.Bold), ink)
             T(now.dayOfMonth.toString(), TypeScale.display.copy(fontSize = (unit * 0.5f).sp, lineHeight = (unit * 0.52f).sp, fontWeight = FontWeight.SemiBold,
-                letterSpacing = (-0.03).em), p.ink)
+                letterSpacing = (-0.03).em), ink)
         }
     }
 }
@@ -162,7 +164,10 @@ private fun AgendaWidget(store: FormaStore) {
         }
         Spacer(Modifier.height(8.dp))
         if (!platform.hasPermission(PermissionKind.CALENDAR)) {
-            Muted("Allow calendar access to see your day here.", TypeScale.callout, modifier = Modifier.pressable { platform.requestPermission(PermissionKind.CALENDAR) })
+            Spacer(Modifier.weight(1f))
+            T("See your day here", TypeScale.headline)
+            Muted("Your next events, read from the calendar on this phone.", TypeScale.caption, modifier = Modifier.padding(top = 2.dp, bottom = Space.s3))
+            PillButton("Allow calendar", Icons.Rounded.Event) { platform.requestPermission(PermissionKind.CALENDAR) }
             return@Column
         }
         val upcoming = events.filter { it.end > nowMs }.take(3)
@@ -185,7 +190,7 @@ private fun WidgetTitle(icon: ImageVector, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, tint = p.inkMuted, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(6.dp))
-        T(text.uppercase(), TypeScale.caption, p.inkMuted, maxLines = 1)
+        T(text, TypeScale.section, p.inkMuted, maxLines = 1)
     }
 }
 
@@ -262,7 +267,7 @@ private fun CalendarWidget(store: FormaStore, w: Int) {
         Row(verticalAlignment = Alignment.Bottom) {
             T(now.dayOfMonth.toString(), TypeScale.title1.copy(fontWeight = FontWeight.Light))
             Spacer(Modifier.width(6.dp))
-            T(dayNames[now.dayOfWeek.ordinal].uppercase(), TypeScale.caption, p.accent, modifier = Modifier.padding(bottom = 6.dp))
+            T(dayNames[now.dayOfWeek.ordinal], TypeScale.callout, p.inkMuted, modifier = Modifier.padding(bottom = 4.dp))
         }
         if (!platform.hasPermission(PermissionKind.CALENDAR)) {
             Spacer(Modifier.weight(1f))
@@ -296,8 +301,17 @@ private fun MusicWidget(store: FormaStore, nav: FormaNav) {
         if (m == null) {
             Spacer(Modifier.weight(1f))
             if (!platform.hasPermission(PermissionKind.NOTIFICATIONS)) {
-                Muted("Allow notification access to control music here.", TypeScale.caption, modifier = Modifier.pressable { platform.requestPermission(PermissionKind.NOTIFICATIONS) })
-            } else Muted("Nothing playing.", TypeScale.caption)
+                T("Control music from Home", TypeScale.headline)
+                Muted("Needs notification access, which stays on this phone.", TypeScale.caption, modifier = Modifier.padding(top = 2.dp, bottom = Space.s3))
+                PillButton("Allow access", Icons.Rounded.Notifications) { platform.requestPermission(PermissionKind.NOTIFICATIONS) }
+            } else {
+                T("Nothing playing", TypeScale.headline)
+                val player = remember(platform.apps.value) {
+                    platform.apps.value.firstOrNull { it.packageName.contains("music", true) || it.packageName.contains("spotify", true) }
+                        ?: platform.apps.value.firstOrNull { it.category == com.rovian.forma.model.AppCategory.MEDIA }
+                }
+                if (player != null) PillButton("Open ${player.label}", Icons.Rounded.PlayArrow, modifier = Modifier.padding(top = Space.s3)) { store.launch(player) }
+            }
         } else {
             Spacer(Modifier.weight(1f))
             T(m.title, TypeScale.headline, maxLines = 1)
@@ -309,11 +323,11 @@ private fun MusicWidget(store: FormaStore, nav: FormaNav) {
                 }
             }
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.SkipPrevious, "Previous", tint = p.ink, modifier = Modifier.size(28.dp).pressable { platform.mediaAction(MediaAction.PREVIOUS) })
+                IconAction(Icons.Rounded.SkipPrevious, "Previous", glyph = 28.dp) { platform.mediaAction(MediaAction.PREVIOUS) }
                 Box(Modifier.size(42.dp).glass(CircleShape, MaterialKind.GLASS, strength = 2f, active = true).pressable { platform.mediaAction(MediaAction.PLAY_PAUSE) }, contentAlignment = Alignment.Center) {
                     Icon(if (m.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Play or pause", tint = p.ink, modifier = Modifier.size(26.dp))
                 }
-                Icon(Icons.Rounded.SkipNext, "Next", tint = p.ink, modifier = Modifier.size(28.dp).pressable { platform.mediaAction(MediaAction.NEXT) })
+                IconAction(Icons.Rounded.SkipNext, "Next", glyph = 28.dp) { platform.mediaAction(MediaAction.NEXT) }
             }
         }
     }

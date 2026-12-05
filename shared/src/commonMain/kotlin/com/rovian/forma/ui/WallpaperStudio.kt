@@ -72,7 +72,7 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                             Image(photo, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                         } else {
                             Wallpaper(store, images, p, LocalEffects.current, Modifier.fillMaxSize()) {
-                                if (spec.depthClock) DepthClockMini(spec.clockStyle, spec.clockY)
+                                if (spec.depthClock) DepthClockMini(spec.clockStyle, spec.clockY, wallpaperInk(p, spec, images.sample, spec.clockY))
                             }
                         }
                     } }
@@ -135,17 +135,20 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                         ToggleRow("Ambient light", "Warmer at golden hour, deeper at night. Uses the clock only, no location.", spec.ambient) { v -> set { it.copy(ambient = v) } }
                     }
                 }
-                if (images.photo != null) {
+                if (platform.canSetSystemWallpaper || images.photo != null) {
                     item { SectionTitle("Phone wallpaper") }
                     item {
                         GroupCard {
-                            SettingRow("Set as Home screen wallpaper", "Also used behind other apps and One UI", Icons.Rounded.Smartphone, onClick = {
-                                status = if (platform.setSystemWallpaper(images.photo!!, home = true, lock = false)) "Set as the system wallpaper." else "Couldn't set the system wallpaper on this device."
-                            })
-                            SettingRow("Set as lock screen wallpaper", "The lock screen itself stays Samsung's; Rovian can't replace it.", Icons.Rounded.Lock, onClick = {
-                                status = if (platform.setSystemWallpaper(images.photo!!, home = false, lock = true)) "Set as the lock screen wallpaper." else "Couldn't set the lock screen wallpaper on this device."
-                            })
-                            SettingRow("Remove photo", null, Icons.Rounded.Delete, onClick = { images.updatePhoto(null); set { it.copy(kind = WallpaperKind.THEME) } })
+                            if (platform.canSetSystemWallpaper) {
+                                ToggleRow(
+                                    "Match the phone's wallpaper",
+                                    "Shows this wallpaper while the phone starts, on Samsung's lock screen and as apps open and close.",
+                                    store.prefs.syncSystemWallpaper,
+                                ) { v -> store.updatePrefs { it.copy(syncSystemWallpaper = v, systemWallpaperKey = "") } }
+                            }
+                            if (images.photo != null) {
+                                SettingRow("Remove photo", null, Icons.Rounded.Delete, onClick = { images.updatePhoto(null); set { it.copy(kind = WallpaperKind.THEME) } })
+                            }
                         }
                     }
                 }
@@ -156,12 +159,12 @@ fun WallpaperStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
 }
 
 @Composable
-private fun DepthClockMini(style: ClockStyle, y: Float) {
+private fun DepthClockMini(style: ClockStyle, y: Float, ink: Color) {
     val now = rememberNow()
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(top = maxHeight * y), horizontalAlignment = Alignment.CenterHorizontally) {
-            T(dateLine(now), TypeScale.caption, Color.White.copy(alpha = 0.9f))
-            ClockText(hm(now), style, 44)
+            T(dateLine(now), TypeScale.caption, ink.copy(alpha = 0.9f))
+            ClockText(hm(now), style, 44, ink)
         }
     }
 }
