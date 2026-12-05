@@ -110,4 +110,11 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
     store.applyTheme("warm-white")
     nav.editMode = true; shot("21-edit-mode")
     nav.editMode = false
+    // Every built-in theme, Home and Control Centre, for design reviews (Spatial Glass audit).
+    com.rovian.forma.design.BuiltInThemes.all.forEachIndexed { i, t ->
+        store.applyTheme(t.id); nav.home(); shot("theme-${(i + 1).toString().padStart(2, '0')}-${t.id}-home", 3200)
+        nav.push(Route.Centre(CentreTab.UNIFIED)); shot("theme-${(i + 1).toString().padStart(2, '0')}-${t.id}-centre", 2200)
+        nav.home()
+    }
+    store.applyTheme("warm-white")
 }
