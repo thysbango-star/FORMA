@@ -130,6 +130,9 @@ interface FormaPlatform {
     fun shareText(subject: String, text: String)
     fun clipboardText(): String?
 
+    /** Dark status and navigation bar icons on light themes, light icons on dark themes. */
+    fun setLightSystemBars(light: Boolean) {}
+
     // Accessibility
     fun systemReducedMotion(): Boolean
 

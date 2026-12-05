@@ -119,6 +119,7 @@ fun FormaTheme(store: FormaStore, content: @Composable () -> Unit) {
     val iconStyle = IconStyle(store.prefs.iconDepth, store.prefs.iconReflection, store.prefs.iconTint?.let { Color(it.toInt()) })
     val scheme = if (p.dark) darkColorScheme(primary = p.accent, onPrimary = p.accentInk, background = p.surface, surface = p.surface, onSurface = p.ink, onBackground = p.ink)
     else lightColorScheme(primary = p.accent, onPrimary = p.accentInk, background = p.surface, surface = p.surface, onSurface = p.ink, onBackground = p.ink)
+    LaunchedEffect(target.dark) { store.platform.setLightSystemBars(!target.dark) }
     CompositionLocalProvider(
         LocalPlatform provides store.platform,
         LocalPalette provides p,

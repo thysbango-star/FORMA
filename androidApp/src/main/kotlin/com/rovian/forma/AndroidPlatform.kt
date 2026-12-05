@@ -814,6 +814,15 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         ctx.getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()
     } catch (_: Throwable) { null }
 
+    override fun setLightSystemBars(light: Boolean) {
+        val a = host as? android.app.Activity ?: return
+        a.runOnUiThread {
+            val c = androidx.core.view.WindowCompat.getInsetsController(a.window, a.window.decorView)
+            c.isAppearanceLightStatusBars = light
+            c.isAppearanceLightNavigationBars = light
+        }
+    }
+
     override fun systemReducedMotion(): Boolean =
         Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
 
