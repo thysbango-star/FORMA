@@ -84,12 +84,11 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
     store.updatePrefs { Prefs() }
     store.resetLayout()
     shot("00-onboarding-hello", 3500)
-    store.updatePrefs { it.copy(onboarded = true) }
-    store.addWidget(WidgetKind.MUSIC, 1)
-    shot("01-home-rovian-spatial", 4000)
-    nav.homePageRequest = 0
-    shot("02-glance-page")
+    store.updatePrefs { it.copy(onboarded = true, designVersion = 3) }
+    shot("01-home-warm-white", 4000)
     nav.homePageRequest = 1
+    shot("02-information-page")
+    nav.homePageRequest = 0
     nav.push(Route.Centre(CentreTab.UNIFIED)); shot("03-control-centre")
     nav.replace(Route.Library); shot("04-app-library")
     nav.replace(Route.Search("make the screen darker")); shot("05-search-natural-language")
@@ -105,10 +104,10 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
     nav.replace(Route.Settings(SettingsPage.EXPERIENCE)); shot("13-experience-manager")
     nav.replace(Route.Settings(SettingsPage.MOTION)); shot("14-motion-profiles")
     nav.home()
-    listOf("ocean-depths", "violet-slab", "ember", "arctic-bloom", "terracotta-dusk", "ivory-taupe").forEachIndexed { i, t ->
+    listOf("graphite", "ocean-depths", "rovian", "arctic-bloom", "terracotta-dusk", "ivory-taupe").forEachIndexed { i, t ->
         store.applyTheme(t); shot("${15 + i}-home-$t", 3200)
     }
-    store.applyTheme("rovian")
+    store.applyTheme("warm-white")
     nav.editMode = true; shot("21-edit-mode")
     nav.editMode = false
 }

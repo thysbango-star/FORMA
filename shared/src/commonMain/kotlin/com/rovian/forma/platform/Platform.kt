@@ -47,6 +47,7 @@ interface FormaPlatform {
     val apps: StateFlow<List<AppInfo>>
     fun refreshApps()
     fun icon(app: AppInfo): IconLayers?
+    fun cachedIcon(app: AppInfo): IconLayers? = null
     fun launch(app: AppInfo, mode: LaunchMode = LaunchMode.NORMAL)
     fun launchPair(first: AppInfo, second: AppInfo)
     fun openAppInfo(app: AppInfo)

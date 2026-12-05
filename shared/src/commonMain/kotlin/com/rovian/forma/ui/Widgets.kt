@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import com.rovian.forma.design.overlaySurface
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Space
@@ -120,7 +121,61 @@ fun WidgetBody(store: FormaStore, nav: FormaNav, kind: WidgetKind, w: Int, h: In
         WidgetKind.SYSTEM -> SystemWidget(store, nav)
         WidgetKind.SUGGESTIONS -> SuggestionsWidget(store)
         WidgetKind.SPATIAL_CLOCK -> SpatialSlabClock(Modifier.fillMaxSize())
+        WidgetKind.DATE -> DateWidget(store)
+        WidgetKind.AGENDA -> AgendaWidget(store)
         WidgetKind.STACK, WidgetKind.HOSTED -> {}
+    }
+}
+
+private val weekdayShort = listOf("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+
+/** The benchmark date tile: three-letter weekday over a large day number, nothing else. */
+@Composable
+private fun DateWidget(store: FormaStore) {
+    val now = rememberNow()
+    val p = LocalPalette.current
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().pressable(scaleDown = 0.97f) {
+        store.platform.apps.value.firstOrNull { it.packageName.contains("calendar", true) }?.let { store.launch(it) }
+    }, contentAlignment = Alignment.Center) {
+        val unit = maxHeight.value
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            T(weekdayShort[now.dayOfWeek.ordinal], TypeScale.title1.copy(fontSize = (unit * 0.2f).sp, lineHeight = (unit * 0.22f).sp, fontWeight = FontWeight.Bold), p.ink)
+            T(now.dayOfMonth.toString(), TypeScale.display.copy(fontSize = (unit * 0.5f).sp, lineHeight = (unit * 0.52f).sp, fontWeight = FontWeight.SemiBold,
+                letterSpacing = (-0.03).em), p.ink)
+        }
+    }
+}
+
+/** Today at a glance: the next events in time order, each with its time and place. */
+@Composable
+private fun AgendaWidget(store: FormaStore) {
+    val p = LocalPalette.current
+    val now = rememberNow()
+    val events = rememberEvents(store)
+    val platform = store.platform
+    val nowMs = Clock.System.now().toEpochMilliseconds()
+    Column(Modifier.fillMaxSize()) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            T("Today", TypeScale.headline)
+            Spacer(Modifier.width(8.dp))
+            Muted(dateLine(now), TypeScale.caption)
+        }
+        Spacer(Modifier.height(8.dp))
+        if (!platform.hasPermission(PermissionKind.CALENDAR)) {
+            Muted("Allow calendar access to see your day here.", TypeScale.callout, modifier = Modifier.pressable { platform.requestPermission(PermissionKind.CALENDAR) })
+            return@Column
+        }
+        val upcoming = events.filter { it.end > nowMs }.take(3)
+        if (upcoming.isEmpty()) { Muted("Nothing else today.", TypeScale.callout); return@Column }
+        upcoming.forEach { e ->
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                T(if (e.allDay) "All day" else hm(localOf(e.start)), TypeScale.callout.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.width(64.dp))
+                Column(Modifier.weight(1f)) {
+                    T(e.title, TypeScale.callout, maxLines = 1)
+                    e.location?.takeIf { it.isNotBlank() }?.let { Muted(it, TypeScale.caption, maxLines = 1) }
+                }
+            }
+        }
     }
 }
 

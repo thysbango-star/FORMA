@@ -147,6 +147,19 @@ fun DrawScope.drawThemeLight(p: Palette, phase: Float, shift: Offset = Offset.Ze
     val w = size.width; val h = size.height; val m = max(w, h)
     drawRect(Brush.linearGradient(p.bg, start = Offset(0f, 0f), end = Offset(w, h)))
     val a = (phase * 2 * PI).toFloat()
+    if (p.horizon) {
+        // Warm White: a quiet horizon with one small figure for scale; the upper two thirds stay empty.
+        val hy = h * 0.72f
+        drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (p.dark) 0.03f else 0.7f), Color.Transparent), startY = hy - h * 0.06f, endY = hy + h * 0.02f))
+        drawRect(Brush.verticalGradient(listOf(p.bg[2], p.bg[3]), startY = hy, endY = h), topLeft = Offset(0f, hy))
+        val fx0 = w * 0.505f; val u = h / 844f
+        val ink = if (p.dark) Color(0xFF8C8E94) else Color(0xFF1B1B1D)
+        drawRoundRect(ink, Offset(fx0, hy - 15 * u), androidx.compose.ui.geometry.Size(6 * u, 17 * u), androidx.compose.ui.geometry.CornerRadius(3 * u))
+        drawCircle(ink, 2.6f * u, Offset(fx0 + 3 * u, hy - 19 * u))
+        drawLine(ink, Offset(fx0 + 2 * u, hy + 1 * u), Offset(fx0 + 0.5f * u, hy + 9 * u), 2.4f * u)
+        drawLine(ink, Offset(fx0 + 4 * u, hy + 1 * u), Offset(fx0 + 6 * u, hy + 9 * u), 2.4f * u)
+        return
+    }
     if (p.wave) {
         // Palette-card light: one soft S-shaped wave of light across the diagonal.
         val c1 = Offset(w * (0.30f + 0.04f * sin(a)), h * 0.42f) + shift

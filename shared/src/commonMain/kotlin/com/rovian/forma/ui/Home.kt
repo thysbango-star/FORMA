@@ -97,7 +97,7 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
     val notifs by platform.notifications.collectAsState()
     val badges = remember(notifs) { notifs.filter { !it.isOngoing }.groupingBy { it.packageName }.eachCount() }
     val pageCount = layout.pages.size.coerceAtLeast(1)
-    val pager = rememberPagerState(initialPage = if (pageCount > 1) 1 else 0) { pageCount }
+    val pager = rememberPagerState(initialPage = 0) { pageCount }
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf<MenuTarget?>(null) }
     var moving by remember { mutableStateOf<HomeItem?>(null) }
@@ -112,7 +112,7 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
     }
     LaunchedEffect(nav.editMode) { if (!nav.editMode) moving = null }
 
-    val iconSize = (58 * prefs.iconSize).dp
+    val iconSize = ((if (LocalPalette.current.iconTiles) 72 else 58) * prefs.iconSize).dp
     Box(Modifier.fillMaxSize()) {
         Wallpaper(store, images, p, LocalEffects.current) {
             if (prefs.wallpaper.kind == WallpaperKind.DEPTH && prefs.wallpaper.depthClock && pager.currentPage == 0) {
@@ -136,7 +136,7 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
         ) {
             if (prefs.island) ContextIsland(store, nav, Modifier.align(Alignment.CenterHorizontally).padding(top = Space.s2))
             if (nav.editMode) EditBar(store, nav, pager.currentPage, moving) { moving = null }
-            HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), beyondViewportPageCount = 1) { pageIndex ->
+            HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth()) { pageIndex ->
                 val page = layout.pages.getOrNull(pageIndex)
                 if (page != null) PageGrid(
                     store = store, nav = nav, pageIndex = pageIndex, items = page.items, iconSize = iconSize,
@@ -161,7 +161,8 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                     onLongEmpty = { nav.editMode = true },
                 )
             }
-            PageDots(pageCount, pager.currentPage) { i -> scope.launch { pager.animateScrollToPage(i) } }
+            if (pageCount > 1) PageDots(pageCount, pager.currentPage) { i -> scope.launch { pager.animateScrollToPage(i) } }
+            SearchLabel(Modifier.align(Alignment.CenterHorizontally).padding(bottom = Space.s3)) { nav.push(Route.Search()) }
             if (prefs.nebulaEnabled) PromptBar(
                 placeholder = "Ask Nebula or search",
                 modifier = Modifier.padding(horizontal = Space.s5, vertical = Space.s2),
@@ -255,12 +256,13 @@ private fun PageGrid(
             }
         }
         items.forEachIndexed { index, item ->
-            var anchor by remember(item.id) { mutableStateOf(0f) }
+            // Position kept in a plain holder: writing state here every frame of a page swipe recomposed the grid.
+            val anchorHolder = remember(item.id) { FloatArray(1) }
             val isMoving = moving?.id == item.id
             val lift by animateFloatAsState(if (isMoving) 1.08f else 1f, Motion.land())
             Box(
                 Modifier.offset(cw * item.x, ch * item.y).size(cw * item.w, ch * item.h)
-                    .onGloballyPositioned { anchor = it.positionInRoot().y }
+                    .onGloballyPositioned { anchorHolder[0] = it.positionInRoot().y }
                     .graphicsLayer { scaleX = lift; scaleY = lift; alpha = if (isMoving) 0.75f else 1f },
                 contentAlignment = Alignment.Center,
             ) {
@@ -270,15 +272,15 @@ private fun PageGrid(
                         if (app != null) LabeledIcon(
                             app, store.appearanceFor(app.key), iconSize, store.prefs.showLabels, index,
                             badges[app.packageName] ?: 0,
-                            Modifier.pressable(onLongClick = { onLongItem(item, anchor) }) { onTapItem(item, anchor) },
+                            Modifier.pressable(onLongClick = { onLongItem(item, anchorHolder[0]) }) { onTapItem(item, anchorHolder[0]) },
                         ) else Box(Modifier.size(iconSize).clip(RoundedCornerShape(16.dp)).background(p.ink.copy(alpha = 0.06f))
-                            .pressable(onLongClick = { onLongItem(item, anchor) }) { onTapItem(item, anchor) })
+                            .pressable(onLongClick = { onLongItem(item, anchorHolder[0]) }) { onTapItem(item, anchorHolder[0]) })
                     }
                     is HomeItem.Folder -> FolderIcon(store, item, iconSize, index,
-                        Modifier.pressable(onLongClick = { onLongItem(item, anchor) }) { onTapItem(item, anchor) })
+                        Modifier.pressable(onLongClick = { onLongItem(item, anchorHolder[0]) }) { onTapItem(item, anchorHolder[0]) })
                     is HomeItem.Widget -> Box(
                         Modifier.fillMaxSize().padding(6.dp)
-                            .pressable(scaleDown = 0.98f, onLongClick = { onLongItem(item, anchor) }) { onTapItem(item, anchor) }
+                            .pressable(scaleDown = 0.98f, onLongClick = { onLongItem(item, anchorHolder[0]) }) { onTapItem(item, anchorHolder[0]) }
                     ) { WidgetView(store, nav, item, edit) }
                 }
             }
@@ -302,6 +304,21 @@ fun FolderIcon(store: FormaStore, folder: HomeItem.Folder, iconSize: Dp, index: 
     }
 }
 
+/** A small, quiet "Search" label above the dock: opens search and Rovian Intelligence. */
+@Composable
+fun SearchLabel(modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Row(
+        modifier.clip(RoundedCornerShape(50)).background(p.surface.copy(alpha = if (p.dark) 0.6f else 0.72f))
+            .pressable(scaleDown = 0.95f, onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Search, null, tint = p.inkMuted, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(5.dp))
+        T("Search", TypeScale.caption.copy(fontWeight = FontWeight.Medium), p.inkMuted)
+    }
+}
+
 @Composable
 private fun PageDots(count: Int, current: Int, onSelect: (Int) -> Unit) {
     val p = LocalPalette.current
@@ -317,15 +334,17 @@ private fun PageDots(count: Int, current: Int, onSelect: (Int) -> Unit) {
 @Composable
 private fun Dock(store: FormaStore, apps: List<AppInfo>, size: Dp, badges: Map<String, Int>, onLaunch: (AppInfo) -> Unit, onLong: (AppInfo, Float) -> Unit) {
     if (apps.isEmpty()) return
+    val p = LocalPalette.current
     Row(
-        Modifier.padding(horizontal = Space.s4).fillMaxWidth().glass(shapeXl(), store.theme.material, elevation = 8.dp)
-            .padding(vertical = Space.s3, horizontal = Space.s3),
+        Modifier.padding(horizontal = if (p.dockTiles) Space.s3 else Space.s4).fillMaxWidth()
+            .then(if (p.dockTiles) Modifier else Modifier.glass(shapeXl(), store.theme.material, elevation = 8.dp))
+            .padding(vertical = if (p.dockTiles) Space.s2 else Space.s3, horizontal = Space.s3),
         horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
     ) {
         apps.forEachIndexed { i, a ->
-            var y by remember { mutableStateOf(0f) }
-            Box(Modifier.onGloballyPositioned { y = it.positionInRoot().y }
-                .pressable(onLongClick = { onLong(a, y) }) { onLaunch(a) }) {
+            val yHolder = remember { FloatArray(1) }
+            Box(Modifier.onGloballyPositioned { yHolder[0] = it.positionInRoot().y }
+                .pressable(onLongClick = { onLong(a, yHolder[0]) }) { onLaunch(a) }) {
                 AppIcon(a, store.appearanceFor(a.key), size, 40 + i, badges[a.packageName] ?: 0)
             }
         }

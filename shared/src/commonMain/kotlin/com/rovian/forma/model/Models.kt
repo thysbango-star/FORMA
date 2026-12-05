@@ -21,6 +21,7 @@ enum class AppCategory(val label: String) {
 
 @Serializable
 enum class IconAppearance(val label: String, val blurb: String) {
+    MONO("Mono", "The app's own symbol in ink, on a solid tile."),
     ORIGINAL("Original", "The app's own colours and branding."),
     DARK("Dark", "A deep version that keeps the symbol recognisable."),
     TINTED("Tinted", "One accent colour across every icon."),
@@ -47,6 +48,7 @@ enum class WidgetKind(val label: String, val minW: Int, val minH: Int) {
     MUSIC("Music", 4, 2), BATTERY("Battery", 2, 2), TASKS("Tasks", 2, 2), NOTES("Notes", 2, 2),
     ASSISTANT("Nebula", 4, 2), SYSTEM("System", 2, 2), SUGGESTIONS("Suggestions", 4, 1),
     SPATIAL_CLOCK("Spatial clock", 4, 3), STACK("Widget stack", 2, 2), HOSTED("Android widget", 2, 2),
+    DATE("Date", 2, 2), AGENDA("Agenda", 4, 2),
 }
 
 @Serializable
@@ -139,7 +141,7 @@ enum class ClockStyle(val label: String) {
 @Serializable
 data class Prefs(
     val onboarded: Boolean = false,
-    val themeId: String = "rovian",
+    val themeId: String = "warm-white",
     val previousThemeId: String? = null,
     val customThemes: List<com.rovian.forma.design.ThemeSpec> = emptyList(),
     val iconAppearance: IconAppearance? = null,      // null = follow theme
@@ -148,7 +150,7 @@ data class Prefs(
     val iconDepth: Float = 0.6f,
     val iconReflection: Float = 0.6f,
     val iconTint: Long? = null,
-    val showLabels: Boolean = true,
+    val showLabels: Boolean = false,
     val spacing: Float = 1f,
     val renderProfile: RenderProfile = RenderProfile.BALANCED,
     val reduceMotion: Boolean = false,
@@ -172,12 +174,13 @@ data class Prefs(
     val controlLarge: Set<String> = setOf("wifi", "bluetooth"),
     val searchScope: SearchScope = SearchScope.LOCAL,
     val wifiOnlySync: Boolean = true,
-    val nebulaEnabled: Boolean = true,
+    val nebulaEnabled: Boolean = false,
     val appPairs: List<AppPair> = emptyList(),
     val priorityApps: Set<String> = emptySet(),
     val mutedApps: Set<String> = emptySet(),
     val privateOnLock: Boolean = true,
-    val island: Boolean = true,
+    val island: Boolean = false,
+    val designVersion: Int = 0,
 )
 
 @Serializable

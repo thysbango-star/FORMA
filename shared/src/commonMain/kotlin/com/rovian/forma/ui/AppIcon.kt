@@ -65,7 +65,7 @@ val LocalIconStyle = compositionLocalOf { IconStyle() }
 private data class MaterialTargets(val glass: Float, val spatial: Float, val dark: Float, val tint: Float)
 
 private fun targets(a: IconAppearance) = when (a) {
-    IconAppearance.ORIGINAL -> MaterialTargets(0f, 0f, 0f, 0f)
+    IconAppearance.MONO, IconAppearance.ORIGINAL -> MaterialTargets(0f, 0f, 0f, 0f)
     IconAppearance.DARK -> MaterialTargets(0f, 0f, 1f, 0f)
     IconAppearance.TINTED -> MaterialTargets(0f, 0f, 0f, 1f)
     IconAppearance.GLASS -> MaterialTargets(1f, 0f, 0f, 0f)
@@ -87,8 +87,42 @@ fun AppIcon(
     modifier: Modifier = Modifier,
 ) {
     val platform = LocalPlatform.current
-    val layers = remember(app.key) { platform.icon(app) }
-    IconArt(layers, app.label, appearance, size, index, badge, modifier)
+    // Icons decode off the main thread; a cached icon shows on the first frame.
+    val layers by androidx.compose.runtime.produceState(platform.cachedIcon(app), app.key) {
+        if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { platform.icon(app) }
+    }
+    if (appearance == IconAppearance.MONO) MonoIcon(layers, size, badge, modifier)
+    else IconArt(layers, app.label, appearance, size, index, badge, modifier)
+}
+
+/**
+ * Rovian Mono: the app's own symbol in ink. Light themes put it on a solid squircle tile; the symbol
+ * comes from the Android themed-icon layer, else the foreground silhouette, else a quiet greyscale
+ * of the flat icon. One tinted draw, so it is cheap to scroll.
+ */
+@Composable
+fun MonoIcon(layers: IconLayers?, size: Dp, badge: Int = 0, modifier: Modifier = Modifier) {
+    val p = LocalPalette.current
+    Box(modifier.size(size), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(size)) {
+            val r = this.size.minDimension * 0.27f
+            if (p.iconTiles) {
+                if (p.tileShadow) drawRoundRect(Color.Black.copy(alpha = 0.05f), topLeft = Offset(0f, 2.dp.toPx()), cornerRadius = CornerRadius(r, r))
+                drawRoundRect(p.surface, cornerRadius = CornerRadius(r, r))
+            }
+            val l = layers ?: return@Canvas
+            val glyphScale = if (p.iconTiles) 0.62f else 0.9f
+            val ink = ColorFilter.tint(p.ink, BlendMode.SrcIn)
+            when {
+                l.monochrome != null -> layer(l.monochrome, 1f, true, ink, glyphScale * 1.18f)
+                l.foreground != null -> layer(l.foreground, 1f, true, ink, glyphScale * 1.18f)
+                else -> layer(l.full, 0.92f, false, grayscale, glyphScale * 0.8f)
+            }
+        }
+        if (badge > 0) {
+            Box(Modifier.align(Alignment.TopEnd).offset(x = 3.dp, y = (-3).dp).size(10.dp).clip(CircleShape).background(p.accent))
+        }
+    }
 }
 
 @Composable

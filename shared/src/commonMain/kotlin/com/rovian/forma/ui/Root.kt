@@ -95,7 +95,7 @@ class FormaNav {
         else -> false
     }
     /** Home pressed: close everything and return to the main page. */
-    fun home() { stack.clear(); editMode = false; homePageRequest = 1 }
+    fun home() { stack.clear(); editMode = false; homePageRequest = 0 }
 }
 
 fun effectsFor(prefs: Prefs, systemReduced: Boolean): Effects {
@@ -151,16 +151,8 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
                     recovery -> RecoveryScreen(store, onRecovered)
                     !store.prefs.onboarded -> Onboarding(store, images)
                     else -> {
-                        val overlay = nav.top != null
-                        val blur by androidx.compose.animation.core.animateDpAsState(
-                            if (overlay && !fx.solid) 26.dp else 0.dp, androidx.compose.animation.core.tween(if (Motion.reduced) 0 else 280))
-                        val dim by androidx.compose.animation.core.animateFloatAsState(
-                            if (overlay) 0.94f else 1f, androidx.compose.animation.core.tween(if (Motion.reduced) 0 else 280))
-                        Box(Modifier.fillMaxSize()
-                            .graphicsLayer { scaleX = dim.coerceAtLeast(0.96f); scaleY = dim.coerceAtLeast(0.96f) }
-                            .then(if (blur > 0.5.dp) Modifier.blur(blur) else Modifier)) {
-                            HomeScreen(store, nav, images)
-                        }
+                        // Overlays are opaque, so Home is never blurred or re-rendered behind them.
+                        HomeScreen(store, nav, images)
                         Overlays(store, nav, images)
                     }
                 }

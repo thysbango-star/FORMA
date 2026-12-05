@@ -46,6 +46,12 @@ data class ThemeSpec(
     val wave: Boolean = false,        // palette-card style single light wave instead of aurora
     val version: Int = 1,
     val basedOn: String? = null,
+    // Rovian Spatial (v3)
+    val surface2: Long = 0,           // inactive controls, wells; 0 = derive from surface
+    val iconTiles: Boolean = false,   // glyphs sit on solid squircle tiles
+    val dockTiles: Boolean = false,   // dock = a row of tiles (no shelf)
+    val horizon: Boolean = false,     // warm-white horizon wallpaper with a small figure
+    val tileShadow: Boolean = false,
 )
 
 @Immutable
@@ -68,6 +74,11 @@ data class Palette(
     val glow: Color?,
     val wave: Boolean,
     val spec: ThemeSpec,
+    val surface2: Color = Color.Unspecified,
+    val iconTiles: Boolean = false,
+    val dockTiles: Boolean = false,
+    val horizon: Boolean = false,
+    val tileShadow: Boolean = false,
 )
 
 private fun c(v: Long) = Color(v.toInt())
@@ -80,6 +91,8 @@ fun ThemeSpec.palette() = Palette(
     highlight = c(highlight), surface = c(surface), glassTint = c(glassTint),
     glassAlpha = glassAlpha, borderAlpha = borderAlpha, material = material,
     widgetMaterial = widgetMaterial, corner = cornerScale, glow = glow?.let(::c), wave = wave, spec = this,
+    surface2 = if (surface2 != 0L) c(surface2) else if (dark) lerpColor(c(surface), Color.White, 0.08f) else lerpColor(c(surface), Color.Black, 0.04f),
+    iconTiles = iconTiles, dockTiles = dockTiles, horizon = horizon, tileShadow = tileShadow,
 )
 
 val LocalPalette = compositionLocalOf { BuiltInThemes.Rovian.palette() }
@@ -114,6 +127,29 @@ fun animatedPalette(target: Palette): Palette {
 
 /** Themes built from the supplied references. Each keeps its own character. */
 object BuiltInThemes {
+    /** The Rovian Spatial benchmark: warm white canvas, white squircle tiles, ink glyphs. */
+    val WarmWhite = ThemeSpec(
+        id = "warm-white", name = "Warm White", category = "Rovian Spatial",
+        description = "Warm white, solid tiles and ink glyphs. Calm, precise and easy to read.",
+        dark = false, horizon = true, iconTiles = true, dockTiles = true, tileShadow = true,
+        background = listOf(0xFFF6F5F2, 0xFFEFEEEA, 0xFFE9E8E3, 0xFFE2E1DC),
+        lights = listOf(0xFFFFFFFF, 0xFFF3F2EE, 0xFFE6E5E0, 0xFFDCDBD5),
+        ink = 0xFF111113, inkMuted = 0x9E111113, accent = 0xFF1769FF, accentInk = 0xFFFFFFFF,
+        highlight = 0xFF1769FF, surface = 0xFFFFFFFF, surface2 = 0xFFF1F0EC, glassTint = 0xFFFFFFFF,
+        glassAlpha = 0.86f, borderAlpha = 0.9f, material = MaterialKind.MATTE, widgetMaterial = MaterialKind.SOLID,
+        iconAppearance = IconAppearance.MONO, cornerScale = 1f,
+    )
+    /** The same composition at night: graphite tiles, light glyphs. */
+    val Graphite = WarmWhite.copy(
+        id = "graphite", name = "Graphite", category = "Rovian Spatial",
+        description = "The Warm White layout at night: graphite tiles and light glyphs.",
+        dark = true, tileShadow = false,
+        background = listOf(0xFF1B1C1F, 0xFF141518, 0xFF0F1012, 0xFF0B0C0D),
+        lights = listOf(0xFF2A2B2F, 0xFF1D1E21, 0xFF141517, 0xFF0B0C0D),
+        ink = 0xFFF2F2F0, inkMuted = 0xB3F2F2F0, accent = 0xFF4C8DFF, accentInk = 0xFFFFFFFF,
+        highlight = 0xFF4C8DFF, surface = 0xFF232428, surface2 = 0xFF2C2D32, glassTint = 0xFF2A2B2F,
+        glassAlpha = 0.9f, borderAlpha = 0.18f,
+    )
     val Rovian = ThemeSpec(
         id = "rovian", name = "Rovian Spatial", category = "Spatial",
         description = "Deep obsidian lit by an aurora of Rovian Blue, violet, pink and cyan. The home of Spatial Glass.",
@@ -219,5 +255,5 @@ object BuiltInThemes {
         cornerScale = 1.15f,
     )
 
-    val all = listOf(Rovian, RovianLight, OceanDepths, VioletSlab, Ember, ArcticBloom, AuroraBlend, TerracottaDusk, SunsetDrift, IvoryTaupe)
+    val all = listOf(WarmWhite, Graphite, Rovian, RovianLight, OceanDepths, VioletSlab, Ember, ArcticBloom, AuroraBlend, TerracottaDusk, SunsetDrift, IvoryTaupe)
 }

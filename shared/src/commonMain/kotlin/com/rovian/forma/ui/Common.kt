@@ -224,9 +224,9 @@ fun <T> ChoiceChips(options: List<T>, selected: T, label: (T) -> String, modifie
             val on = o == selected
             Box(
                 Modifier.pressable { onSelect(o) }
-                    .then(if (on) Modifier.clip(RoundedCornerShape(50)).background(p.accent) else Modifier.glass(RoundedCornerShape(50)))
+                    .then(if (on) Modifier.clip(RoundedCornerShape(50)).background(p.ink) else Modifier.clip(RoundedCornerShape(50)).background(p.surface2))
                     .padding(horizontal = Space.s4, vertical = Space.s2)
-            ) { T(label(o), TypeScale.callout, if (on) p.accentInk else p.ink, maxLines = 1) }
+            ) { T(label(o), TypeScale.callout, if (on) p.surface else p.ink, maxLines = 1) }
         }
     }
 }

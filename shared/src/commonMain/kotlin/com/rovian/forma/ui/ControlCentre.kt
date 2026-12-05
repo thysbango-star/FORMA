@@ -198,8 +198,8 @@ private fun LargeTile(store: FormaStore, t: ControlTile, editing: Boolean, modif
             .glass(shapeLg(), strength = if (on) 1.6f else 1.1f, active = on).padding(horizontal = Space.s3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(40.dp).clip(CircleShape).background(if (on) p.accent else p.ink.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-            Icon(controlIcon(t.id), null, tint = if (on) Color(0xFFF5F7FA) else p.ink, modifier = Modifier.size(20.dp))
+        Box(Modifier.size(40.dp).clip(CircleShape).background(if (on) p.ink else p.surface2), contentAlignment = Alignment.Center) {
+            Icon(controlIcon(t.id), null, tint = if (on) p.surface else p.ink, modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(Space.s3))
         Column(Modifier.weight(1f)) {
@@ -219,10 +219,10 @@ private fun SmallTile(store: FormaStore, t: ControlTile, editing: Boolean, modif
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(1f).pressable(onLongClick = { store.platform.toggleControl(t.id + ":settings") }, onClick = click)
-                .then(if (on) Modifier.clip(CircleShape).background(p.accent) else Modifier.glass(CircleShape, strength = 1.4f)),
+                .then(if (on) Modifier.clip(CircleShape).background(p.ink) else Modifier.glass(CircleShape, strength = 1.4f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(controlIcon(t.id), t.label, tint = if (on) Color(0xFFF5F7FA) else p.ink.copy(alpha = if (t.kind == ControlKind.UNAVAILABLE) 0.35f else 1f), modifier = Modifier.size(22.dp))
+            Icon(controlIcon(t.id), t.label, tint = if (on) p.surface else p.ink.copy(alpha = if (t.kind == ControlKind.UNAVAILABLE) 0.35f else 1f), modifier = Modifier.size(22.dp))
             Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { KindMark(t.kind, small = true) }
         }
         T(t.label, TypeScale.label, maxLines = 1, modifier = Modifier.padding(top = 4.dp))

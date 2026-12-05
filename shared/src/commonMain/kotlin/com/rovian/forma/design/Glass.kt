@@ -87,6 +87,14 @@ fun Modifier.glass(
         fx.solid || fx.reduceTransparency -> MaterialKind.SOLID
         else -> material ?: p.material
     }
+    if (p.iconTiles) {
+        // Rovian Spatial: content surfaces are solid; the floating layer is a nearly opaque satin.
+        val fill = if (active) lerpColor(p.surface, p.ink, 0.07f) else p.surface
+        val lift = if (elevation > 0.dp && fx.shadows) Modifier.shadow(if (p.tileShadow) elevation.coerceAtMost(12.dp) else 0.dp, shape,
+            ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)) else Modifier
+        return@composed this.then(lift).clip(shape).drawBehind { drawRect(fill) }
+            .border(1.dp, p.ink.copy(alpha = if (p.dark) 0.06f else 0.05f), shape)
+    }
     var origin by remember { mutableStateOf(Offset.Zero) }
     val base = if (elevation > 0.dp && fx.shadows && kind != MaterialKind.CRYSTAL) {
         Modifier.shadow(elevation, shape, ambientColor = Color.Black.copy(alpha = 0.25f), spotColor = Color.Black.copy(alpha = 0.3f))
@@ -205,9 +213,9 @@ fun lerpColor(a: Color, b: Color, t: Float): Color = Color(
 fun Modifier.overlaySurface(): Modifier = composed {
     val p = LocalPalette.current
     val fx = LocalEffects.current
-    val solid = fx.solid || fx.reduceTransparency
-    val base = if (p.dark) Color.Black else Color.White
-    val a = when { solid -> 0.92f; p.dark -> 0.5f; else -> 0.6f }
+    val solid = fx.solid || fx.reduceTransparency || p.iconTiles
+    val base = if (p.iconTiles) p.bg.getOrElse(1) { p.surface } else if (p.dark) Color.Black else Color.White
+    val a = when { p.iconTiles -> 1f; solid -> 0.92f; p.dark -> 0.5f; else -> 0.6f }
     this.drawBehind {
         drawRect(base.copy(alpha = a))
         drawRect(p.glassTint.copy(alpha = if (solid) 0f else p.glassAlpha * 0.35f))

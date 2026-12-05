@@ -169,28 +169,53 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
 
     // ---- Home layout --------------------------------------------------------------------
 
-    /** Builds a sensible first layout so someone who customises nothing can start immediately. */
+    /**
+     * The Rovian Spatial benchmark arrangement: a date widget and app tiles on the first page with the
+     * lower half of the wallpaper left empty, and an information page beside it.
+     */
     fun ensureLayout(apps: List<AppInfo>) {
         if (layout.pages.isNotEmpty() || apps.isEmpty()) return
-        fun find(vararg hints: String) = apps.firstOrNull { a -> hints.any { a.packageName.contains(it, true) || a.label.contains(it, true) } }?.key
+        val used = mutableSetOf<String>()
+        fun find(vararg hints: String): String? = apps.firstOrNull { a ->
+            a.key !in used && hints.any { a.packageName.contains(it, true) || a.label.contains(it, true) }
+        }?.key?.also { used += it }
         val dock = listOfNotNull(
             find("dialer", "contacts.phone", "Phone"),
-            find("messaging", "mms", "Messages"),
+            find("messaging", "mms", "Messages", "whatsapp"),
             find("sbrowser", "chrome", "browser", "Edge", "Firefox"),
             find("camera", "Camera"),
-        ).distinct()
-        val glance = HomePage(newId(), listOf(
-            HomeItem.Widget(newId(), WidgetKind.SPATIAL_CLOCK, 0, 0, 4, 3),
-            HomeItem.Widget(newId(), WidgetKind.TASKS, 0, 3, 2, 2),
-            HomeItem.Widget(newId(), WidgetKind.BATTERY, 2, 3, 2, 2),
-        ))
-        val mainItems = mutableListOf<HomeItem>(
-            HomeItem.Widget(newId(), WidgetKind.WEATHER, 0, 0, 2, 2),
-            HomeItem.Widget(newId(), WidgetKind.STACK, 2, 0, 2, 2, stack = listOf(WidgetKind.CALENDAR, WidgetKind.MUSIC, WidgetKind.NOTES)),
         )
-        val pick = apps.filter { it.key !in dock && !it.isSystem }.ifEmpty { apps.filter { it.key !in dock } }.take(12)
-        pick.forEachIndexed { i, a -> mainItems += HomeItem.App(newId(), a.key, i % 4, 2 + i / 4) }
-        updateLayout { HomeLayout(pages = listOf(glance, HomePage(newId(), mainItems)), dock = dock) }
+        val wanted = listOf(
+            arrayOf("notes", "keep", "Notes"), arrayOf("spotify", "music", "Music", "youtube.music"), arrayOf("gm", "mail", "Gmail", "Email"),
+            arrayOf("maps", "Maps", "waze"), arrayOf("gallery", "photos", "Gallery", "Photos"), arrayOf("calendar", "Calendar"),
+            arrayOf("weather", "Weather"), arrayOf("wallet", "pay", "Wallet"), arrayOf("clock", "Clock"),
+            arrayOf("myfiles", "files", "Files"), arrayOf("settings", "Settings"), arrayOf("youtube", "YouTube"),
+        )
+        val picks = wanted.mapNotNull { find(*it) }.toMutableList()
+        apps.filter { it.key !in used && !it.isSystem }.forEach { if (picks.size < 12) { picks += it.key; used += it.key } }
+        apps.filter { it.key !in used }.forEach { if (picks.size < 12) { picks += it.key; used += it.key } }
+        val slots = listOf(2 to 0, 3 to 0, 2 to 1, 3 to 1) + (0 until 8).map { (it % 4) to (2 + it / 4) }
+        val main = mutableListOf<HomeItem>(HomeItem.Widget(newId(), WidgetKind.DATE, 0, 0, 2, 2))
+        picks.take(slots.size).forEachIndexed { i, k -> main += HomeItem.App(newId(), k, slots[i].first, slots[i].second) }
+        val info = HomePage(newId(), listOf(
+            HomeItem.Widget(newId(), WidgetKind.AGENDA, 0, 0, 4, 2),
+            HomeItem.Widget(newId(), WidgetKind.WEATHER, 0, 2, 2, 2),
+            HomeItem.Widget(newId(), WidgetKind.BATTERY, 2, 2, 2, 2),
+            HomeItem.Widget(newId(), WidgetKind.MUSIC, 0, 4, 4, 2),
+        ))
+        updateLayout { HomeLayout(pages = listOf(HomePage(newId(), main), info), dock = dock, columns = 4, rows = 6) }
+    }
+
+    /** One-time move to Rovian Spatial (v3) for existing installs; personal themes and data are kept. */
+    private fun migrateDesign() {
+        if (prefs.designVersion >= 3) return
+        prefs = prefs.copy(
+            designVersion = 3, previousThemeId = prefs.themeId, themeId = BuiltInThemes.WarmWhite.id, iconAppearance = null,
+            island = false, nebulaEnabled = false, showLabels = false, iconSize = 1f,
+            wallpaper = prefs.wallpaper.copy(kind = com.rovian.forma.model.WallpaperKind.THEME),
+        )
+        layout = HomeLayout()
+        persist()
     }
 
     private fun occupied(page: HomePage, except: String? = null): Set<Pair<Int, Int>> = buildSet {
@@ -426,6 +451,7 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
         platform.read("weather")?.split("|")?.takeIf { it.size >= 7 }?.let {
             try { weather = Weather(it[0], it[1].toDouble(), it[2].toInt(), it[3].toDouble(), it[4].toDouble(), it[5].toBoolean(), it[6].toLong()) } catch (_: Throwable) {}
         }
+        migrateDesign()
         applyMotion()
     }
 }

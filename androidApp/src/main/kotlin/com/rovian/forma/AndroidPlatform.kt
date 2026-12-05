@@ -192,6 +192,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
 
     private fun resolve(app: AppInfo) = synchronized(components) { components[app.key] }
 
+    override fun cachedIcon(app: AppInfo): IconLayers? = iconCache.get(app.key)
+
     override fun icon(app: AppInfo): IconLayers? {
         iconCache.get(app.key)?.let { return it }
         val (cn, user) = resolve(app) ?: return null

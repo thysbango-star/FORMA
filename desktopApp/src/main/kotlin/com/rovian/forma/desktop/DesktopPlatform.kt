@@ -111,6 +111,8 @@ class DesktopPlatform : FormaPlatform {
         else -> AppCategory.OTHER
     }
 
+    override fun cachedIcon(app: AppInfo): IconLayers? = icons[app.key]
+
     override fun icon(app: AppInfo): IconLayers? {
         icons[app.key]?.let { return it }
         val f = files[app.key] ?: return null
