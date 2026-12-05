@@ -121,6 +121,19 @@ class MainActivity : ComponentActivity(), ActivityHost {
 
     private fun handleIntent(intent: Intent?, fresh: Boolean) {
         intent ?: return
+        // Used only by the CI smoke test to reach screens without tapping.
+        if (intent.getBooleanExtra("forma_demo", false)) app.store.updatePrefs { it.copy(onboarded = true) }
+        when (intent.getStringExtra("forma_route")) {
+            "home" -> app.nav.home()
+            "centre" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Centre(com.rovian.forma.ui.CentreTab.UNIFIED)) }
+            "library" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Library) }
+            "search" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Search("make the screen darker")) }
+            "themes" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Themes) }
+            "icons" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.IconStudio) }
+            "settings" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.EXPERIENCE)) }
+            "write" -> { app.nav.home(); app.nav.openIntelligence(IntelMode.WRITE, "Dinner is booked for Friday at 19:30 at the Marble Restaurant. i will bring the the cake.") }
+            "glance" -> { app.nav.home(); app.nav.homePageRequest = 0 }
+        }
         when {
             intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME) -> if (!fresh) app.nav.home()
             intent.action == Intent.ACTION_SEND && intent.type?.startsWith("image/") == true -> {

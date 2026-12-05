@@ -16,7 +16,8 @@ android {
         versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1)
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
         // Galaxy A-series and S-series are arm64; dropping other ABIs keeps the APK small.
-        ndk { abiFilters += listOf("arm64-v8a") }
+        // Override with -Pabi=x86_64 for the CI emulator smoke test.
+        ndk { abiFilters += listOf((project.findProperty("abi") as String?) ?: "arm64-v8a") }
     }
 
     buildTypes {
