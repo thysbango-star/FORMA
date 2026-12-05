@@ -1,5 +1,7 @@
 package com.rovian.forma.desktop
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -11,22 +13,36 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import com.rovian.forma.model.Prefs
+import com.rovian.forma.model.WidgetKind
 import com.rovian.forma.state.FormaStore
+import com.rovian.forma.ui.CentreTab
 import com.rovian.forma.ui.FormaApp
 import com.rovian.forma.ui.FormaNav
+import com.rovian.forma.ui.IntelMode
 import com.rovian.forma.ui.Route
+import com.rovian.forma.ui.SettingsPage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.swing.Swing
+import java.awt.Rectangle
+import java.awt.Robot
+import java.io.File
+import javax.imageio.ImageIO
 
 fun main() {
     val platform = DesktopPlatform()
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Swing)
     val store = FormaStore(platform, scope) { System.currentTimeMillis() }
     val nav = FormaNav()
+    val tour = System.getenv("FORMA_TOUR")?.let { File(it).apply { mkdirs() } }
     application {
-        val state = rememberWindowState(placement = WindowPlacement.Maximized, size = DpSize(1280.dp, 820.dp))
+        val state = rememberWindowState(
+            placement = if (tour != null) WindowPlacement.Floating else WindowPlacement.Maximized,
+            size = if (tour != null) DpSize(412.dp, 880.dp) else DpSize(1280.dp, 820.dp),
+        )
         Window(
             onCloseRequest = ::exitApplication,
             title = "Rovian",
@@ -43,6 +59,56 @@ fun main() {
             },
         ) {
             FormaApp(store, nav)
+            if (tour != null) {
+                val w = window
+                LaunchedEffect(Unit) {
+                    runTour(store, nav, w, tour)
+                    exitApplication()
+                }
+            }
         }
     }
+}
+
+/** Screenshot tour used by CI to preview every major screen without a device. */
+private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWindow, dir: File) {
+    val robot = Robot()
+    suspend fun shot(name: String, wait: Long = 2600) {
+        delay(wait)
+        try {
+            val p = window.contentPane.locationOnScreen
+            val img = robot.createScreenCapture(Rectangle(p.x, p.y, window.contentPane.width, window.contentPane.height))
+            ImageIO.write(img, "png", File(dir, "$name.png"))
+        } catch (e: Throwable) { File(dir, "$name.error.txt").writeText(e.toString()) }
+    }
+    store.updatePrefs { Prefs() }
+    store.resetLayout()
+    shot("00-onboarding-hello", 3500)
+    store.updatePrefs { it.copy(onboarded = true) }
+    store.addWidget(WidgetKind.MUSIC, 1)
+    shot("01-home-rovian-spatial", 4000)
+    nav.homePageRequest = 0
+    shot("02-glance-page")
+    nav.homePageRequest = 1
+    nav.push(Route.Centre(CentreTab.UNIFIED)); shot("03-control-centre")
+    nav.replace(Route.Library); shot("04-app-library")
+    nav.replace(Route.Search("make the screen darker")); shot("05-search-natural-language")
+    nav.replace(Route.Search("open settings and organise my home screen", nebula = true)); shot("06-nebula-actions")
+    nav.back()
+    nav.openIntelligence(IntelMode.WRITE, "the meeting moved to friday at 14:00 at the Rosebank Mall office. i will bring the the slides. Please confirm by tommorow.")
+    shot("07-writing-tools")
+    nav.back(); nav.push(Route.Themes); shot("08-theme-gallery")
+    nav.replace(Route.IconStudio); shot("09-icon-studio")
+    nav.replace(Route.WallpaperStudio); shot("10-wallpaper-depth-studio")
+    nav.replace(Route.AddWidget(1)); shot("11-widget-gallery")
+    nav.replace(Route.Settings()); shot("12-settings")
+    nav.replace(Route.Settings(SettingsPage.EXPERIENCE)); shot("13-experience-manager")
+    nav.replace(Route.Settings(SettingsPage.MOTION)); shot("14-motion-profiles")
+    nav.home()
+    listOf("ocean-depths", "violet-slab", "ember", "arctic-bloom", "terracotta-dusk", "ivory-taupe").forEachIndexed { i, t ->
+        store.applyTheme(t); shot("${15 + i}-home-$t", 3200)
+    }
+    store.applyTheme("rovian")
+    nav.editMode = true; shot("21-edit-mode")
+    nav.editMode = false
 }
