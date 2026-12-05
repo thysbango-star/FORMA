@@ -82,22 +82,30 @@ jobs:
           chmod +x gradlew
           FORMA_TOUR=$PWD/tour timeout 900 xvfb-run -a -s "-screen 0 1280x1024x24" ./gradlew :desktopApp:run --stacktrace || true
           ls -la tour || true
+          cd tour && zip -q -r ../Rovian-UI-preview.zip . || true
       - uses: actions/upload-artifact@v4
         with:
           name: Rovian-UI-preview
-          path: tour
+          path: Rovian-UI-preview.zip
           if-no-files-found: warn
 
   release:
     name: Publish latest build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [ android, windows ]
+    needs: [ android, windows, preview ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
+      - name: Remove old assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api repos/${{ github.repository }}/releases/tags/latest --jq '.assets[].id' 2>/dev/null); do
+            gh api -X DELETE repos/${{ github.repository }}/releases/assets/$id || true
+          done
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
@@ -108,4 +116,5 @@ jobs:
             Automatic build from ${{ github.sha }}.
             - **Rovian-Forma.apk**: install on the Samsung Galaxy (allow installs from your browser or file manager).
             - **Rovian-Forma-Setup.exe**: Windows installer. **Rovian-Forma-Windows-Portable.zip**: unzip and run "Rovian Forma.exe".
+            - **Rovian-UI-preview.zip**: screenshots of every major screen from this build.
           files: out/*
