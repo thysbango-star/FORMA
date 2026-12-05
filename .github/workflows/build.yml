@@ -24,6 +24,11 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      - name: Design token check (no new colour literals outside the design system)
+        run: |
+          n=$(grep -rn "Color(0x" shared/src/commonMain/kotlin --include=*.kt | grep -v "/design/" | wc -l)
+          echo "Colour literals outside shared/design: $n (limit 29, lower it as screens move to tokens)"
+          test "$n" -le 29
       - name: Build APK
         run: |
           chmod +x gradlew

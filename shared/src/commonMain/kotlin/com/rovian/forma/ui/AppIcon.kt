@@ -117,7 +117,14 @@ fun MonoIcon(layers: IconLayers?, size: Dp, badge: Int = 0, modifier: Modifier =
             }
             val l = layers ?: return@Canvas
             val glyphScale = if (p.iconTiles) 0.62f else 0.9f
-            val ink = ColorFilter.tint(p.ink, BlendMode.SrcIn)
+            // Ink with an alpha threshold: faint layer details (long shadows, soft glows) drop out,
+            // the symbol itself stays solid. Offsets are in 0..255.
+            val ink = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
+                0f, 0f, 0f, 0f, p.ink.red * 255f,
+                0f, 0f, 0f, 0f, p.ink.green * 255f,
+                0f, 0f, 0f, 0f, p.ink.blue * 255f,
+                0f, 0f, 0f, 2.5f, -127.5f,
+            )))
             when {
                 l.glyph != null -> layer(l.glyph, 1f, false, ink, glyphScale * 1.18f)
                 l.monochrome != null -> layer(l.monochrome, 1f, true, ink, glyphScale * 1.18f)
