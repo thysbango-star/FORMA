@@ -1,5 +1,6 @@
 package com.rovian.forma.ui
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -112,25 +113,27 @@ fun Wallpaper(
     }
     val tilt: State<Offset> = tiltFlow.collectAsState(Offset.Zero)
     val photo = images.photo
+    val filter = remember(spec.photoStyle, palette.accent) { photoStyleFilter(spec.photoStyle, palette) }
+    // Wearing another wallpaper set melts across instead of cutting: each side keeps its own picture and subject.
+    val layers = WallLayers(photo, images.subject, images.sample, spec.kind == WallpaperKind.THEME || photo == null, spec.kind == WallpaperKind.DEPTH)
     Box(modifier.fillMaxSize()) {
-        if (spec.kind == WallpaperKind.THEME || photo == null) {
-            ThemeBackdrop(palette, fx, store.wake, tilt, spec.parallax)
-            Box(Modifier.fillMaxSize()) { middle() }
-        } else {
-            val depth = spec.kind == WallpaperKind.DEPTH && images.subject != null
-            val filter = remember(spec.photoStyle, palette.accent) { photoStyleFilter(spec.photoStyle, palette) }
-            ParallaxImage(photo, tilt, spec.parallax * 14f, spec.blur, 1.06f, filter)
-            if (depth) {
-                Box(Modifier.fillMaxSize()) { middle() }
-                ParallaxImage(images.subject!!, tilt, spec.parallax * 26f, 0f, 1.06f, filter)
-            } else {
-                Box(Modifier.fillMaxSize()) { middle() }
-            }
-            if (spec.homeMode == HomeWallpaper.BLUR) {
-                // Home pages: a soft copy fades in as you swipe away from the clock screen.
-                Box(Modifier.fillMaxSize().graphicsLayer { alpha = home().coerceIn(0f, 1f) }) {
-                    // The small sample, stretched, is already soft on phones without blur; blur smooths it where there is.
-                    ParallaxImage(images.sample ?: photo, tilt, spec.parallax * 14f, 1f, 1.12f, filter)
+        Crossfade(layers, Modifier.fillMaxSize(), animationSpec = tween(if (fx.reduceMotion) 0 else 320), label = "wallpaper") { l ->
+            Box(Modifier.fillMaxSize()) {
+                if (l.theme) {
+                    ThemeBackdrop(palette, fx, store.wake, tilt, spec.parallax)
+                    Box(Modifier.fillMaxSize()) { middle() }
+                } else {
+                    val pic = l.photo!!
+                    ParallaxImage(pic, tilt, spec.parallax * 14f, spec.blur, 1.06f, filter)
+                    Box(Modifier.fillMaxSize()) { middle() }
+                    if (l.depth && l.subject != null) ParallaxImage(l.subject, tilt, spec.parallax * 26f, 0f, 1.06f, filter)
+                    if (spec.homeMode == HomeWallpaper.BLUR) {
+                        // Home pages: a soft copy fades in as you swipe away from the clock screen.
+                        Box(Modifier.fillMaxSize().graphicsLayer { alpha = home().coerceIn(0f, 1f) }) {
+                            // The small sample, stretched, is already soft on phones without blur; blur smooths it where there is.
+                            ParallaxImage(l.sample ?: pic, tilt, spec.parallax * 14f, 1f, 1.12f, filter)
+                        }
+                    }
                 }
             }
         }
@@ -162,6 +165,9 @@ fun Wallpaper(
         if (spec.dimInDark && palette.dark && spec.kind != WallpaperKind.THEME && photo != null) Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = 0.14f)) }
     }
 }
+
+/** What one side of the wallpaper crossfade draws. Images compare by identity, so a new picture starts a fade. */
+private data class WallLayers(val photo: ImageBitmap?, val subject: ImageBitmap?, val sample: ImageBitmap?, val theme: Boolean, val depth: Boolean)
 
 @Composable
 private fun ParallaxImage(img: ImageBitmap, tilt: State<Offset>, amount: Float, blur: Float, scale: Float, filter: ColorFilter? = null) {
