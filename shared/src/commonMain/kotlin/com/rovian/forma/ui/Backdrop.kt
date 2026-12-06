@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
@@ -28,6 +29,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.rovian.forma.design.Effects
 import com.rovian.forma.design.Palette
+import com.rovian.forma.design.fromHls
+import com.rovian.forma.design.hls
+import com.rovian.forma.model.HomeWallpaper
 import com.rovian.forma.model.WallpaperKind
 import com.rovian.forma.platform.FormaPlatform
 import com.rovian.forma.state.FormaStore
@@ -62,6 +66,27 @@ class WallpaperImages(private val platform: FormaPlatform) {
         platform.saveWallpaper(img, "subject")
         subject = img
     }
+
+    /** Keeps a copy of the current picture (and subject, and a small thumbnail) for a saved set. */
+    fun saveSet(id: String) {
+        val p = photo ?: return
+        platform.saveWallpaper(p, "set-$id")
+        platform.saveWallpaper(subject, "set-$id-subject")
+        try { platform.saveWallpaper(platform.downscale(p, 180), "set-$id-thumb") } catch (_: Throwable) {}
+    }
+
+    /** Makes a saved set's picture the current one. */
+    fun loadSet(id: String, hasSubject: Boolean) {
+        val p = try { platform.loadWallpaper("set-$id") } catch (_: Throwable) { null } ?: return
+        val s = if (hasSubject) try { platform.loadWallpaper("set-$id-subject") } catch (_: Throwable) { null } else null
+        platform.saveWallpaper(p, "home")
+        platform.saveWallpaper(s, "subject")
+        reload()
+    }
+
+    fun deleteSet(id: String) { listOf("set-$id", "set-$id-subject", "set-$id-thumb").forEach { platform.saveWallpaper(null, it) } }
+
+    fun thumb(id: String): ImageBitmap? = try { platform.loadWallpaper("set-$id-thumb") } catch (_: Throwable) { null }
 }
 
 fun localHour(): Int = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour
@@ -78,6 +103,7 @@ fun Wallpaper(
     palette: Palette,
     fx: Effects,
     modifier: Modifier = Modifier,
+    home: () -> Float = { 0f },
     middle: @Composable BoxScope.() -> Unit = {},
 ) {
     val spec = store.prefs.wallpaper
@@ -92,12 +118,32 @@ fun Wallpaper(
             Box(Modifier.fillMaxSize()) { middle() }
         } else {
             val depth = spec.kind == WallpaperKind.DEPTH && images.subject != null
-            ParallaxImage(photo, tilt, spec.parallax * 14f, spec.blur, 1.06f)
+            val filter = remember(spec.photoStyle, palette.accent) { photoStyleFilter(spec.photoStyle, palette) }
+            ParallaxImage(photo, tilt, spec.parallax * 14f, spec.blur, 1.06f, filter)
             if (depth) {
                 Box(Modifier.fillMaxSize()) { middle() }
-                ParallaxImage(images.subject!!, tilt, spec.parallax * 26f, 0f, 1.06f)
+                ParallaxImage(images.subject!!, tilt, spec.parallax * 26f, 0f, 1.06f, filter)
             } else {
                 Box(Modifier.fillMaxSize()) { middle() }
+            }
+            if (spec.homeMode == HomeWallpaper.BLUR) {
+                // Home pages: a soft copy fades in as you swipe away from the clock screen.
+                Box(Modifier.fillMaxSize().graphicsLayer { alpha = home().coerceIn(0f, 1f) }) {
+                    // The small sample, stretched, is already soft on phones without blur; blur smooths it where there is.
+                    ParallaxImage(images.sample ?: photo, tilt, spec.parallax * 14f, 1f, 1.12f, filter)
+                }
+            }
+        }
+        if (spec.homeMode == HomeWallpaper.COLOR || spec.homeMode == HomeWallpaper.GRADIENT) {
+            val col = remember(spec.homeColor, spec.kind, images.sample, palette.accent, palette.dark) { homeColorOf(spec, images.sample, palette) }
+            val gradient = spec.homeMode == HomeWallpaper.GRADIENT
+            Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = home().coerceIn(0f, 1f) }) {
+                if (gradient) {
+                    val q = hls(col)
+                    val top = fromHls(q[0], (q[1] + 0.18f).coerceAtMost(0.92f), q[2])
+                    val bottom = fromHls((q[0] + 0.03f) % 1f, (q[1] - 0.16f).coerceAtLeast(0.06f), (q[2] * 1.1f).coerceAtMost(1f))
+                    drawRect(Brush.verticalGradient(listOf(top, col, bottom)))
+                } else drawRect(col)
             }
         }
         // Ambient scene: warmer at golden hour, deeper at night. Gradual, computed on draw.
@@ -112,13 +158,15 @@ fun Wallpaper(
         }
         // Dim is for photos; the theme's own light is already tuned, so it never greys it.
         if (spec.dim > 0f && spec.kind != WallpaperKind.THEME && photo != null) Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = spec.dim * 0.6f)) }
+        // Dark Look deepens photos a little, as iOS does, so glass and type keep their contrast.
+        if (spec.dimInDark && palette.dark && spec.kind != WallpaperKind.THEME && photo != null) Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black.copy(alpha = 0.14f)) }
     }
 }
 
 @Composable
-private fun ParallaxImage(img: ImageBitmap, tilt: State<Offset>, amount: Float, blur: Float, scale: Float) {
+private fun ParallaxImage(img: ImageBitmap, tilt: State<Offset>, amount: Float, blur: Float, scale: Float, filter: ColorFilter? = null) {
     Image(
-        img, null, contentScale = ContentScale.Crop,
+        img, null, contentScale = ContentScale.Crop, colorFilter = filter,
         modifier = Modifier.fillMaxSize()
             .graphicsLayer {
                 scaleX = scale; scaleY = scale

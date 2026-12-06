@@ -44,6 +44,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -60,6 +63,7 @@ import com.rovian.forma.design.shapeLg
 import com.rovian.forma.design.shapeXl
 import com.rovian.forma.model.IconAppearance
 import com.rovian.forma.model.MaterialKind
+import com.rovian.forma.model.WallpaperKind
 import com.rovian.forma.state.FormaStore
 
 private fun Color.toLong(): Long {
@@ -131,6 +135,13 @@ fun ThemeGallery(store: FormaStore, nav: FormaNav) {
                     Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
                         SectionTitle("Look")
                         ChoiceChips(Look.entries, store.prefs.look, { it.label }) { store.setLook(it) }
+                        // Liquid Glass, as on iOS 27: clearer or more tinted, on every theme.
+                        GroupCard(Modifier.padding(top = Space.s2)) {
+                            val g = store.prefs.glassLevel
+                            SliderRow("Glass", g, -1f..1f, when { g < -0.15f -> "Clearer"; g > 0.15f -> "Tinted"; else -> "Balanced" }) { v ->
+                                store.updatePrefs { it.copy(glassLevel = if (kotlin.math.abs(v) < 0.06f) 0f else v) }
+                            }
+                        }
                     }
                 }
                 item(span = { GridItemSpan(2) }) {
@@ -235,7 +246,7 @@ fun Color.luminanceApprox(): Float = 0.2126f * red + 0.7152f * green + 0.0722f *
 
 /** Forma Icon Studio: global appearance, intensity, tint and per-app overrides, previewed live. */
 @Composable
-fun IconStudio(store: FormaStore, nav: FormaNav) {
+fun IconStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages? = null) {
     val p = LocalPalette.current
     val apps by store.platform.apps.collectAsState()
     val prefs = store.prefs
@@ -280,11 +291,26 @@ fun IconStudio(store: FormaStore, nav: FormaNav) {
                 item { SectionTitle("Tint colour") }
                 item {
                     val tints = listOf<Long?>(null, 0xFF1769FF, 0xFFA8C7FF, 0xFF36D9C6, 0xFFCA7ED8, 0xFFFF7A1A, 0xFFF5F7FA, 0xFFE76A3C)
+                    // The eyedropper, as iOS's Tinted icons: a colour picked from the wallpaper itself.
+                    val photoWall = images?.photo != null && prefs.wallpaper.kind != WallpaperKind.THEME
+                    val picked = remember(images?.sample, p.accent, photoWall) {
+                        wallpaperSwatches(images?.sample, p, photoWall).getOrNull(1)?.toArgbLong()
+                    }
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                        if (picked != null) item {
+                            val on = prefs.iconTint == picked
+                            Box(Modifier.size(44.dp).clip(CircleShape).background(Color(picked.toInt()))
+                                .border(if (on) 3.dp else 1.dp, p.ink.copy(alpha = if (on) 0.9f else 0.2f), CircleShape)
+                                .semantics { contentDescription = "Colour from the wallpaper" }
+                                .pressable(focusShape = CircleShape) { store.updatePrefs { it.copy(iconTint = picked) } }, contentAlignment = Alignment.Center) {
+                                Icon(Icons.Rounded.Colorize, null, tint = if (Color(picked.toInt()).luminance() > 0.5f) com.rovian.forma.design.RovianColors.Graphite else Color.White, modifier = Modifier.size(18.dp))
+                            }
+                        }
                         items(tints) { t ->
                             val col = t?.let { Color(it.toInt()) } ?: p.accent
-                            Box(Modifier.size(38.dp).clip(CircleShape).background(col).border(if (prefs.iconTint == t) 3.dp else 1.dp, p.ink.copy(alpha = if (prefs.iconTint == t) 0.9f else 0.2f), CircleShape)
-                                .pressable { store.updatePrefs { it.copy(iconTint = t) } }, contentAlignment = Alignment.Center) {
+                            Box(Modifier.size(44.dp).clip(CircleShape).background(col).border(if (prefs.iconTint == t) 3.dp else 1.dp, p.ink.copy(alpha = if (prefs.iconTint == t) 0.9f else 0.2f), CircleShape)
+                                .semantics { contentDescription = if (t == null) "Theme accent" else "Tint colour" }
+                                .pressable(focusShape = CircleShape) { store.updatePrefs { it.copy(iconTint = t) } }, contentAlignment = Alignment.Center) {
                                 if (t == null) T("A", TypeScale.caption, p.accentInk)
                             }
                         }

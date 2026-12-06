@@ -301,17 +301,14 @@ fun ThinkingPill(label: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Big clock used by the Depth wallpaper (drawn between the photo and the separated subject). */
+/** Big clock of the clock screen (page one), drawn between the photo and the separated subject. */
 @Composable
-fun DepthClock(style: ClockStyle, y: Float, ink: Color = Color.White) {
-    val now = rememberNow()
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxWidth().offset(y = maxHeight * y), horizontalAlignment = Alignment.CenterHorizontally) {
-            T(dateLine(now), TypeScale.headline, ink.copy(alpha = 0.9f))
-            ClockText(hm(now), style, 112, ink)
-        }
-    }
-}
+fun DepthClock(spec: com.rovian.forma.model.WallpaperSpec, ink: Color = Color.White) = ClockFace(spec, ink)
+
+/** Whether page one shows the big clock for this wallpaper. */
+fun showsClockScreen(spec: com.rovian.forma.model.WallpaperSpec): Boolean =
+    (spec.kind == com.rovian.forma.model.WallpaperKind.DEPTH && spec.depthClock) ||
+        (spec.kind == com.rovian.forma.model.WallpaperKind.PHOTO && spec.photoClock)
 
 @Composable
 fun ClockText(text: String, style: ClockStyle, sizeSp: Int, color: Color = Color.White) {

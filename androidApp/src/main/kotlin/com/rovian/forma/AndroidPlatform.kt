@@ -754,7 +754,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         val f = File(ctx.filesDir, "wallpaper-$name.png")
         if (image == null) { f.delete(); return }
         try {
-            f.outputStream().use { image.asAndroidBitmap().compress(if (name == "subject") Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 92, it) }
+            f.outputStream().use { image.asAndroidBitmap().compress(if (name.endsWith("subject")) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 92, it) }
         } catch (_: Throwable) {}
     }
 

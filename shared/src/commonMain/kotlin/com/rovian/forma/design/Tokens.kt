@@ -22,6 +22,8 @@ object RovianColors {
     val AuroraViolet = Color(0xFF935ABC)
     val AuroraPink = Color(0xFFCA7ED8)
     val AuroraCyan = Color(0xFF25A6D3)
+    /** Ink on light swatches and the darkest clock colour: a soft near-black, never pure black. */
+    val Graphite = Color(0xFF111113)
 }
 
 /** 4px spacing scale. */

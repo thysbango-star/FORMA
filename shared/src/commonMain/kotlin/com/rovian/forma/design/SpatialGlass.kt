@@ -49,6 +49,23 @@ data class GlassTokens(
     val spatialIcons: Float,
     val frosted: Float,
 ) {
+    /**
+     * The Liquid Glass slider (iOS 27): -1 is clearer, +1 is more tinted. Panels that carry text
+     * never drop below 0.5, so the contrast floor worked out for the theme still mostly holds;
+     * spatial layers only ever get more solid.
+     */
+    fun shifted(level: Float): GlassTokens {
+        val l = level.coerceIn(-1f, 1f)
+        if (l == 0f) return this
+        val d = if (l > 0f) 0.16f * l else 0.12f * l
+        fun text(v: Float) = (v + d).coerceIn(0.5f, 0.97f)
+        val up = 0.16f * l.coerceAtLeast(0f)
+        return copy(
+            primary = text(primary), secondary = text(secondary), frosted = text(frosted),
+            spatial = (spatial + up).coerceAtMost(0.95f), spatialIcons = (spatialIcons + up).coerceAtMost(0.95f),
+        )
+    }
+
     fun opacity(role: GlassRole): Float = when (role) {
         GlassRole.PRIMARY -> primary
         GlassRole.SECONDARY -> secondary

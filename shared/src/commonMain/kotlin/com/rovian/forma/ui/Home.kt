@@ -122,9 +122,10 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
     val iconSize = ((if (LocalPalette.current.iconTiles) 72 else 58) * prefs.iconSize).dp
     val homeHeight = remember { IntArray(1) }
     Box(Modifier.fillMaxSize().onSizeChanged { homeHeight[0] = it.height }) {
-        Wallpaper(store, images, p, LocalEffects.current) {
-            if (prefs.wallpaper.kind == WallpaperKind.DEPTH && prefs.wallpaper.depthClock && pager.currentPage == 0) {
-                DepthClock(prefs.wallpaper.clockStyle, prefs.wallpaper.clockY, wallpaperInk(p, prefs.wallpaper, images.sample, prefs.wallpaper.clockY))
+        // Page one is the clock screen; swiping on fades in the Home treatment (blur, colour, gradient).
+        Wallpaper(store, images, p, LocalEffects.current, home = { (pager.currentPage + pager.currentPageOffsetFraction).coerceIn(0f, 1f) }) {
+            if (showsClockScreen(prefs.wallpaper) && pager.currentPage == 0) {
+                DepthClock(prefs.wallpaper, wallpaperInk(p, prefs.wallpaper, images.sample, prefs.wallpaper.clockY))
             }
         }
         Column(

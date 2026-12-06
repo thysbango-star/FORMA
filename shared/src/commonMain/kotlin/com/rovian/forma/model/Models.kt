@@ -136,6 +136,54 @@ data class WallpaperSpec(
     val clockStyle: ClockStyle = ClockStyle.SPATIAL,
     val clockY: Float = 0.22f,
     val ambient: Boolean = true,
+    /** Photo filter, as on the iPhone Lock Screen: Natural, Black and white, Duotone, Colour wash. */
+    val photoStyle: PhotoStyle = PhotoStyle.NATURAL,
+    /** Solid numerals, or frosted Glass numerals that catch the light. */
+    val clockGlass: Boolean = false,
+    /** Clock size, 0.7 to 2.2 times the standard 112 sp. Ignored while [clockFit] is on. */
+    val clockScale: Float = 1f,
+    /** Grow the clock into the empty space above the subject (adaptive time). */
+    val clockFit: Boolean = false,
+    /** A small clock beside the date, leaving the picture almost clear. */
+    val clockCompact: Boolean = false,
+    /** Clock colour; null picks dark or light ink from the picture. */
+    val clockTint: Long? = null,
+    /** How the other Home pages show the picture. Page one is always the clock screen. */
+    val homeMode: HomeWallpaper = HomeWallpaper.PAIR,
+    /** Colour for the Colour and Gradient Home treatments; null takes it from the picture. */
+    val homeColor: Long? = null,
+    /** Deepen photos a little while the Look is dark. */
+    val dimInDark: Boolean = true,
+    /** Top of the separated subject, 0 to 1 from the top; negative when unknown. */
+    val subjectTop: Float = -1f,
+    /** Show the big clock on page one over a plain photo too (Depth always can). */
+    val photoClock: Boolean = false,
+)
+
+@Serializable
+enum class PhotoStyle(val label: String) { NATURAL("Natural"), MONO("Black and white"), DUOTONE("Duotone"), WASH("Colour wash") }
+
+@Serializable
+enum class HomeWallpaper(val label: String, val blurb: String) {
+    PAIR("Same", "The clock screen's picture, as it is."),
+    BLUR("Blurred", "A soft copy, so icons and names read clearly."),
+    COLOR("Colour", "One calm colour taken from the picture."),
+    GRADIENT("Gradient", "The picture's colour fading into a deeper shade."),
+}
+
+@Serializable
+enum class ShuffleMode(val label: String) { OFF("Off"), WAKE("Each wake"), HOURLY("Hourly"), DAILY("Daily") }
+
+/** A saved wallpaper set: the picture, its clock screen, its Home treatment, and the theme and Look it wears. */
+@Serializable
+data class SavedWallpaper(
+    val id: String,
+    val name: String,
+    val spec: WallpaperSpec,
+    val themeId: String,
+    val look: Look? = null,
+    val hasPhoto: Boolean = false,
+    val hasSubject: Boolean = false,
 )
 
 @Serializable
@@ -176,6 +224,12 @@ data class Prefs(
     val lastLaunched: Map<String, Long> = emptyMap(),
     val hourly: Map<String, List<Int>> = emptyMap(),   // appKey -> launches per hour bucket (24)
     val wallpaper: WallpaperSpec = WallpaperSpec(),
+    val wallpaperSets: List<SavedWallpaper> = emptyList(),
+    val activeSetId: String? = null,
+    val shuffle: ShuffleMode = ShuffleMode.OFF,
+    val shuffleAt: Long = 0L,
+    /** iOS 27-style glass slider: -1 shows the most wallpaper through glass, +1 the deepest tint. */
+    val glassLevel: Float = 0f,
     val weatherCity: String = "Johannesburg",
     val tempUnitC: Boolean = true,
     val tasks: List<TaskItem> = emptyList(),

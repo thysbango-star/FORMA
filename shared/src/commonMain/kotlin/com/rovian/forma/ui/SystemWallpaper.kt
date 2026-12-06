@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
@@ -50,12 +51,13 @@ fun SystemWallpaperSync(store: FormaStore, images: WallpaperImages, screen: IntS
             try {
                 val usePhoto = spec.kind != WallpaperKind.THEME && photo != null
                 val dim = if (usePhoto) spec.dim else 0f
-                val home = renderWallpaper(target, if (usePhoto) photo else null, dim, screen)
+                val filter = if (usePhoto) photoStyleFilter(spec.photoStyle, target) else null
+                val home = renderWallpaper(target, if (usePhoto) photo else null, dim, screen, filter)
                 if (dim <= 0.01f) {
                     platform.setSystemWallpaper(home, home = true, lock = true)
                 } else {
                     // Home matches Rovian exactly (dim included); the lock screen gets the clean picture.
-                    val lock = renderWallpaper(target, if (usePhoto) photo else null, 0f, screen)
+                    val lock = renderWallpaper(target, if (usePhoto) photo else null, 0f, screen, filter)
                     platform.setSystemWallpaper(home, home = true, lock = false) &&
                         platform.setSystemWallpaper(lock, home = false, lock = true)
                 }
@@ -74,11 +76,12 @@ internal fun wallpaperKey(themeId: String, spec: WallpaperSpec, sample: ImageBit
         for (v in px) h = h * 31 + v
     }
     val dim = if (spec.kind == WallpaperKind.THEME) 0 else (spec.dim * 100).roundToInt()
-    return "$themeId|${spec.kind}|$dim|${screen.width}x${screen.height}|$h"
+    val style = if (spec.kind == WallpaperKind.THEME) "" else spec.photoStyle.name
+    return "$themeId|${spec.kind}|$dim|$style|${screen.width}x${screen.height}|$h"
 }
 
 /** Draws the Rovian wallpaper (theme light or photo, centre-cropped) into one bitmap. */
-internal fun renderWallpaper(p: Palette, photo: ImageBitmap?, dim: Float, screen: IntSize): ImageBitmap {
+internal fun renderWallpaper(p: Palette, photo: ImageBitmap?, dim: Float, screen: IntSize, filter: ColorFilter? = null): ImageBitmap {
     val img = ImageBitmap(screen.width, screen.height)
     val canvas = Canvas(img)
     CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, canvas, Size(screen.width.toFloat(), screen.height.toFloat())) {
@@ -93,6 +96,7 @@ internal fun renderWallpaper(p: Palette, photo: ImageBitmap?, dim: Float, screen
                 srcOffset = IntOffset((photo.width - sw) / 2, (photo.height - sh) / 2),
                 srcSize = IntSize(sw, sh),
                 dstSize = screen,
+                colorFilter = filter,
                 filterQuality = FilterQuality.High,
             )
         }

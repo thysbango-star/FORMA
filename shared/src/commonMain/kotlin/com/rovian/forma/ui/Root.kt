@@ -121,7 +121,8 @@ fun FormaTheme(store: FormaStore, content: @Composable () -> Unit) {
     val systemDark = isSystemInDarkTheme()
     LaunchedEffect(systemDark) { store.systemDark = systemDark }
     val active = store.activeTheme
-    val target = remember(active) { active.palette() }
+    val glassLevel = store.prefs.glassLevel
+    val target = remember(active, glassLevel) { active.palette().let { if (glassLevel == 0f) it else it.copy(glass = it.glass.shifted(glassLevel)) } }
     val p = animatedPalette(target)
     val fx = effectsFor(store.prefs, store.platform.systemReducedMotion())
     val iconStyle = IconStyle(store.prefs.iconDepth, store.prefs.iconReflection, store.prefs.iconTint?.let { Color(it.toInt()) })
@@ -166,6 +167,7 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
             }
         }
         SystemWallpaperSync(store, images, rootSize)
+        WallpaperShuffle(store, images)
         CompositionLocalProvider(LocalTilt provides tilt, LocalBackdropSample provides sample) {
             Box(Modifier.fillMaxSize().background(LocalPalette.current.surface).onSizeChanged { rootSize = it }) {
                 when {
@@ -197,7 +199,7 @@ private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) 
             is Route.Centre -> ControlCentre(store, nav, route.tab)
             is Route.Settings -> SettingsScreen(store, nav, route.page, images)
             Route.Themes -> ThemeGallery(store, nav)
-            Route.IconStudio -> IconStudio(store, nav)
+            Route.IconStudio -> IconStudio(store, nav, images)
             Route.WallpaperStudio -> WallpaperStudio(store, nav, images)
             is Route.Folder -> FolderSheet(store, nav, route.id)
             is Route.AddWidget -> WidgetPicker(store, nav, route.page)
