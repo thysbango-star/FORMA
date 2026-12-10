@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rovian app icons</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/rovian/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&amp;display=swap">
+<style>
+body{margin:0}
+:root{--rovian-blue:#1769FF;--obsidian:#080B12;--arctic-white:#F5F7FA;--aurora-violet:#935ABC;--aurora-pink:#CA7ED8;--aurora-cyan:#25A6D3}
+</style>
+</helmet>
+<div style="width:1280px;height:880px;box-sizing:border-box;padding:64px;display:flex;flex-direction:column;gap:40px;background:#F5F7FA;color:#080B12;font-family:'Roboto Flex',system-ui,sans-serif">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
+<h1 style="margin:0;font-size:45px;line-height:52px;font-weight:700;letter-spacing:-0.4px">Rovian app icons</h1>
+<p style="margin:0;font-size:17px;line-height:24px;color:#5B6270">A first draft of the glossy family: one rounded-square construction, a raised white symbol, a soft highlight across the top, and each app's own colour.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(10, minmax(0, 1fr));gap:16px">
+<sc-for list="{{ apps }}" as="a" hint-placeholder-count="10">
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<dc-import name="AppIcon" app="{{ a.id }}" size="{{ big }}" grounded="{{ yes }}" hint-size="88px,88px"></dc-import>
+<p style="margin:0;font-size:13px;line-height:16px;font-weight:500;text-align:center">{{ a.name }}</p>
+</div>
+</sc-for>
+</div>
+<div class="rv-backdrop" style="flex:1;border-radius:36px;padding:32px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px">
+<p style="margin:0;font-size:15px;line-height:20px;font-weight:600;color:#F5F7FA">Theme variants</p>
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:120px repeat(10, minmax(0, 1fr));gap:16px;align-items:center">
+<p style="margin:0;font-size:13px;line-height:16px;font-weight:500;color:#D5DAE3">{{ row.label }}</p>
+<sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="10">
+<div style="display:flex;justify-content:center"><dc-import name="AppIcon" app="{{ cell.id }}" variant="{{ cell.variant }}" size="{{ small }}" hint-size="56px,56px"></dc-import></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const apps = [
+      { id: 'forma', name: 'Forma' }, { id: 'capture', name: 'Capture' }, { id: 'rovianapp', name: 'Rovian App' },
+      { id: 'nude', name: 'Nude Browser' }, { id: 'nebula', name: 'Nebula' }, { id: 'defender', name: 'Rovian Defender' },
+      { id: 'passgate', name: 'PassGate' }, { id: 'wave', name: 'Wave' }, { id: 'mood', name: 'Mood' }, { id: 'portal', name: 'Rovian Portal' }
+    ];
+    const rows = [['default', 'Default'], ['dark', 'Dark'], ['tinted', 'Tinted'], ['clear', 'Clear']].map((r) => ({
+      label: r[1], cells: apps.map((a) => ({ id: a.id, variant: r[0] }))
+    }));
+    return { apps: apps, rows: rows, big: 88, small: 56, yes: true };
+  }
+}
+</script>
+</body>
+</html>

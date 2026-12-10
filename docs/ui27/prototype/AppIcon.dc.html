@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rovian app icon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="{{ label }}" style="position:relative;width:{{ size }}px;height:{{ size }}px;border-radius:{{ radius }}px;background:{{ base }};box-shadow:{{ shadow }};border:{{ border }};backdrop-filter:{{ blur }};-webkit-backdrop-filter:{{ blur }};box-sizing:border-box;flex:none">
+<div aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;overflow:hidden">
+<div style="position:absolute;inset:0;background:radial-gradient(120% 75% at 30% 0%, rgba(255,255,255,{{ hl }}) 0%, rgba(255,255,255,0) 62%)"></div>
+<div style="position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 {{ e1 }}px {{ e1 }}px rgba(255,255,255,{{ rim }}), inset 0 -{{ e2 }}px {{ e3 }}px rgba(0,0,0,{{ shade }})"></div>
+<div style="position:absolute;left:26%;top:26%;width:48%;height:48%;color:{{ glyph }};filter:drop-shadow(0 {{ d1 }}px {{ d2 }}px rgba(0,0,0,{{ gsh }}))">
+<sc-if value="{{ is.forma }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><rect x="12" y="6" width="24" height="16" rx="6" fill="currentColor" opacity="0.45"></rect><rect x="9" y="12" width="30" height="19" rx="7" fill="currentColor" opacity="0.72"></rect><rect x="6" y="19" width="36" height="23" rx="8" fill="currentColor"></rect></svg></sc-if>
+<sc-if value="{{ is.capture }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><circle cx="24" cy="25" r="14" fill="none" stroke="currentColor" stroke-width="5"></circle><circle cx="24" cy="25" r="5.5" fill="currentColor"></circle><circle cx="38" cy="9" r="3" fill="currentColor"></circle></svg></sc-if>
+<sc-if value="{{ is.rovianapp }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><rect x="7" y="7" width="15" height="15" rx="5" fill="currentColor"></rect><circle cx="33.5" cy="14.5" r="7.5" fill="currentColor" opacity="0.72"></circle><rect x="7" y="26" width="15" height="15" rx="5" fill="currentColor" opacity="0.72"></rect><rect x="26" y="26" width="15" height="15" rx="5" fill="currentColor"></rect></svg></sc-if>
+<sc-if value="{{ is.nude }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4.5"></circle><path d="M31 17 L26.8 26.8 L17 31 L21.2 21.2 Z" fill="currentColor"></path><circle cx="24" cy="24" r="2.2" fill="{{ deep }}"></circle></svg></sc-if>
+<sc-if value="{{ is.nebula }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><path d="M22 6c1.4 8.6 4.4 11.6 13 13-8.6 1.4-11.6 4.4-13 13-1.4-8.6-4.4-11.6-13-13 8.6-1.4 11.6-4.4 13-13z" fill="currentColor"></path><path d="M36 28c.7 4 2 5.3 6 6-4 .7-5.3 2-6 6-.7-4-2-5.3-6-6 4-.7 5.3-2 6-6z" fill="currentColor" opacity="0.75"></path></svg></sc-if>
+<sc-if value="{{ is.defender }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><path d="M24 5l15 5.5v11.2c0 9.6-6.3 17.4-15 21.3C15.3 39.1 9 31.3 9 21.7V10.5z" fill="currentColor"></path><path d="M17 23.5l5 5 9-10" fill="none" stroke="{{ deep }}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ is.passgate }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><path d="M10 42V22c0-7.7 6.3-14 14-14s14 6.3 14 14v20z" fill="currentColor"></path><circle cx="24" cy="25" r="4.2" fill="{{ deep }}"></circle><path d="M22 27.5h4l1 7.5h-6z" fill="{{ deep }}"></path></svg></sc-if>
+<sc-if value="{{ is.wave }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><path d="M6 19 q4.5 -7 9 0 t9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"></path><path d="M6 31 q4.5 -7 9 0 t9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity="0.6"></path></svg></sc-if>
+<sc-if value="{{ is.mood }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><rect x="6" y="8" width="36" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="4"></rect><path d="M18 41h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M14 22a7 7 0 0 1 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity="0.75"></path><path d="M14 15.5a13.5 13.5 0 0 1 13.5 13.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity="0.5"></path><circle cx="15" cy="28" r="2.6" fill="currentColor"></circle></svg></sc-if>
+<sc-if value="{{ is.portal }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;overflow:visible"><rect x="7" y="7" width="34" height="34" rx="11" fill="none" stroke="currentColor" stroke-width="4" opacity="0.5"></rect><rect x="14" y="14" width="20" height="20" rx="7" fill="none" stroke="currentColor" stroke-width="4" opacity="0.8"></rect><rect x="20.5" y="20.5" width="7" height="7" rx="2.5" fill="currentColor"></rect></svg></sc-if>
+</div>
+<sc-if value="{{ sheen }}"><div class="ai-sheen"></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"app":{"editor":"enum","options":["forma","capture","rovianapp","nude","nebula","defender","passgate","wave","mood","portal"],"default":"forma"},"variant":{"editor":"enum","options":["default","dark","tinted","clear"],"default":"default"},"size":{"editor":"int","min":24,"max":512,"default":120},"accent":{"editor":"color","options":["#1769FF","#A8C7FF","#F5F7FA"],"default":"#1769FF"},"grounded":{"editor":"boolean","default":false},"sheen":{"editor":null,"default":false},"$preview":{"width":120,"height":120}}'>
+class Component extends DCLogic {
+  hexA(h, a) {
+    const n = parseInt(h.slice(1), 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  renderVals() {
+    const P = {
+      forma: ['Forma', '#4D8DFF', '#1356E8', '#0B3A9E'],
+      capture: ['Capture', '#FF9A6B', '#F0532B', '#9E2F14'],
+      rovianapp: ['Rovian App', '#4A5262', '#151922', '#0C0E13'],
+      nude: ['Nude Browser', '#F4BE92', '#D27F4C', '#8A4A22'],
+      nebula: ['Nebula', '#5A5FD0', '#15174F', '#0B0C2A'],
+      defender: ['Rovian Defender', '#3CCB86', '#0F8F55', '#0A5C37'],
+      passgate: ['PassGate', '#FFCB52', '#EC9212', '#8F5604'],
+      wave: ['Wave', '#43D2EC', '#0B8CB5', '#065570'],
+      mood: ['Mood', '#FF80B9', '#DE347E', '#8A1A4B'],
+      portal: ['Rovian Portal', '#9C80FF', '#5A38DE', '#33208A']
+    };
+    const id = P[this.props.app] ? this.props.app : 'forma';
+    const c = P[id];
+    const v = this.props.variant || 'default';
+    const s = Number(this.props.size) || 120;
+    const acc = this.props.accent || '#1769FF';
+    let base = 'linear-gradient(150deg, ' + c[1] + ' 0%, ' + c[2] + ' 100%)';
+    let glyph = '#FFFFFF', deep = c[3], hl = 0.55, rim = 0.45, shade = 0.22, border = '0', blur = 'none', gsh = 0.3;
+    if (v === 'dark') { base = 'linear-gradient(150deg, #2A2E38 0%, #0B0D12 100%)'; glyph = c[1]; deep = '#0B0D12'; hl = 0.16; rim = 0.18; shade = 0.4; gsh = 0.5; }
+    if (v === 'tinted') { base = 'linear-gradient(150deg, #262B36 0%, #10131A 100%)'; glyph = acc; deep = '#10131A'; hl = 0.12; rim = 0.16; shade = 0.4; gsh = 0.5; }
+    if (v === 'clear') { base = 'linear-gradient(150deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.14) 100%)'; border = '1px solid rgba(255,255,255,0.55)'; blur = 'blur(14px) saturate(160%)'; deep = 'rgba(8,11,18,0.45)'; hl = 0.45; rim = 0.6; shade = 0.12; }
+    const is = {};
+    Object.keys(P).forEach((k) => { is[k] = k === id; });
+    const r = (x) => Math.round(x * 10) / 10;
+    const shadow = this.props.grounded
+      ? '0 ' + r(s * 0.1) + 'px ' + r(s * 0.24) + 'px -' + r(s * 0.08) + 'px ' + this.hexA(c[3], 0.55) + ', 0 1px 2px rgba(8,11,18,0.16)'
+      : 'none';
+    return {
+      label: c[0] + ' app icon', size: s, radius: r(s * 0.28), base: base, glyph: glyph, deep: deep,
+      hl: hl, rim: rim, shade: shade, border: border, blur: blur, gsh: gsh, is: is, shadow: shadow,
+      e1: r(Math.max(1, s * 0.012)), e2: r(s * 0.03), e3: r(s * 0.06), d1: r(s * 0.018), d2: r(s * 0.022),
+      sheen: !!this.props.sheen
+    };
+  }
+}
+</script>
+</body>
+</html>

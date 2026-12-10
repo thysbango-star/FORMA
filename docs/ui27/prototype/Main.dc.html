@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forma installer prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/rovian/components/bundle.css">
+<script src="ds/rovian/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&amp;display=swap">
+<style>
+body{margin:0}
+:root{--rovian-blue:#1769FF;--obsidian:#080B12;--arctic-white:#F5F7FA;--ice-blue:#A8C7FF;--aurora-violet:#935ABC;--aurora-pink:#CA7ED8;--aurora-cyan:#25A6D3;--font-sans:"Roboto Flex",system-ui,sans-serif;--radius-full:9999px;--space-1:4px;--space-2:8px;--space-4:16px;--space-6:24px;--blur-glass:24px}
+[data-theme="light"]{--surface:#F5F7FA;--ink:#080B12;--ink-muted:#5B6270;--accent-text:#0F57E0;--glass:rgba(255,255,255,.72);--glass-border:rgba(8,11,18,.09);--glass-strong:rgba(255,255,255,.95);--track:rgba(8,11,18,.12);--win:rgba(255,255,255,.9);--row:rgba(8,11,18,.04);--pick:rgba(23,105,255,.08);--pick-line:rgba(23,105,255,.38);--shadow-depth-3:0 2px 4px rgba(8,11,18,.12),0 30px 60px -14px rgba(8,11,18,.24)}
+[data-theme="dark"]{--surface:#080B12;--ink:#F5F7FA;--ink-muted:#9BA1AC;--accent-text:#A8C7FF;--glass:rgba(255,255,255,.10);--glass-border:rgba(255,255,255,.16);--glass-strong:rgba(255,255,255,.22);--track:rgba(255,255,255,.16);--win:rgba(12,17,30,.86);--row:rgba(255,255,255,.05);--pick:rgba(23,105,255,.18);--pick-line:rgba(168,199,255,.5);--shadow-depth-3:0 2px 4px rgba(2,6,20,.35),0 30px 60px -14px rgba(2,6,20,.6)}
+.fx-btn{transition:transform 180ms cubic-bezier(.2,0,0,1),background-color 160ms cubic-bezier(.2,0,0,1)}
+.fx-btn:active{transform:scale(.97);transition-duration:90ms}
+.fx-btn:focus-visible,.fx-row:focus-visible,.fx-field:focus-visible{outline:2px solid var(--rovian-blue);outline-offset:3px}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-float{animation:fxFloat 6s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(var(--i,0) * -1.3s)}
+@keyframes fxFloat{from{transform:translateY(-4px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1.5deg)}}
+.fx-in{animation:fxIn 320ms cubic-bezier(0,0,.2,1) both}
+@keyframes fxIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.ai-sheen{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:translateX(-160%) skewX(-18deg);animation:aiSheen 1.2s cubic-bezier(.2,0,0,1) calc(.35s + var(--i,0) * .14s) 1 both}
+@keyframes aiSheen{to{transform:translateX(340%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.fx-float,.fx-in,.ai-sheen{animation:none}.ai-sheen{opacity:0}.fx-btn{transition:none}}
+</style>
+</helmet>
+<div data-theme="{{ theme }}" style="width:1280px;height:900px">
+<div class="rv rv-backdrop" style="position:relative;width:1280px;height:900px;overflow:hidden;font-family:var(--font-sans);color:var(--ink)">
+
+<div style="position:absolute;left:40px;right:40px;top:28px;display:flex;align-items:center;gap:16px">
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<p style="margin:0;font-size:15px;line-height:20px;font-weight:600">Forma installer prototype</p>
+<p style="margin:0;font-size:13px;line-height:18px;color:var(--ink-muted)">Nothing downloads here. The install screen's progress is simulated.</p>
+</div>
+<div role="group" aria-label="Preview platform" style="display:flex;gap:4px;padding:4px;border-radius:9999px;background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)">
+<sc-for list="{{ platforms }}" as="p" hint-placeholder-count="3">
+<button type="button" class="fx-btn" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="height:36px;padding:0 14px;border:0;border-radius:9999px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink);background:{{ p.bg }};box-shadow:{{ p.sh }}">{{ p.label }}</button>
+</sc-for>
+</div>
+<button type="button" class="fx-btn" onClick="{{ toggleTheme }}" style="height:44px;padding:0 16px;border-radius:9999px;border:1px solid var(--glass-border);background:var(--glass);color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)">{{ themeLabel }}</button>
+<button type="button" class="fx-btn" onClick="{{ restart }}" style="height:44px;padding:0 16px;border-radius:9999px;border:1px solid var(--glass-border);background:var(--glass);color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)">Restart</button>
+</div>
+
+<div style="position:absolute;left:{{ win.x }}px;top:{{ win.y }}px;width:{{ win.w }}px;height:{{ win.h }}px;box-sizing:border-box;border-radius:44px;background:var(--win);border:1px solid var(--glass-border);box-shadow:var(--shadow-depth-3);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);overflow:hidden">
+
+<div style="position:absolute;left:{{ win.pad }}px;right:{{ win.pad }}px;top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<p style="margin:0;font-size:13px;line-height:16px;font-weight:600;color:var(--ink-muted)">Rovian Setup</p>
+<div role="img" aria-label="{{ stepAria }}" style="display:flex;gap:6px;align-items:center">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+<div style="height:6px;width:{{ d.w }}px;border-radius:9999px;background:{{ d.bg }};transition:width 240ms cubic-bezier(.2,0,0,1)"></div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position:absolute;left:{{ deco.x }}px;top:{{ deco.y }}px;width:300px;height:340px;transform:scale({{ deco.k }});transform-origin:top left;pointer-events:none">
+<div class="fx-float" style="position:absolute;left:120px;top:8px;--i:0"><div style="width:150px;height:150px;border-radius:9999px;background:var(--ice-blue)"></div></div>
+<div class="fx-float" style="position:absolute;left:8px;top:124px;--i:1"><div style="width:120px;height:120px;border-radius:34px;background:linear-gradient(150deg,#4D8DFF,#1769FF);transform:rotate(12deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 30px -14px rgba(23,105,255,.6)"></div></div>
+<div class="fx-float" style="position:absolute;left:176px;top:206px;--i:2"><div style="width:96px;height:96px;border-radius:9999px;background:linear-gradient(180deg,#1769FF 50%,#7FB0FF 50%);transform:rotate(-24deg)"></div></div>
+<div class="fx-float" style="position:absolute;left:40px;top:20px;--i:3"><svg viewBox="0 0 48 48" width="56" height="56" style="display:block"><path d="M24 4c2.15 13.2 6.75 17.85 20 20-13.2 2.15-17.85 6.75-20 20-2.15-13.2-6.75-17.85-20-20 13.2-2.15 17.85-6.75 20-20z" fill="#7FB0FF"></path></svg></div>
+<div class="fx-float" style="position:absolute;left:262px;top:150px;--i:4"><div style="width:34px;height:34px;border-radius:9999px;background:#1769FF;opacity:.85"></div></div>
+</div>
+<div class="fx-in" style="position:absolute;left:{{ win.pad }}px;right:{{ win.pad }}px;top:72px;bottom:{{ win.padB }}px;display:flex;flex-direction:column">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:{{ s1Justify }}">
+<div class="fx-float" style="align-self:flex-start;--i:2"><dc-import name="AppIcon" app="forma" size="{{ heroIcon }}" grounded="{{ yes }}" hint-size="96px,96px"></dc-import></div>
+<h1 style="margin:28px 0 0;font-size:{{ t.big }}px;line-height:{{ t.bigLh }}px;font-weight:700;letter-spacing:-0.5px;white-space:pre-line;max-width:520px">Hello,
+Welcome To Forma.</h1>
+<p style="margin:12px 0 0;font-size:17px;line-height:24px;color:var(--ink-muted)">Powered by Rovian Intelligence.</p>
+</div>
+<div style="display:flex;justify-content:flex-end;padding-top:24px">
+<button type="button" class="fx-btn" onClick="{{ go2 }}" style="height:52px;padding:0 28px;border-radius:9999px;border:0;background:var(--rovian-blue);color:#F5F7FA;font:inherit;font-size:15px;font-weight:600;cursor:pointer">Get started</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div class="fx-in" style="position:absolute;left:{{ win.pad }}px;right:{{ win.pad }}px;top:72px;bottom:{{ win.padB }}px;display:flex;flex-direction:column">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+<h1 style="margin:0;font-size:{{ t.mid }}px;line-height:{{ t.midLh }}px;font-weight:700;letter-spacing:-0.4px">An ecosystem of possibilities.</h1>
+<p style="margin:14px 0 0;font-size:17px;line-height:24px;color:var(--ink-muted);max-width:560px">Rovian offers a growing collection of applications designed to work together. Let's get your experience started.</p>
+<div style="display:flex;flex-wrap:wrap;gap:{{ eco.gap }}px;margin-top:40px">
+<sc-for list="{{ eco.list }}" as="e" hint-placeholder-count="10">
+<div class="fx-float" style="--i:{{ e.i }}"><dc-import name="AppIcon" app="{{ e.id }}" size="{{ eco.size }}" grounded="{{ yes }}" hint-size="64px,64px"></dc-import></div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:24px">
+<button type="button" class="fx-btn" onClick="{{ go1 }}" style="height:52px;padding:0 22px;border-radius:9999px;border:1px solid var(--glass-border);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer">Back</button>
+<button type="button" class="fx-btn" onClick="{{ go3 }}" style="height:52px;padding:0 28px;border-radius:9999px;border:0;background:var(--rovian-blue);color:#F5F7FA;font:inherit;font-size:15px;font-weight:600;cursor:pointer">Continue</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div class="fx-in" style="position:absolute;left:{{ win.pad }}px;right:{{ win.pad }}px;top:64px;bottom:{{ win.padB }}px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:{{ t.sm }}px;line-height:{{ t.smLh }}px;font-weight:700;letter-spacing:-0.25px">Rovian offers a lot of apps, which ones would you like to install?</h1>
+<p style="margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)">Don't worry, you can still download other apps via the Rovian App later.</p>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;margin:0 -4px;padding:4px">
+<div style="display:grid;grid-template-columns:repeat({{ cols }}, minmax(0, 1fr));gap:8px">
+<sc-for list="{{ apps }}" as="a" hint-placeholder-count="10">
+<button type="button" class="fx-btn fx-row" role="checkbox" aria-checked="{{ a.checked }}" aria-disabled="{{ a.locked }}" onClick="{{ a.toggle }}" style="display:flex;align-items:center;gap:12px;min-height:60px;min-width:0;padding:9px 14px 9px 10px;box-sizing:border-box;border-radius:18px;border:1px solid {{ a.line }};background:{{ a.bg }};font:inherit;color:var(--ink);text-align:left;cursor:{{ a.cursor }}">
+<span style="flex:none;display:block;opacity:{{ a.dim }}"><dc-import name="AppIcon" app="{{ a.id }}" size="{{ rowIcon }}" hint-size="40px,40px"></dc-import></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+<span style="font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.name }}</span>
+<span style="font-size:13px;line-height:18px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.desc }}</span>
+</span>
+<span style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+<sc-if value="{{ a.req }}"><span style="font-size:11px;line-height:14px;font-weight:600;padding:2px 8px;border-radius:9999px;background:var(--row);border:1px solid var(--glass-border)">Required</span></sc-if>
+<span style="font-size:12px;line-height:16px;font-weight:500;color:{{ a.tone }};font-variant-numeric:tabular-nums;white-space:nowrap">{{ a.status }}</span>
+</span>
+<sc-if value="{{ a.showCheck }}">
+<span aria-hidden="true" style="flex:none;width:24px;height:24px;box-sizing:border-box;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:{{ a.checkBg }};border:2px solid {{ a.checkLine }}">
+<sc-if value="{{ a.checked }}"><svg viewBox="0 0 24 24" width="14" height="14" style="display:block"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F5F7FA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ isWin }}">
+<div style="display:flex;align-items:center;gap:10px">
+<button type="button" class="fx-btn" onClick="{{ go2 }}" style="height:44px;padding:0 18px;border-radius:9999px;border:1px solid var(--glass-border);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer">Back</button>
+<div style="flex:1 1 160px;min-width:0">
+<p style="margin:0;font-size:12px;line-height:16px;color:var(--ink-muted)">Total download</p>
+<p style="margin:0;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums">{{ total }}</p>
+</div>
+<button type="button" class="fx-btn" disabled="{{ noOptional }}" onClick="{{ selectAll }}" style="height:44px;padding:0 14px;border-radius:9999px;border:1px solid var(--glass-border);background:var(--row);color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap">Select all available</button>
+<button type="button" class="fx-btn" onClick="{{ skip }}" style="height:44px;padding:0 14px;border-radius:9999px;border:1px solid var(--glass-border);background:var(--row);color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap">Continue without optional apps</button>
+<button type="button" class="fx-btn" onClick="{{ go4 }}" style="height:48px;padding:0 24px;border-radius:9999px;border:0;background:var(--rovian-blue);color:#F5F7FA;font:inherit;font-size:15px;font-weight:600;cursor:pointer">Continue</button>
+</div>
+</sc-if>
+<sc-if value="{{ isAndroid }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div>
+<p style="margin:0;font-size:12px;line-height:16px;color:var(--ink-muted)">Total download</p>
+<p style="margin:0;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums">{{ total }}</p>
+</div>
+<div style="display:flex;gap:8px">
+<button type="button" class="fx-btn" disabled="{{ noOptional }}" onClick="{{ selectAll }}" style="flex:1;min-height:44px;padding:6px 12px;border-radius:22px;border:1px solid var(--glass-border);background:var(--row);color:var(--ink);font:inherit;font-size:13px;line-height:16px;font-weight:500;cursor:pointer">Select all available</button>
+<button type="button" class="fx-btn" onClick="{{ skip }}" style="flex:1;min-height:44px;padding:6px 12px;border-radius:22px;border:1px solid var(--glass-border);background:var(--row);color:var(--ink);font:inherit;font-size:13px;line-height:16px;font-weight:500;cursor:pointer">Continue without optional apps</button>
+</div>
+<div style="display:flex;gap:8px">
+<button type="button" class="fx-btn" onClick="{{ go2 }}" style="height:48px;padding:0 18px;border-radius:9999px;border:1px solid var(--glass-border);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer">Back</button>
+<button type="button" class="fx-btn" onClick="{{ go4 }}" style="flex:1;height:48px;padding:0 24px;border-radius:9999px;border:0;background:var(--rovian-blue);color:#F5F7FA;font:inherit;font-size:15px;font-weight:600;cursor:pointer">Continue</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div class="fx-in" style="position:absolute;left:{{ win.pad }}px;right:{{ win.pad }}px;top:72px;bottom:{{ win.padB }}px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:{{ t.sm }}px;line-height:{{ t.smLh }}px;font-weight:700;letter-spacing:-0.25px">Choose your preferences</h1>
+<p style="margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)">You can change these later in Forma's settings.</p>
+</div>
+<div style="display:flex;flex-direction:column;border-radius:22px;background:var(--row);border:1px solid var(--glass-border);overflow:hidden">
+<sc-if value="{{ isWin }}">
+<div style="display:flex;flex-direction:column;gap:8px;padding:14px 18px 16px;border-bottom:1px solid var(--glass-border)">
+<label for="fx-dir" style="font-size:15px;line-height:20px;font-weight:600">Install folder</label>
+<input id="fx-dir" class="fx-field" type="text" spellcheck="false" value="{{ folder }}" onChange="{{ onFolder }}" style="height:44px;padding:0 14px;box-sizing:border-box;border-radius:12px;border:1px solid var(--glass-border);background:var(--win);color:var(--ink);font:inherit;font-size:15px">
+</div>
+<div style="display:flex;align-items:center;gap:16px;min-height:60px;padding:8px 18px;border-bottom:1px solid var(--glass-border)">
+<span id="fx-l1" style="flex:1;font-size:15px;line-height:20px">Create a desktop shortcut</span>
+<button type="button" role="switch" class="rv-toggle" aria-checked="{{ prefs.desktop }}" aria-labelledby="fx-l1" onClick="{{ tDesktop }}"></button>
+</div>
+<div style="display:flex;align-items:center;gap:16px;min-height:60px;padding:8px 18px;border-bottom:1px solid var(--glass-border)">
+<span id="fx-l2" style="flex:1;font-size:15px;line-height:20px">Add Forma to the Start menu</span>
+<button type="button" role="switch" class="rv-toggle" aria-checked="{{ prefs.start }}" aria-labelledby="fx-l2" onClick="{{ tStart }}"></button>
+</div>
+</sc-if>
+<sc-if value="{{ isAndroid }}">
+<div style="display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-bottom:1px solid var(--glass-border)">
+<p style="margin:0;font-size:15px;line-height:20px;font-weight:600">Install location</p>
+<p style="margin:0;font-size:13px;line-height:18px;color:var(--ink-muted)">Android decides where apps are stored.</p>
+</div>
+<div style="display:flex;align-items:center;gap:16px;min-height:60px;padding:8px 18px;border-bottom:1px solid var(--glass-border)">
+<span id="fx-l3" style="flex:1;font-size:15px;line-height:20px">Add new apps to the home screen</span>
+<button type="button" role="switch" class="rv-toggle" aria-checked="{{ prefs.home }}" aria-labelledby="fx-l3" onClick="{{ tHome }}"></button>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;gap:16px;min-height:60px;padding:8px 18px">
+<span id="fx-l4" style="flex:1;font-size:15px;line-height:20px">Open Forma when setup finishes</span>
+<button type="button" role="switch" class="rv-toggle" aria-checked="{{ prefs.launch }}" aria-labelledby="fx-l4" onClick="{{ tLaunch }}"></button>
+</div>
+</div>
+<div style="flex:1"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+<button type="button" class="fx-btn" onClick="{{ go3 }}" style="height:52px;padding:0 22px;border-radius:9999px;border:1px solid var(--glass-border);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer">Back</button>
+<button type="button" class="fx-btn" onClick="{{ go5 }}" style="height:52px;padding:0 28px;border-radius:9999px;border:0;background:var(--rovian-blue);color:#F5F7FA;font:inherit;font-size:15px;font-weight:600;cursor:pointer">{{ installLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<div class="fx-in" style="position:absolute;left:{{ win.pad }}px;right:{{ win.pad }}px;top:84px;display:flex;flex-direction:column;gap:14px">
+<div style="position:relative;height:{{ t.hlBox }}px">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="1">
+<p aria-hidden="{{ m.hidden }}" style="position:absolute;left:0;right:0;top:0;margin:0;font-size:{{ t.hl }}px;line-height:{{ t.hlLh }}px;font-weight:700;letter-spacing:-0.25px;opacity:{{ m.op }};transform:translateY({{ m.ty }}px);transition:opacity 600ms cubic-bezier(.2,0,0,1),transform 600ms cubic-bezier(.2,0,0,1)">{{ m.text }}</p>
+</sc-for>
+</div>
+<p style="margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)">{{ summary }}</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+<p aria-live="polite" style="margin:0;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ step }}</p>
+<p style="margin:0;font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums">{{ pct }}</p>
+</div>
+<div role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pctNum }}" style="height:4px;border-radius:9999px;background:var(--track);overflow:hidden">
+<div style="height:100%;border-radius:9999px;background:var(--rovian-blue);transform-origin:left center;transform:scaleX({{ prog }});transition:transform 120ms linear"></div>
+</div>
+<p style="margin:0;font-size:12px;line-height:16px;color:var(--ink-muted)">Simulated in this prototype. The real installer moves only with real downloads.</p>
+</div>
+</div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:{{ win.stageH }}px;overflow:hidden;pointer-events:none">
+<sc-for list="{{ bodies }}" as="b" hint-placeholder-count="0">
+<div ref="{{ b.ref }}" data-body-id="{{ b.id }}" style="position:absolute;left:0;top:0;width:{{ b.size }}px;height:{{ b.size }}px;will-change:transform">
+<sc-if value="{{ b.isIcon }}"><dc-import name="AppIcon" app="{{ b.app }}" size="{{ b.size }}" grounded="{{ yes }}" hint-size="{{ b.hint }}"></dc-import></sc-if>
+<sc-if value="{{ b.isCircle }}"><div style="width:100%;height:100%;border-radius:9999px;background:var(--ice-blue)"></div></sc-if>
+<sc-if value="{{ b.isMoon }}"><div style="width:100%;height:100%;border-radius:9999px;background:linear-gradient(180deg,#1769FF 50%,#7FB0FF 50%)"></div></sc-if>
+<sc-if value="{{ b.isSquare }}"><div style="width:100%;height:100%;border-radius:30%;background:linear-gradient(150deg,#4D8DFF,#1769FF);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)"></div></sc-if>
+<sc-if value="{{ b.isSpark }}"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block"><path d="M24 4c2.15 13.2 6.75 17.85 20 20-13.2 2.15-17.85 6.75-20 20-2.15-13.2-6.75-17.85-20-20 13.2-2.15 17.85-6.75 20-20z" fill="#7FB0FF"></path></svg></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<div class="fx-in" style="position:absolute;left:{{ win.pad }}px;right:{{ win.pad }}px;top:72px;bottom:{{ win.padB }}px;display:flex;flex-direction:column">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+<h1 style="margin:0;font-size:{{ t.big }}px;line-height:{{ t.bigLh }}px;font-weight:800;letter-spacing:-0.5px">You're all set.</h1>
+<p style="margin:12px 0 0;font-size:17px;line-height:24px;color:var(--ink-muted);max-width:520px">Welcome to the Rovian ecosystem. Your experience starts here.</p>
+<div style="display:flex;flex-wrap:wrap;gap:{{ done.gap }}px;margin-top:36px">
+<sc-for list="{{ done.list }}" as="d" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:{{ done.w }}px;--i:{{ d.i }}">
+<dc-import name="AppIcon" app="{{ d.id }}" size="{{ done.size }}" grounded="{{ yes }}" sheen="{{ yes }}" hint-size="64px,64px"></dc-import>
+<p style="margin:0;font-size:12px;line-height:16px;font-weight:500;text-align:center">{{ d.name }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:24px">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+<sc-if value="{{ prefs.launch }}"><p style="margin:0;font-size:13px;line-height:18px;font-weight:500">Forma opens when you finish.</p></sc-if>
+<p style="margin:0;font-size:13px;line-height:18px;color:var(--ink-muted)">Rovian — Technology, connected.</p>
+</div>
+<button type="button" class="fx-btn" onClick="{{ restart }}" style="flex:none;height:52px;padding:0 28px;border-radius:9999px;border:0;background:var(--rovian-blue);color:#F5F7FA;font:inherit;font-size:15px;font-weight:600;cursor:pointer">Finish</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.fresh('windows', props.theme === 'dark' ? 'dark' : 'light');
+    this.sim = {}; this.els = {}; this.refFns = {}; this.uid = 0; this.ic = 0; this.seq = 0;
+  }
+  fresh(platform, theme) {
+    return { screen: 1, platform: platform, theme: theme, sel: {}, prefs: { folder: 'C:\\Program Files\\Rovian', desktop: true, start: true, launch: true, home: true }, prog: 0, step: 'Preparing\u2026', msg: 0, bodies: [] };
+  }
+  catalog() {
+    return [
+      { id: 'forma', name: 'Forma', desc: 'Your home screen and desktop', req: true, windows: { s: 'ok', mb: 91.6 }, android: { s: 'installed', mb: 43.1 } },
+      { id: 'capture', name: 'Capture', desc: 'Photos, albums and Frozen In Time', windows: { s: 'soon' }, android: { s: 'soon' } },
+      { id: 'rovianapp', name: 'Rovian App', desc: 'Your products, settings and feedback', windows: { s: 'soon' }, android: { s: 'soon' } },
+      { id: 'nude', name: 'Nude Browser', desc: 'The Nude web browser', windows: { s: 'soon' }, android: { s: 'soon' } },
+      { id: 'nebula', name: 'Nebula', desc: 'Your AI assistant', windows: { s: 'soon' }, android: { s: 'ok', mb: 72.3 } },
+      { id: 'defender', name: 'Rovian Defender', desc: 'Protection for your devices', windows: { s: 'na' }, android: { s: 'soon' } },
+      { id: 'passgate', name: 'PassGate', desc: 'Secure sign-in from your phone', windows: { s: 'na' }, android: { s: 'soon' } },
+      { id: 'wave', name: 'Wave', desc: 'Independent music for listeners and musicians', windows: { s: 'soon' }, android: { s: 'ok', mb: null } },
+      { id: 'mood', name: 'Mood', desc: 'Casting and screen sharing', windows: { s: 'na' }, android: { s: 'soon' } },
+      { id: 'portal', name: 'Rovian Portal', desc: 'Rovian on the web', windows: { s: 'web' }, android: { s: 'web' } }
+    ];
+  }
+  avail(a, platform) {
+    if (platform === 'preview') return { s: 'ok', mb: a.id === 'forma' ? 91.6 : (a.android.s === 'ok' ? a.android.mb : null) };
+    return a[platform];
+  }
+  chosen(st) {
+    st = st || this.state;
+    return this.catalog().filter((a) => this.avail(a, st.platform).s === 'ok' && (a.req || st.sel[a.id]));
+  }
+  heroApps() {
+    const c = this.chosen();
+    return c.some((a) => a.id === 'forma') ? c : [this.catalog()[0]].concat(c);
+  }
+  geom() {
+    const isWin = this.state.platform !== 'android';
+    const w = isWin ? 920 : 400, h = isWin ? 600 : 760;
+    return { isWin: isWin, w: w, h: h, x: Math.round((1280 - w) / 2), y: isWin ? 150 : 116, pad: isWin ? 56 : 28, padB: isWin ? 40 : 28, stageH: Math.round(h * (isWin ? 0.5 : 0.52)), icon: isWin ? 76 : 62 };
+  }
+  msgList() {
+    const m = ['Installation in progress', 'Please stay online until setup finishes', 'Each download is checked before it\u2019s installed', 'Your apps are being set up'];
+    if (this.state.platform === 'android') m.splice(2, 0, 'Android will ask you to confirm each app');
+    return m;
+  }
+  startInstall() {
+    this.stopInstall();
+    const st = this.state, android = st.platform === 'android';
+    const steps = [{ t: 'Preparing\u2026', d: 0.9 }];
+    this.chosen().forEach((a) => {
+      const mb = this.avail(a, st.platform).mb || 60;
+      steps.push({ t: 'Downloading ' + a.name, d: 0.9 + mb / 70 });
+      steps.push({ t: 'Checking ' + a.name, d: 0.45 });
+      if (android) steps.push({ t: 'Android asks you to confirm ' + a.name, d: 0.9 });
+      steps.push({ t: 'Installing ' + a.name, d: 0.8 });
+    });
+    steps.push({ t: 'Finishing setup', d: 0.8 });
+    let total = steps.reduce((s, x) => s + x.d, 0);
+    const k = Math.max(1, 9 / total);
+    steps.forEach((x) => { x.d *= k; });
+    total *= k;
+    const t0 = Date.now();
+    this.ti = setInterval(() => {
+      const e = (Date.now() - t0) / 1000;
+      let acc = 0, label = steps[steps.length - 1].t;
+      for (let i = 0; i < steps.length; i++) { acc += steps[i].d; if (e < acc) { label = steps[i].t; break; } }
+      const prog = Math.min(1, e / total);
+      this.setState({ prog: prog, step: label });
+      if (prog >= 1) { clearInterval(this.ti); this.ti = null; this.to = setTimeout(() => this.setState({ screen: 6 }), 700); }
+    }, 100);
+    this.mi = setInterval(() => this.setState((s) => ({ msg: s.msg + 1 })), 2600);
+    this.startPhysics();
+  }
+  stopInstall() {
+    clearInterval(this.ti); clearInterval(this.mi); clearTimeout(this.to);
+    this.ti = null; this.mi = null; this.to = null;
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null; this.sim = {}; this.els = {}; this.refFns = {};
+    if (this.state.bodies.length) this.setState({ bodies: [] });
+  }
+  startPhysics() {
+    this.sim = {}; this.ic = 0; this.seq = 0; this.spawnT = 0.1;
+    let reduced = false;
+    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduced = false; }
+    if (reduced) { this.placeStill(); return; }
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.033, Math.max(0, (now - last) / 1000));
+      last = now;
+      this.stepSim(dt);
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  placeStill() {
+    const g = this.geom(), apps = this.heroApps(), s = g.icon, gap = 16;
+    const perRow = Math.max(1, Math.floor((g.w - 48 + gap) / (s + gap)));
+    const bodies = [];
+    apps.forEach((a, i) => {
+      const id = 'b' + (this.uid++), row = Math.floor(i / perRow), col = i % perRow;
+      const inRow = Math.min(perRow, apps.length - row * perRow);
+      const rowW = inRow * s + (inRow - 1) * gap;
+      this.sim[id] = { x: (g.w - rowW) / 2 + col * (s + gap) + s / 2, y: g.stageH - 24 - s / 2 - row * (s + gap), a: 0, s: s };
+      bodies.push({ id: id, kind: 'icon', app: a.id, size: s });
+    });
+    this.setState({ bodies: bodies });
+  }
+  spawn(g) {
+    const apps = this.heroApps();
+    const n = this.seq++;
+    const isIcon = n % 3 === 0 || (n % 3 === 2 && apps.length > 2);
+    const kinds = ['circle', 'moon', 'square', 'spark'];
+    const kind = isIcon ? 'icon' : kinds[Math.floor(Math.random() * kinds.length)];
+    const s = isIcon ? g.icon : Math.round(g.icon * (0.42 + Math.random() * 0.4));
+    const id = 'b' + (this.uid++);
+    const r = s * (kind === 'icon' || kind === 'square' ? 0.54 : kind === 'spark' ? 0.4 : 0.5);
+    this.sim[id] = { x: g.w + s, y: g.stageH * (0.08 + Math.random() * 0.25), vx: -(250 + Math.random() * 150), vy: -(120 + Math.random() * 260), a: Math.random() * 6.28, w: -(1 + Math.random() * 3), r: r, s: s, e: isIcon ? 0.36 : 0.5, roll: 90 + Math.random() * 50 };
+    const b = { id: id, kind: kind, size: s };
+    if (isIcon) { b.app = apps[this.ic % apps.length].id; this.ic++; }
+    this.setState((st) => ({ bodies: st.bodies.concat([b]) }));
+  }
+  stepSim(dt) {
+    const g = this.geom(), floor = g.stageH - 24, ids = Object.keys(this.sim);
+    this.spawnT -= dt;
+    if (this.spawnT <= 0) { if (ids.length < 14) this.spawn(g); this.spawnT = 0.42 + Math.random() * 0.3; }
+    const dead = [];
+    ids.forEach((id) => {
+      const b = this.sim[id];
+      b.vy += 2100 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.w * dt;
+      if (b.y + b.r > floor) {
+        b.y = floor - b.r;
+        if (b.vy > 0) { b.vy = -b.vy * b.e; if (b.vy > -60) b.vy = 0; }
+        b.vx += (-b.roll - b.vx) * Math.min(1, dt * 3);
+        b.w += (b.vx / b.r - b.w) * Math.min(1, dt * 10);
+      }
+      if (b.x < -b.s * 1.5) dead.push(id);
+    });
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const p = this.sim[ids[i]], q = this.sim[ids[j]];
+        const dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy), m = p.r + q.r;
+        if (d > 0 && d < m) {
+          const nx = dx / d, ny = dy / d, o = m - d, mp = p.r * p.r, mq = q.r * q.r, t = mp + mq;
+          p.x -= nx * o * (mq / t); p.y -= ny * o * (mq / t);
+          q.x += nx * o * (mp / t); q.y += ny * o * (mp / t);
+          const vn = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+          if (vn < 0) {
+            const jv = -1.3 * vn / (1 / mp + 1 / mq);
+            p.vx -= jv * nx / mp; p.vy -= jv * ny / mp;
+            q.vx += jv * nx / mq; q.vy += jv * ny / mq;
+          }
+        }
+      }
+    }
+    ids.forEach((id) => { const b = this.sim[id]; if (b.y + b.r > floor) b.y = floor - b.r; });
+    this.applyAll();
+    if (dead.length) {
+      dead.forEach((id) => { delete this.sim[id]; delete this.els[id]; delete this.refFns[id]; });
+      this.setState((st) => ({ bodies: st.bodies.filter((b) => dead.indexOf(b.id) < 0) }));
+    }
+  }
+  applyAll() {
+    Object.keys(this.sim).forEach((id) => {
+      const b = this.sim[id];
+      let el = this.els[id];
+      if (!el) { try { el = document.querySelector('[data-body-id="' + id + '"]'); } catch (e) { el = null; } if (el) this.els[id] = el; }
+      if (el) el.style.transform = 'translate(' + (b.x - b.s / 2).toFixed(1) + 'px,' + (b.y - b.s / 2).toFixed(1) + 'px) rotate(' + b.a.toFixed(3) + 'rad)';
+    });
+  }
+  refFor(id) {
+    if (!this.refFns[id]) this.refFns[id] = (el) => { if (el) this.els[id] = el; };
+    return this.refFns[id];
+  }
+  componentDidUpdate(pp, ps) {
+    if (ps.screen !== this.state.screen) {
+      if (this.state.screen === 5) this.startInstall();
+      else if (ps.screen === 5) this.stopInstall();
+    }
+    if (pp.theme !== this.props.theme && this.props.theme) this.setState({ theme: this.props.theme });
+    this.applyAll();
+  }
+  componentWillUnmount() {
+    clearInterval(this.ti); clearInterval(this.mi); clearTimeout(this.to);
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  renderVals() {
+    const st = this.state, g = this.geom(), cat = this.catalog(), isWin = g.isWin;
+    const go = (n) => () => this.setState({ screen: n });
+    const apps = cat.map((a) => {
+      const v = this.avail(a, st.platform);
+      const ok = v.s === 'ok', inst = v.s === 'installed', can = ok && !a.req;
+      const checked = !!a.req || (ok && !!st.sel[a.id]);
+      const status = inst ? 'Installed' : ok ? (v.mb ? v.mb.toFixed(1) + ' MB' : 'Size not published') : v.s === 'soon' ? 'Coming soon' : v.s === 'web' ? 'Web app' : 'Not on Windows';
+      return {
+        id: a.id, name: a.name, desc: a.desc, req: !!a.req, checked: checked, locked: !can, status: status,
+        tone: (ok && v.mb) || inst ? 'var(--accent-text)' : 'var(--ink-muted)', dim: ok || inst ? 1 : 0.45,
+        showCheck: ok || inst, checkBg: checked ? 'var(--rovian-blue)' : 'transparent', checkLine: checked ? 'var(--rovian-blue)' : 'var(--track)',
+        bg: checked ? 'var(--pick)' : 'var(--row)', line: checked ? 'var(--pick-line)' : 'transparent', cursor: can ? 'pointer' : 'default',
+        toggle: () => { if (can) this.setState((s) => { const sel = Object.assign({}, s.sel); sel[a.id] = !sel[a.id]; return { sel: sel }; }); }
+      };
+    });
+    const chosen = this.chosen();
+    let mb = 0;
+    const unknown = [];
+    chosen.forEach((a) => { const v = this.avail(a, st.platform); if (v.mb) mb += v.mb; else unknown.push(a.name); });
+    let total = mb ? mb.toFixed(1) + ' MB' : '';
+    if (unknown.length === 1) total += (mb ? ' plus ' : '') + unknown[0] + ', size not published';
+    if (unknown.length > 1) total += (mb ? ' plus ' : '') + unknown.length + ' apps without published sizes';
+    if (!chosen.length) total = 'Nothing to download';
+    const noOptional = !cat.some((a) => !a.req && this.avail(a, st.platform).s === 'ok');
+    const ml = this.msgList(), mi = st.msg % ml.length;
+    const msgs = ml.map((t, i) => ({ text: t, op: i === mi ? 1 : 0, ty: i === mi ? 0 : (i === (mi + ml.length - 1) % ml.length ? -10 : 10), hidden: i !== mi }));
+    const hero = this.heroApps();
+    const optional = chosen.filter((a) => !a.req).length;
+    const pref = (key) => () => this.setState((s) => { const p = Object.assign({}, s.prefs); p[key] = !p[key]; return { prefs: p }; });
+    const names = hero.map((a) => a.name);
+    const summary = 'Setting up ' + (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) + '.';
+    const pick = (p) => () => this.setState((s) => ({ platform: p, sel: {}, screen: s.screen >= 5 ? 3 : s.screen }));
+    return {
+      theme: st.theme, themeLabel: st.theme === 'light' ? 'Dark theme' : 'Light theme', yes: true,
+      isWin: isWin, isAndroid: !isWin, cols: isWin ? 2 : 1, rowIcon: 40, heroIcon: isWin ? 96 : 84,
+      win: { x: g.x, y: g.y, w: g.w, h: g.h, pad: g.pad, padB: g.padB, stageH: g.stageH },
+      t: isWin
+        ? { big: 48, bigLh: 56, mid: 40, midLh: 48, sm: 24, smLh: 30, hl: 32, hlLh: 40, hlBox: 40 }
+        : { big: 38, bigLh: 44, mid: 32, midLh: 38, sm: 22, smLh: 28, hl: 26, hlLh: 32, hlBox: 64 },
+      deco: isWin ? { x: 574, y: 116, k: 1 } : { x: 80, y: 84, k: 0.8 },
+      s1Justify: isWin ? 'center' : 'flex-end',
+      s1: st.screen === 1, s2: st.screen === 2, s3: st.screen === 3, s4: st.screen === 4, s5: st.screen === 5, s6: st.screen === 6,
+      stepAria: 'Step ' + st.screen + ' of 6',
+      dots: [1, 2, 3, 4, 5, 6].map((n) => ({ w: n === st.screen ? 20 : 6, bg: n === st.screen ? 'var(--rovian-blue)' : 'var(--track)' })),
+      platforms: [['windows', 'Windows'], ['android', 'Android'], ['preview', 'Every app, design preview']].map((p) => ({ label: p[1], on: st.platform === p[0], bg: st.platform === p[0] ? 'var(--glass-strong)' : 'transparent', sh: st.platform === p[0] ? '0 1px 3px rgba(8,11,18,.12)' : 'none', pick: pick(p[0]) })),
+      eco: { list: cat.map((a, i) => ({ id: a.id, i: i })), size: isWin ? 64 : 52, gap: isWin ? 16 : 14 },
+      apps: apps, total: total, noOptional: noOptional,
+      selectAll: () => this.setState((s) => { const sel = {}; cat.forEach((a) => { if (!a.req && this.avail(a, s.platform).s === 'ok') sel[a.id] = true; }); return { sel: sel }; }),
+      skip: () => this.setState({ sel: {}, screen: 4 }),
+      prefs: st.prefs, folder: st.prefs.folder,
+      onFolder: (e) => { const val = e && e.target ? e.target.value : ''; this.setState((s) => ({ prefs: Object.assign({}, s.prefs, { folder: val }) })); },
+      tDesktop: pref('desktop'), tStart: pref('start'), tLaunch: pref('launch'), tHome: pref('home'),
+      installLabel: optional ? 'Install ' + (chosen.length) + (chosen.length === 1 ? ' app' : ' apps') : (isWin || st.platform === 'preview' ? 'Install Forma' : 'Finish setup'),
+      msgs: msgs, summary: summary, step: st.step, prog: st.prog.toFixed(3), pct: Math.round(st.prog * 100) + '%', pctNum: Math.round(st.prog * 100),
+      bodies: st.bodies.map((b) => ({ id: b.id, ref: this.refFor(b.id), size: b.size, app: b.app || 'forma', hint: b.size + 'px,' + b.size + 'px', isIcon: b.kind === 'icon', isCircle: b.kind === 'circle', isMoon: b.kind === 'moon', isSquare: b.kind === 'square', isSpark: b.kind === 'spark' })),
+      done: { list: hero.map((a, i) => ({ id: a.id, name: a.name, i: i })), size: isWin ? 64 : 52, w: isWin ? 88 : 70, gap: isWin ? 12 : 8 },
+      go1: go(1), go2: go(2), go3: go(3), go4: go(4), go5: go(5),
+      toggleTheme: () => this.setState((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
+      restart: () => this.setState((s) => this.fresh(s.platform, s.theme))
+    };
+  }
+}
+</script>
+</body>
+</html>
