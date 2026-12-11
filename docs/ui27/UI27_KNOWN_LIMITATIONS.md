@@ -27,9 +27,9 @@ Status: living document. Date: 10 December 2026.
 ## Known limitations of what exists today
 
 - **Installer prototype.** The prototype is a web page that shows the design and animation. It downloads nothing and installs nothing. Its progress is simulated and labelled as a prototype. The real installer is Milestone 6.
-- **App availability in the prototype** reflects public GitHub releases as of 10 December 2026: on Windows only Forma; on Android Forma, Nebula and Wave. Flow Share also has an Android release but is not in the brief's list of ten, so it is left out until decision D8. Sizes are shown only where the release page gave a real size (Forma, Nebula); Wave shows "Size not published".
+- **App availability in the prototype** reflects public GitHub releases as of 12 December 2026: on Windows, Forma and Nude Browser; on Android, Forma, Nude Browser, Nebula, Wave, PassGate and Rovian Defender, each with its real release size. Flow Share has only a rolling pre-release and is not in the brief's list of ten, so it is left out until decision D8.
 - **The prototype has not been watched running** from this workspace. Its layout and logic were checked by reading the source; frame rate and the feel of the bouncing need a look on a real screen.
 - **Icon family.** A first draft made in the prototype. The final icons need a design pass and export at every Android and Windows size.
 - **Sound.** The installer reference had no sound worth copying, and no sound effects were added. Sound libraries on freesound.org were not reachable from this workspace.
-- **Not inspected:** Vale, Meditate and Rovian Account (Lovable, not connected), Capture and the Rovian App (not on GitHub), Mood's and Nude's release pages (not readable from here; inferred from their workflow files). CIEL was excluded on purpose.
+- **Not inspected:** Vale, Meditate and Rovian Account (Lovable, not connected), Capture and the Rovian App (not on GitHub). CIEL was excluded on purpose.
 - **Device testing.** Nothing in UI 27 has been run on a device yet. Hardware checks start in Milestone 1.

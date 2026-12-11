@@ -20,7 +20,7 @@ The prototype's source was read through screen by screen:
 
 - **Copy:** the text on screens 1, 2, 3 and 6 matches the brief word for word. Screen 3's text is split into a heading and a line under it, with no words changed. Screens 4 and 5 had no copy in the brief; their wording is new.
 - **Bouncing icons:** the icons come only from the apps that are selected and have a package for the chosen platform, with Forma always first. Soft shapes are mixed in between them.
-- **Availability:** rows that have no package can't be selected. On Windows only Forma is available; on Android, Nebula and Wave can be added and Forma shows as installed. A third option, clearly labelled "Every app, design preview", pretends every app has a package so the animation can be judged with all ten icons.
+- **Availability:** rows that have no package can't be selected. On Windows, Forma and Nude Browser are available; on Android, Nude Browser, Nebula, Wave, PassGate and Rovian Defender can be added and Forma shows as installed. Sizes come from the real releases. A third option, clearly labelled "Every app, design preview", pretends every app has a package so the animation can be judged with all ten icons.
 - **Fit:** text heights and widths were added up for both window sizes; nothing overflows its box.
 - **Reduced motion:** the floating, the panel entrance and the sheen stop, and the icons sit still in a row on the floor.
 

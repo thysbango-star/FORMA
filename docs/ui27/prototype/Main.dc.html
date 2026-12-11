@@ -274,17 +274,17 @@ class Component extends DCLogic {
       { id: 'forma', name: 'Forma', desc: 'Your home screen and desktop', req: true, windows: { s: 'ok', mb: 91.6 }, android: { s: 'installed', mb: 43.1 } },
       { id: 'capture', name: 'Capture', desc: 'Photos, albums and Frozen In Time', windows: { s: 'soon' }, android: { s: 'soon' } },
       { id: 'rovianapp', name: 'Rovian App', desc: 'Your products, settings and feedback', windows: { s: 'soon' }, android: { s: 'soon' } },
-      { id: 'nude', name: 'Nude Browser', desc: 'The Nude web browser', windows: { s: 'soon' }, android: { s: 'soon' } },
+      { id: 'nude', name: 'Nude Browser', desc: 'The Nude web browser', windows: { s: 'ok', mb: 103.3 }, android: { s: 'ok', mb: 2.5 } },
       { id: 'nebula', name: 'Nebula', desc: 'Your AI assistant', windows: { s: 'soon' }, android: { s: 'ok', mb: 72.3 } },
-      { id: 'defender', name: 'Rovian Defender', desc: 'Protection for your devices', windows: { s: 'na' }, android: { s: 'soon' } },
-      { id: 'passgate', name: 'PassGate', desc: 'Secure sign-in from your phone', windows: { s: 'na' }, android: { s: 'soon' } },
-      { id: 'wave', name: 'Wave', desc: 'Independent music for listeners and musicians', windows: { s: 'soon' }, android: { s: 'ok', mb: null } },
+      { id: 'defender', name: 'Rovian Defender', desc: 'Protection for your devices', windows: { s: 'na' }, android: { s: 'ok', mb: 2.7 } },
+      { id: 'passgate', name: 'PassGate', desc: 'Secure sign-in from your phone', windows: { s: 'na' }, android: { s: 'ok', mb: 3.3 } },
+      { id: 'wave', name: 'Wave', desc: 'Independent music for listeners and musicians', windows: { s: 'soon' }, android: { s: 'ok', mb: 2.7 } },
       { id: 'mood', name: 'Mood', desc: 'Casting and screen sharing', windows: { s: 'na' }, android: { s: 'soon' } },
       { id: 'portal', name: 'Rovian Portal', desc: 'Rovian on the web', windows: { s: 'web' }, android: { s: 'web' } }
     ];
   }
   avail(a, platform) {
-    if (platform === 'preview') return { s: 'ok', mb: a.id === 'forma' ? 91.6 : (a.android.s === 'ok' ? a.android.mb : null) };
+    if (platform === 'preview') return { s: 'ok', mb: a.windows.s === 'ok' ? a.windows.mb : (a.android.s === 'ok' ? a.android.mb : null) };
     return a[platform];
   }
   chosen(st) {

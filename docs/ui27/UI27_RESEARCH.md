@@ -14,11 +14,11 @@ This is the record behind every decision in the other UI 27 documents. Where som
 |---|---|---|---|---|
 | **Rovian Forma** | `thysbango-star/FORMA` | Kotlin 2.1.21, Compose Multiplatform 1.8.2, AGP 8.7.3, compile/target SDK 35, min SDK 29. Modules `shared/`, `androidApp/`, `desktopApp/`. About 9,970 lines of Kotlin. | Windows: `Rovian-Forma-Setup.exe` (91.6 MB) and a portable zip (90.7 MB). Android: `Rovian-Forma.apk` (43.1 MB). | The first app to adopt UI 27, the test bed for Rovian Accounts, and the host of the installer. |
 | **Nebula** | `thysbango-star/Nebula` | Android only. Jetpack Compose BOM 2024.12.01, min SDK 29, target SDK 35. About 20,667 lines. | `Nebula.apk` v2.0.91 (72.3 MB). No Windows build. | Consumes UI 27. Main user of the generation box. |
-| **Nude** (browser, Nude Search, Rovian Defender, PassGate, Nude Accounts) | `thysbango-star/Nude` | Desktop: Electron/TypeScript (`apps/desktop`). Android: `apps/android/*` (PassGate, Defender). Server: `services/accounts`. | CI artifacts only; no GitHub release. | Holds the existing Meditate sign-in code and a second identity system. |
-| **Wave** | `thysbango-star/Wave` | Android client plus a Base44 backend. | `Wave.apk` v1.0.5 (size not readable from here). | Consumes UI 27. Proof that Base44 can back a Rovian app. |
+| **Nude** (browser, Nude Search, Rovian Defender, PassGate, Nude Accounts) | `thysbango-star/Nude` | Desktop: Electron/TypeScript (`apps/desktop`). Android: `apps/android/*` (PassGate, Defender). Server: `services/accounts`. | Release v0.1.0: Windows installer (103.3 MB), Windows zip, macOS, Android (2.5 MB), an unsigned iOS build, PassGate (3.3 MB), Rovian Defender (2.7 MB) and Nude Companion. | Holds the existing Meditate sign-in code and a second identity system. |
+| **Wave** | `thysbango-star/Wave` | Android client plus a Base44 backend. | `Wave.apk` v1.0.5 (2.7 MB). | Consumes UI 27. Proof that Base44 can back a Rovian app. |
 | **Mood** | `thysbango-star/Mood` | Android, Kotlin + Compose. Casting and screen sharing. | A rolling `latest-debug` build only. | Consumes UI 27 later. Not offered by the installer until it has a proper release. |
 | **R3cket** | `thysbango-star/R3cket` | Windows game booster. Release on tag. | None yet. | "Coming soon" in the Windows installer. |
-| **Flow Share** | `thysbango-star/Bridge` | Android, Compose, Nearby Connections. | `FlowShare.apk` release. | Installable on Android. Not in the brief's icon list; see the open question in the course of action. |
+| **Flow Share** | `thysbango-star/Bridge` | Android, Compose, Nearby Connections. | `FlowShare.apk` (7.2 MB) on a rolling pre-release. | Installable on Android. Not in the brief's icon list; see the open question in the course of action. |
 | **Capture**, **Rovian App**, **Vale**, **Meditate**, **Rovian Account** | Not on GitHub. Vale, Meditate and Rovian Account are Lovable projects. | Unknown until shared. | Unknown. | Capture and Rovian App are central to the briefs; their code is needed before implementation. |
 | **Rovian Portal**, **Rovian AI** | Base44 apps `RovianPortal` and `Rovian AI` | Vite SPA on Base44. | Web. | Rovian Portal is in the icon family. |
 
@@ -51,22 +51,25 @@ The Accounts brief names Meditate as the identity service. That fits, but the ot
 
 ### A5. What the installer can really offer
 
-From the release workflows and the release pages that were readable:
+From each repository's GitHub releases (read through the API on 12 December 2026, after the repositories were attached to this work):
 
 | App | Windows package | Android package |
 |---|---|---|
-| Forma | Yes (MSI/EXE) | Yes (APK) |
-| Nebula | No | Yes, v2.0.91 |
-| Wave | No | Yes, v1.0.5 |
-| Flow Share | No | Yes |
-| Mood | No | Debug build only, so not offered |
-| Nude Browser | CI artifact only, so not offered | CI artifact only |
-| Rovian Defender, PassGate | No | CI artifacts only |
-| R3cket | Builds on tag; no tag yet | Not an Android app |
+| Forma | Yes, Setup.exe (91.6 MB) | Yes, APK (43.1 MB) |
+| Nude Browser | Yes, Nude v0.1.0 Setup.exe (103.3 MB) | Yes, Nude v0.1.0 (2.5 MB) |
+| Nebula | No | Yes, v2.0.91 (72.3 MB) |
+| Wave | No | Yes, v1.0.5 (2.7 MB) |
+| PassGate | No | Yes, in Nude v0.1.0 (3.3 MB) |
+| Rovian Defender | No | Yes, in Nude v0.1.0 (2.7 MB) |
+| Flow Share | No | Rolling pre-release only (7.2 MB) |
+| Mood | No | Debug builds only, so not offered |
+| R3cket | Builds on tag; no release yet | Not an Android app |
 | Capture, Rovian App | Code not on GitHub | Code not on GitHub |
 | Rovian Portal | Web app | Web app |
 
-The installer brief says only apps with real packages are selectable. So on Windows today the installer can install Forma and nothing else; everything else shows "Coming soon". On Android, Nebula and Wave can be offered, and Flow Share too once it is added to the family (decision D8 in the course of action).
+The installer brief says only apps with real packages are selectable. So on Windows today the installer can install Forma and Nude Browser; everything else shows "Coming soon" or "Not on Windows". On Android, Nude Browser, Nebula, Wave, PassGate and Rovian Defender can be offered. Flow Share can join once it has a proper release and is added to the family (decision D8 in the course of action).
+
+An earlier pass of this audit, made before the release API could be read, wrongly listed Nude, PassGate and Rovian Defender as CI builds only.
 
 ### A6. Contradictions between the briefs
 

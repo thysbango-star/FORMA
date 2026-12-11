@@ -17,7 +17,7 @@ Work is split into milestones that each end in something that can be tested on a
 | D5 | Share Capture's and the Rovian App's code | Neither is on GitHub | Push each to a GitHub repository |
 | D6 | Real storage per user for Vale | 1 TB per user is paid storage | Check Lovable Cloud billing, then set the quota |
 | D7 | A Windows code-signing certificate | Without it SmartScreen warns on install | Ship unsigned with a clear note now; buy a certificate before a wide release |
-| D8 | Should Flow Share (Android, released) and R3cket (Windows, not released yet) appear in the installer and Rovian App? | Neither is in the brief's list of ten, so the prototype leaves them out | Yes, each with its own icon in the family |
+| D8 | Should Flow Share (Android, pre-release only) and R3cket (Windows, not released yet) appear in the installer and Rovian App? | Neither is in the brief's list of ten, so the prototype leaves them out | Yes, each with its own icon in the family |
 | D9 | UI 27 type versus the Rovian design system | The Rovian design system (5 December) uses Inter; UI 27 makes Roboto Flex the only typeface | Update the design system to Roboto Flex; the prototype already uses it |
 
 ---

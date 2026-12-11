@@ -4,6 +4,14 @@ Newest first. Each entry says what changed, where, and what was checked.
 
 ---
 
+## 12 December 2026: repository access and real release data
+
+- Nude, Wave, Mood, R3cket and Bridge were attached to this work with API access, so their GitHub releases can now be read directly.
+- Correction: Nude v0.1.0 is a real release with a Windows installer (103.3 MB) and Android builds of Nude (2.5 MB), PassGate (3.3 MB) and Rovian Defender (2.7 MB). Wave v1.0.5 is 2.7 MB. The audit had listed these as CI builds only.
+- The installer prototype now offers Nude Browser on Windows, and Nude Browser, PassGate and Rovian Defender on Android, with real sizes. `UI27_RESEARCH.md`, `UI27_KNOWN_LIMITATIONS.md` and `UI27_TEST_REPORT.md` updated to match.
+
+---
+
 ## 10 December 2026: Phase 0 and Phase 1, plan and installer prototype
 
 **Branch:** `ui27-plan` (FORMA). No code in any app was changed.
