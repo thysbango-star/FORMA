@@ -1,8 +1,11 @@
 name: Rovian catalogue
 
 # Builds rovian-catalog.json (the list the installer and the Rovian App read) from each app's real
-# GitHub release: version, download URL, size and SHA-256. Signed with Ed25519 when the
-# CATALOG_SIGNING_KEY secret exists. Published to the `catalog` branch. Run by hand, or weekly.
+# GitHub release: version, download URL, size and SHA-256. Every run is signed without a stored key:
+# GitHub attests the file (Sigstore, keyless), so anyone can check it with
+#   gh attestation verify rovian-catalog.json -R thysbango-star/FORMA
+# An Ed25519 signature is added as well if a CATALOG_SIGNING_KEY secret is ever set.
+# Published to the `catalog` branch. Run by hand, or weekly.
 on:
   workflow_dispatch:
   push:
@@ -13,6 +16,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -24,6 +29,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
         run: python3 tools/catalog/build_catalog.py catalog/apps.json rovian-catalog.json
+      - name: Attest (keyless signature)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: rovian-catalog.json
       - name: Publish to the catalog branch
         run: |
           mkdir -p /tmp/cat && cp rovian-catalog.json /tmp/cat/ && cp rovian-catalog.json.sig /tmp/cat/ 2>/dev/null || true

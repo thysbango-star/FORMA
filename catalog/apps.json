@@ -1,17 +1,92 @@
 {
-  "note": "Source list for rovian-catalog.json. Only apps with a real release asset become installable; the rest keep their status. Built by .github/workflows/catalog.yml.",
+  "note": "Source list for rovian-catalog.json. Only apps with a real release asset become installable; the rest keep their status. Built by .github/workflows/catalog.yml. Flow Share is not listed: Beam inside Nebula does its job.",
   "apps": [
-    { "id": "forma", "name": "Forma", "required": true, "repo": "thysbango-star/FORMA", "tag": "latest",
-      "assets": { "windows": "Rovian-Forma-Setup.exe", "android": "Rovian-Forma.apk" } },
-    { "id": "nude", "name": "Nude Browser", "repo": "thysbango-star/Nude",
-      "assets": { "windows": "Nude-Setup-*-x64.exe", "android": "Nude-Android.apk" } },
-    { "id": "passgate", "name": "PassGate", "repo": "thysbango-star/Nude", "assets": { "android": "PassGate.apk" } },
-    { "id": "defender", "name": "Rovian Defender", "repo": "thysbango-star/Nude", "assets": { "android": "RovianDefender.apk" } },
-    { "id": "nebula", "name": "Nebula", "repo": "thysbango-star/Nebula", "assets": { "android": "Nebula.apk" } },
-    { "id": "wave", "name": "Wave", "repo": "thysbango-star/Wave", "assets": { "android": "Wave.apk" } },
-    { "id": "capture", "name": "Capture", "status": "coming_soon" },
-    { "id": "rovianapp", "name": "Rovian App", "status": "coming_soon" },
-    { "id": "mood", "name": "Mood", "status": "coming_soon" },
-    { "id": "portal", "name": "Rovian Portal", "status": "web" }
+    {
+      "id": "forma",
+      "name": "Forma",
+      "required": true,
+      "repo": "thysbango-star/FORMA",
+      "tag": "latest",
+      "assets": {
+        "windows": "Rovian-Forma-Setup.exe",
+        "android": "Rovian-Forma.apk"
+      }
+    },
+    {
+      "id": "nude",
+      "name": "Nude Browser",
+      "repo": "thysbango-star/Nude",
+      "assets": {
+        "windows": "Nude-Setup-*-x64.exe",
+        "android": "Nude-Android.apk"
+      }
+    },
+    {
+      "id": "passgate",
+      "name": "PassGate",
+      "repo": "thysbango-star/Nude",
+      "assets": {
+        "android": "PassGate.apk"
+      }
+    },
+    {
+      "id": "defender",
+      "name": "Rovian Defender",
+      "repo": "thysbango-star/Nude",
+      "assets": {
+        "android": "RovianDefender.apk"
+      }
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "repo": "thysbango-star/Nebula",
+      "assets": {
+        "android": "Nebula.apk"
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "repo": "thysbango-star/Wave",
+      "assets": {
+        "android": "Wave.apk"
+      }
+    },
+    {
+      "id": "r3cket",
+      "name": "R3cket",
+      "repo": "thysbango-star/R3cket",
+      "assets": {
+        "windows": "R3cket.exe"
+      },
+      "note": "PC only; R3cket on the phone comes inside Nebula"
+    },
+    {
+      "id": "capture",
+      "name": "Capture",
+      "repo": "thysbango-star/Capture",
+      "assets": {
+        "android": "Capture.apk"
+      }
+    },
+    {
+      "id": "rovianapp",
+      "name": "Rovian App",
+      "repo": "thysbango-star/Rovian-Intelligence-App",
+      "assets": {
+        "android": "Rovian.apk"
+      }
+    },
+    {
+      "id": "mood",
+      "name": "Mood",
+      "status": "coming_soon"
+    },
+    {
+      "id": "portal",
+      "name": "Rovian Portal",
+      "status": "web"
+    }
   ]
 }
