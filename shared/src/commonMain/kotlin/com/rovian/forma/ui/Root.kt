@@ -75,6 +75,8 @@ sealed interface Route {
     data class Folder(val id: String) : Route
     data class AddWidget(val page: Int) : Route
     data class Intelligence(val mode: IntelMode) : Route
+    /** UI 27 lab: the new type, motion and components on their own, for review. */
+    data object Ui27Lab : Route
 }
 
 enum class IntelMode { WRITE, SUMMARY, LOOKUP }
@@ -204,6 +206,7 @@ private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) 
             is Route.Folder -> FolderSheet(store, nav, route.id)
             is Route.AddWidget -> WidgetPicker(store, nav, route.page)
             is Route.Intelligence -> IntelligenceScreen(store, nav, route.mode)
+            Route.Ui27Lab -> Ui27LabScreen(nav)
         } }
     }
 }

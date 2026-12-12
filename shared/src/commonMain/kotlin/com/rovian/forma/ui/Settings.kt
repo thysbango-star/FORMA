@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -62,7 +63,7 @@ fun SettingsScreen(store: FormaStore, nav: FormaNav, page: SettingsPage, images:
                     SettingsPage.HOME -> homePage(store, nav)
                     SettingsPage.APPEARANCE -> appearancePage(store, nav)
                     SettingsPage.ICONS -> item { SettingRow("Open Icon Studio", null, Icons.Rounded.AutoAwesome, onClick = { nav.replace(Route.IconStudio) }) }
-                    SettingsPage.MOTION -> motionPage(store)
+                    SettingsPage.MOTION -> motionPage(store, nav)
                     SettingsPage.NOTIFICATIONS -> notificationsPage(store)
                     SettingsPage.CONTROL_CENTRE -> centrePage(store)
                     SettingsPage.APPS -> appsPage(store)
@@ -203,8 +204,13 @@ private fun LazyListScope.appearancePage(store: FormaStore, nav: FormaNav) {
     }
 }
 
-private fun LazyListScope.motionPage(store: FormaStore) {
+private fun LazyListScope.motionPage(store: FormaStore, nav: FormaNav) {
     val prefs = store.prefs
+    item {
+        GroupCard {
+            SettingRow("UI 27 lab", "The new type, motion and components, for review", Icons.Rounded.Science, onClick = { nav.push(Route.Ui27Lab) })
+        }
+    }
     item { SectionTitle("Rendering profile") }
     item {
         OptionList(RenderProfile.entries, prefs.renderProfile, { it.label }, { it.blurb }) { rp -> store.updatePrefs { it.copy(renderProfile = rp) } }

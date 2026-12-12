@@ -33,6 +33,8 @@ import java.io.File
 import javax.imageio.ImageIO
 
 fun main() {
+    // CI films: render the UI 27 film offscreen instead of opening a window.
+    System.getenv("FORMA_FILM")?.let { renderFilm(File(it)); kotlin.system.exitProcess(0) }
     val platform = DesktopPlatform()
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Swing)
     val store = FormaStore(platform, scope) { System.currentTimeMillis() }
@@ -105,6 +107,7 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
     nav.replace(Route.Settings()); shot("12-settings")
     nav.replace(Route.Settings(SettingsPage.EXPERIENCE)); shot("13-experience-manager")
     nav.replace(Route.Settings(SettingsPage.MOTION)); shot("14-motion-profiles")
+    nav.replace(Route.Ui27Lab); shot("14b-ui27-lab")
     nav.home()
     listOf("graphite", "ocean-depths", "rovian", "arctic-bloom", "terracotta-dusk", "ivory-taupe").forEachIndexed { i, t ->
         store.applyTheme(t); shot("${15 + i}-home-$t", 3200)
