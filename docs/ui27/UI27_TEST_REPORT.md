@@ -33,8 +33,12 @@ Not yet done: watching it run. The animation has not been played in a browser he
 | Shared code compiles for Android (`:androidApp:assembleDebug`) | Passed |
 | Full Forma workflow: Android APK, Windows EXE, desktop screenshot tour, glass contrast check, Android emulator smoke test | Passed |
 | UI 27 film renders offscreen from the real composables | Passed (56 s, 780 x 1688, 30 fps) |
-| Roboto Flex shows on desktop | Failed on the first film (default font shown); fixed by using the raw `opsz` axis, re-checked in the next film |
+| Roboto Flex shows on desktop | Failed on the first film (default font shown); fixed by using the raw `opsz` axis. Passed on the third film |
+| Installer catalogue workflow (real release sizes and SHA-256) | Passed; the catalogue is unsigned until a signing key is added |
 | Nebula `motion-fluid`: build and Edge film | Passed |
+| Nebula iOS 27-style voice orb: build | Passed |
+| Nebula voice orb film | Failed on the first run (the workflow's test filter matched only the Edge film); fixed the filter. Passed on the second run (15.7 s, 471 frames): drops from the cut-out, waveform, thinking ring, answer card, closes, then a live task with progress |
+| Combined update video (Forma film, voice orb film, Edge film, title cards) | Made locally with ffmpeg: 1 min 47 s, 780 x 1690 |
 | On a real phone | Not run |
 
 ## 2. Plan: Milestone 1 (foundation)
