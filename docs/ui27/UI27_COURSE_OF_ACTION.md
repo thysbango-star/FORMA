@@ -10,10 +10,10 @@ Work is split into milestones that each end in something that can be tested on a
 
 | # | Decision | Why it blocks | Suggested answer |
 |---|---|---|---|
-| D1 | Meditate's issuer URL, and a public OAuth client for Forma (redirects `rovian-forma://auth/callback` and `http://127.0.0.1/callback`) | Milestone 5 cannot start without them | Register the client in Meditate's admin |
+| D1 | A public OAuth client for Forma in Meditate (redirects `rovian-forma://auth/callback` and `http://127.0.0.1/callback`). The issuer is now known: `https://paphunkdmywsyxnqviec.supabase.co/auth/v1` | Milestone 5 cannot start without the client | Register it by hand in Meditate, as Nude's was |
 | D2 | What happens to Rovian Account (`rovianaccounts.lovable.app`) and Nude Accounts | Three identity systems today | Retire Nude Accounts; make Rovian Account the account-management site on top of Meditate |
 | D3 | Is Frozen In Time a photo recap (its own brief) or a listening recap (Accounts 1.5 brief)? | The two briefs disagree | Photo recap in Capture. The listening recap becomes a separate Wave feature |
-| D4 | Connect the Lovable connector | Vale, Meditate and Rovian Account code can't be read without it | Connect it at claude.ai, then this work can read Vale's bucket and limits |
+| D4 | Give access to Vale and Rovian Account | The Lovable connector is connected and Meditate is readable, but Vale and Rovian Account are not in the "Thys's Lovable" workspace | Move both projects into that workspace, or connect Lovable with the account that owns them |
 | D5 | Share Capture's and the Rovian App's code | Neither is on GitHub | Push each to a GitHub repository |
 | D6 | Real storage per user for Vale | 1 TB per user is paid storage | Check Lovable Cloud billing, then set the quota |
 | D7 | A Windows code-signing certificate | Without it SmartScreen warns on install | Ship unsigned with a clear note now; buy a certificate before a wide release |

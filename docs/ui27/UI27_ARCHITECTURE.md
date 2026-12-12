@@ -134,7 +134,7 @@ One description, two renderers.
 
 Nothing in Forma pretends to be signed in. If Meditate cannot be reached, Forma says so and keeps working signed out.
 
-Needed from the owner: Meditate's issuer URL, and a new public client registered for Forma with the two redirect URIs.
+Meditate's issuer is `https://paphunkdmywsyxnqviec.supabase.co/auth/v1`. Still needed: a public client for Forma with the two redirect URIs, registered by hand the way Nude's was (Meditate keeps dynamic registration off), and the redirect URIs added to Lovable Cloud's allowed list. ID tokens are accepted only when signed with RS256 or ES256.
 
 ### 7.3 Phase 1.5: Capture and friends
 
