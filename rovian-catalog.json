@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "generated": "2026-12-12T07:57:30+00:00",
+  "apps": [
+    {
+      "id": "forma",
+      "name": "Forma",
+      "required": true,
+      "packages": {
+        "windows": {
+          "version": "latest",
+          "published": "2026-12-05T02:57:25Z",
+          "file": "Rovian-Forma-Setup.exe",
+          "url": "https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma-Setup.exe",
+          "size": 97063424,
+          "sha256": "8f803e3412dd6f044e1852743cb19a861c1c0db944e6d218b4032793992628b9"
+        },
+        "android": {
+          "version": "latest",
+          "published": "2026-12-05T02:57:25Z",
+          "file": "Rovian-Forma.apk",
+          "url": "https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma.apk",
+          "size": 45869578,
+          "sha256": "f519a499d21f82fc15ced4c884858ae6e27bc42d0c009df0c2a8764ce1837d7d"
+        }
+      }
+    },
+    {
+      "id": "nude",
+      "name": "Nude Browser",
+      "required": false,
+      "packages": {
+        "windows": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "Nude-Setup-0.1.0-x64.exe",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/Nude-Setup-0.1.0-x64.exe",
+          "size": 108344699,
+          "sha256": "0bea53ba53f65977a76fdb1f1ece13eaac01705366ce261a00e6516577ebea2c"
+        },
+        "android": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "Nude-Android.apk",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/Nude-Android.apk",
+          "size": 2636680,
+          "sha256": "a65106e4d9f9eaa22c2992e39f3ffeacd679926524007a9abc71594cc8fc293c"
+        }
+      }
+    },
+    {
+      "id": "passgate",
+      "name": "PassGate",
+      "required": false,
+      "packages": {
+        "android": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "PassGate.apk",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/PassGate.apk",
+          "size": 3551230,
+          "sha256": "1abc865e5528cf26d3076a278a91ed4055ca0523707125d4512ca820232b12b3"
+        }
+      }
+    },
+    {
+      "id": "defender",
+      "name": "Rovian Defender",
+      "required": false,
+      "packages": {
+        "android": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "RovianDefender.apk",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/RovianDefender.apk",
+          "size": 2916007,
+          "sha256": "1eddeb92222190ebd7eeb440aa57325966b3bd133393005f39954179af331ded"
+        }
+      }
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "required": false,
+      "packages": {
+        "android": {
+          "version": "v2.0.96",
+          "published": "2026-12-12T06:18:03Z",
+          "file": "Nebula.apk",
+          "url": "https://github.com/thysbango-star/Nebula/releases/download/v2.0.96/Nebula.apk",
+          "size": 76019428,
+          "sha256": "e1967a71accf28ad3b190b86343f6af51d06889fa6e2eb1cb9d5a9ee2a0608c2"
+        }
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "required": false,
+      "packages": {
+        "android": {
+          "version": "v1.0.5",
+          "published": "2026-11-23T04:43:16Z",
+          "file": "Wave.apk",
+          "url": "https://github.com/thysbango-star/Wave/releases/download/v1.0.5/Wave.apk",
+          "size": 2925171,
+          "sha256": "6e27c551f8c115d639b9ad2c21ca4fc6d51d94d042f9146931de968ee40c4758"
+        }
+      }
+    },
+    {
+      "id": "r3cket",
+      "name": "R3cket",
+      "required": false,
+      "status": {
+        "windows": "coming_soon"
+      }
+    },
+    {
+      "id": "capture",
+      "name": "Capture",
+      "required": false,
+      "packages": {
+        "android": {
+          "version": "v0.1.7",
+          "published": "2026-12-12T07:57:01Z",
+          "file": "Capture.apk",
+          "url": "https://github.com/thysbango-star/Capture/releases/download/v0.1.7/Capture.apk",
+          "size": 45385199,
+          "sha256": "709fb78970bd027cccc7075562da4e872575ed8231f99a4c32a26f1c76e2b249"
+        }
+      }
+    },
+    {
+      "id": "rovianapp",
+      "name": "Rovian App",
+      "required": false,
+      "packages": {
+        "android": {
+          "version": "v0.1.6",
+          "published": "2026-12-12T07:56:54Z",
+          "file": "Rovian.apk",
+          "url": "https://github.com/thysbango-star/Rovian-Intelligence-App/releases/download/v0.1.6/Rovian.apk",
+          "size": 42074786,
+          "sha256": "1281732c2d1a841410c6e451bef02f8ec02474d3295bfba0a5a642553ad7711b"
+        }
+      }
+    },
+    {
+      "id": "mood",
+      "name": "Mood",
+      "required": false,
+      "status": {
+        "all": "coming_soon"
+      }
+    },
+    {
+      "id": "portal",
+      "name": "Rovian Portal",
+      "required": false,
+      "status": {
+        "all": "web"
+      }
+    }
+  ]
+}
