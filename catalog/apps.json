@@ -1,0 +1,17 @@
+{
+  "note": "Source list for rovian-catalog.json. Only apps with a real release asset become installable; the rest keep their status. Built by .github/workflows/catalog.yml.",
+  "apps": [
+    { "id": "forma", "name": "Forma", "required": true, "repo": "thysbango-star/FORMA", "tag": "latest",
+      "assets": { "windows": "Rovian-Forma-Setup.exe", "android": "Rovian-Forma.apk" } },
+    { "id": "nude", "name": "Nude Browser", "repo": "thysbango-star/Nude",
+      "assets": { "windows": "Nude-Setup-*-x64.exe", "android": "Nude-Android.apk" } },
+    { "id": "passgate", "name": "PassGate", "repo": "thysbango-star/Nude", "assets": { "android": "PassGate.apk" } },
+    { "id": "defender", "name": "Rovian Defender", "repo": "thysbango-star/Nude", "assets": { "android": "RovianDefender.apk" } },
+    { "id": "nebula", "name": "Nebula", "repo": "thysbango-star/Nebula", "assets": { "android": "Nebula.apk" } },
+    { "id": "wave", "name": "Wave", "repo": "thysbango-star/Wave", "assets": { "android": "Wave.apk" } },
+    { "id": "capture", "name": "Capture", "status": "coming_soon" },
+    { "id": "rovianapp", "name": "Rovian App", "status": "coming_soon" },
+    { "id": "mood", "name": "Mood", "status": "coming_soon" },
+    { "id": "portal", "name": "Rovian Portal", "status": "web" }
+  ]
+}

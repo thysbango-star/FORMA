@@ -1,0 +1,34 @@
+name: Rovian catalogue
+
+# Builds rovian-catalog.json (the list the installer and the Rovian App read) from each app's real
+# GitHub release: version, download URL, size and SHA-256. Signed with Ed25519 when the
+# CATALOG_SIGNING_KEY secret exists. Published to the `catalog` branch. Run by hand, or weekly.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'ui27-**' ]
+    paths: [ 'catalog/**', 'tools/catalog/**', '.github/workflows/catalog.yml' ]
+  schedule:
+    - cron: '17 3 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: python3 tools/catalog/build_catalog.py catalog/apps.json rovian-catalog.json
+      - name: Publish to the catalog branch
+        run: |
+          mkdir -p /tmp/cat && cp rovian-catalog.json /tmp/cat/ && cp rovian-catalog.json.sig /tmp/cat/ 2>/dev/null || true
+          cd /tmp/cat
+          git init -q -b catalog
+          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
+          git add . && git commit -q -m "Catalogue from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" catalog

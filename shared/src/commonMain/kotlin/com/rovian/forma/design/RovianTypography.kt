@@ -89,7 +89,8 @@ private fun robotoFlex(opsz: Float): FontFamily = FontFamily(
                 FontVariation.width(100f),
                 FontVariation.slant(0f),
                 FontVariation.grade(0),
-                FontVariation.opticalSizing(opsz.sp),
+                // The raw axis, not opticalSizing(TextUnit): that one needs a density, which the desktop loader rejects.
+                FontVariation.Setting("opsz", opsz),
             ),
         )
     }
