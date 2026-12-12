@@ -39,6 +39,10 @@ Not yet done: watching it run. The animation has not been played in a browser he
 | Nebula iOS 27-style voice orb: build | Passed |
 | Nebula voice orb film | Failed on the first run (the workflow's test filter matched only the Edge film); fixed the filter. Passed on the second run (15.7 s, 471 frames): drops from the cut-out, waveform, thinking ring, answer card, closes, then a live task with progress |
 | Combined update video (Forma film, voice orb film, Edge film, title cards) | Made locally with ffmpeg: 1 min 47 s, 780 x 1690 |
+| Inter replaces Roboto Flex (desktop film, 15 styles) | Passed |
+| Control Centre follows the finger (open and close) | Builds; not in a film yet; not tried on a phone |
+| Full Forma workflow after both, then merged to `main` | Passed; the public release rebuilt at 06:10 UTC |
+| Catalogue: keyless GitHub attestation | Passed (attestation found for the published file) |
 | On a real phone | Not run |
 
 ## 2. Plan: Milestone 1 (foundation)
