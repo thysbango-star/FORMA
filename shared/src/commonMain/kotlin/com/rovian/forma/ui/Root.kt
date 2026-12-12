@@ -45,6 +45,8 @@ import com.rovian.forma.design.LocalBackdropSample
 import com.rovian.forma.design.LocalEffects
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Motion
+import com.rovian.forma.design.RovianMotion
+import androidx.compose.ui.unit.IntOffset
 import com.rovian.forma.design.animatedPalette
 import com.rovian.forma.design.palette
 import com.rovian.forma.model.Prefs
@@ -226,16 +228,23 @@ private fun WidthCap(content: @Composable () -> Unit) {
 }
 
 private fun overlayTransition(from: Route?, to: Route?): ContentTransform {
-    val d = if (Motion.reduced) 120 else 320
+    // Fluid motion pass: every move is a spring (interruptible, keeps its speed when retargeted); fades stay short
+    // and use the UI 27 Enter / Exit curves. Reduced motion falls back to quick fades.
+    if (Motion.reduced) return fadeIn(tween(120)) togetherWith fadeOut(tween(120))
+    val fadeInSpec = tween<Float>(RovianMotion.Duration.Quick, easing = RovianMotion.Ease.Enter)
+    val fadeOutSpec = tween<Float>(RovianMotion.Duration.Quick, easing = RovianMotion.Ease.Exit)
+    val soft = RovianMotion.Soft.spec<IntOffset>()
+    val firm = RovianMotion.Firm.spec<IntOffset>()
     return when {
-        to is Route.Centre -> (slideInVertically(Motion.settle()) { -it / 3 } + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
-        from is Route.Centre && to == null -> fadeIn(tween(d)) togetherWith (slideOutVertically(tween(d)) { -it / 4 } + fadeOut(tween(d)))
-        to == Route.Library -> (slideInVertically(Motion.settle()) { it / 3 } + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
+        to is Route.Centre -> (slideInVertically(soft) { -it / 3 } + fadeIn(fadeInSpec)) togetherWith fadeOut(fadeOutSpec)
+        from is Route.Centre && to == null -> fadeIn(fadeInSpec) togetherWith (slideOutVertically(firm) { -it / 4 } + fadeOut(fadeOutSpec))
+        to == Route.Library -> (slideInVertically(soft) { it / 3 } + fadeIn(fadeInSpec)) togetherWith fadeOut(fadeOutSpec)
         // Search grows out of the Search label at the bottom of Home, and shrinks back into it.
-        to is Route.Search && from == null -> (scaleIn(Motion.rise(), initialScale = 0.9f, transformOrigin = TransformOrigin(0.5f, 0.94f)) + fadeIn(tween(d))) togetherWith fadeOut(tween(d / 2))
-        from is Route.Search && to == null -> fadeIn(tween(d)) togetherWith (scaleOut(tween(d), targetScale = 0.92f, transformOrigin = TransformOrigin(0.5f, 0.94f)) + fadeOut(tween(d / 2)))
-        from == Route.Library && to == null -> fadeIn(tween(d)) togetherWith (slideOutVertically(tween(d)) { it / 4 } + fadeOut(tween(d)))
-        // dialogs and sheets rise a touch past their place: scale 0.92 -> 1
-        else -> (scaleIn(Motion.rise(), initialScale = 0.92f) + fadeIn(tween(d))) togetherWith (scaleOut(tween(d), targetScale = 0.96f) + fadeOut(tween(d / 2)))
+        to is Route.Search && from == null -> (scaleIn(RovianMotion.Standard.spec(), initialScale = 0.9f, transformOrigin = TransformOrigin(0.5f, 0.94f)) + fadeIn(fadeInSpec)) togetherWith fadeOut(fadeOutSpec)
+        from is Route.Search && to == null -> fadeIn(fadeInSpec) togetherWith (scaleOut(RovianMotion.Firm.spec(), targetScale = 0.92f, transformOrigin = TransformOrigin(0.5f, 0.94f)) + fadeOut(fadeOutSpec))
+        from == Route.Library && to == null -> fadeIn(fadeInSpec) togetherWith (slideOutVertically(firm) { it / 4 } + fadeOut(fadeOutSpec))
+        // Panels and sheets (UI 27 floating panel): rise 16 dp, scale from 0.97, Soft spring.
+        else -> (scaleIn(RovianMotion.Soft.spec(), initialScale = RovianMotion.PanelScaleFrom) + slideInVertically(soft) { it / 40 } + fadeIn(fadeInSpec)) togetherWith
+            (scaleOut(RovianMotion.Firm.spec(), targetScale = 0.98f) + fadeOut(fadeOutSpec))
     }
 }

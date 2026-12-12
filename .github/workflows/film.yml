@@ -7,6 +7,9 @@ on:
     branches: [ 'ui27-**' ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: film-${{ github.ref }}
   cancel-in-progress: true
@@ -39,6 +42,15 @@ jobs:
           name: UI27-film
           path: film
           if-no-files-found: warn
+      - name: Publish to the ui27-film branch
+        if: always()
+        run: |
+          mkdir -p /tmp/film && cp -r film/. /tmp/film/ 2>/dev/null || true
+          cd /tmp/film
+          git init -q -b ui27-film
+          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
+          git add . && git commit -q -m "UI 27 film from ${GITHUB_SHA}" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ui27-film
 
   android:
     name: Android compiles
