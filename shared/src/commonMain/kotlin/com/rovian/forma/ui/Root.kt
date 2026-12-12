@@ -1,5 +1,9 @@
 package com.rovian.forma.ui
 
+import androidx.compose.animation.ExitTransition
+
+import androidx.compose.animation.EnterTransition
+
 import kotlin.math.roundToInt
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.animation.AnimatedContent
@@ -84,9 +88,16 @@ sealed interface Route {
 enum class IntelMode { WRITE, SUMMARY, LOOKUP }
 
 /** Navigation stack. The Home button and Back are wired to it by each platform. */
+/** A Control Centre that the finger is pulling down: which tab, and how far (0 = closed, 1 = open, a little more = rubber band). */
+data class CentrePull(val tab: CentreTab, val progress: Float)
+
 class FormaNav {
     val stack = mutableStateListOf<Route>()
     var editMode by mutableStateOf(false)
+    /** The Control Centre being pulled down by a finger on Home, drawn over Home until you let go. */
+    var pull by mutableStateOf<CentrePull?>(null)
+    /** Set with a route change the finger has already animated, so the change itself doesn't animate again. */
+    var instant by mutableStateOf(false)
     var homePageRequest by mutableStateOf(-1)
     /** Content handed to Nebula intelligence (shared text, a link, or an image). */
     var inboxText by mutableStateOf("")
@@ -181,6 +192,7 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
                         // Overlays are opaque, so Home is never blurred or re-rendered behind them.
                         HomeScreen(store, nav, images)
                         Overlays(store, nav, images)
+                        nav.pull?.let { CentrePullLayer(store, nav, it) }
                     }
                 }
             }
@@ -191,9 +203,11 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
 @Composable
 private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
     val top = nav.top
+    val instant = nav.instant
+    LaunchedEffect(top) { nav.instant = false }
     AnimatedContent(
         targetState = top,
-        transitionSpec = { overlayTransition(initialState, targetState) },
+        transitionSpec = { if (instant) EnterTransition.None togetherWith ExitTransition.None else overlayTransition(initialState, targetState) },
         label = "overlay",
     ) { route ->
         if (route == null) { Box(Modifier.fillMaxSize()); return@AnimatedContent }
@@ -211,6 +225,32 @@ private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) 
             Route.Ui27Lab -> Ui27LabScreen(nav)
         } }
     }
+}
+
+/**
+ * The Control Centre following your finger down from Home (UI 27 fluid): it slides and grows with the pull,
+ * fades in over the first part of it, and stretches a little past fully open (rubber band). Letting go is handled
+ * by Home ([finishCentrePull]).
+ */
+@Composable
+private fun CentrePullLayer(store: FormaStore, nav: FormaNav, pull: CentrePull) {
+    Box(Modifier.fillMaxSize().graphicsLayer {
+        val p = pull.progress
+        val k = p.coerceIn(0f, 1f)
+        translationY = -(1f - k) * size.height * 0.26f + (p - 1f).coerceAtLeast(0f) * size.height * 0.4f
+        alpha = (k * 1.7f).coerceIn(0f, 1f)
+        val s = 0.95f + 0.05f * k; scaleX = s; scaleY = s
+        transformOrigin = TransformOrigin(0.5f, 0f)
+    }) { WidthCap { ControlCentre(store, nav, pull.tab) } }
+}
+
+/** Let go of a pull: settle open (then it becomes the real Control Centre, with no second animation) or closed. */
+suspend fun finishCentrePull(nav: FormaNav, open: Boolean, velocity: Float) {
+    val start = nav.pull ?: return
+    val a = androidx.compose.animation.core.Animatable(start.progress)
+    a.animateTo(if (open) 1f else 0f, RovianMotion.Soft.spec(), initialVelocity = velocity) { nav.pull = nav.pull?.copy(progress = value) }
+    if (open) { nav.instant = true; nav.push(Route.Centre(start.tab)) }
+    nav.pull = null
 }
 
 /**

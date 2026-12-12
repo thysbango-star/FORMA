@@ -50,7 +50,7 @@ private data class Segment(val start: Long, val end: Long, val title: String)
 
 private val segments = listOf(
     Segment(0, 3_000, ""),
-    Segment(3_000, 9_000, "Type: Roboto Flex, 15 styles"),
+    Segment(3_000, 9_000, "Type: Inter, 15 styles"),
     Segment(9_000, 17_000, "Fluid: the Control Centre gesture"),
     Segment(17_000, 28_000, "Widgets grow in place"),
     Segment(28_000, 38_000, "Nebula: listen, think, answer"),

@@ -12,13 +12,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.rovian.forma.resources.Res
-import com.rovian.forma.resources.roboto_flex
+import com.rovian.forma.resources.inter
 import org.jetbrains.compose.resources.Font
 
 /**
- * UI 27 typography. Roboto Flex (variable, bundled) is the only typeface:
- * weights 400 / 500 / 600 / 700 / 800, width 100, slant 0, grade 0, and an optical size that
- * follows the text size. Changing numbers use tabular figures ([tabular]).
+ * UI 27 typography, in the Rovian design pattern. Inter (variable, bundled, OFL) is the only typeface:
+ * weights 400 / 500 / 600 / 700 / 800 and an optical size that follows the text size (Inter's text cut
+ * at 14, its display cut at 32). Changing numbers use tabular figures ([tabular]). Inter replaced
+ * Roboto Flex on 12 December 2026 so every Rovian app shares one face.
  *
  * Letter spacing stays inside the UI 27 ranges: display -0.5 to -0.25, headline -0.25 to 0,
  * title 0, body 0 to 0.15, label 0.1 to 0.25 (sp).
@@ -40,7 +41,7 @@ data class RovianTypography(
     val labelLarge: TextStyle,
     val labelMedium: TextStyle,
     val labelSmall: TextStyle,
-    /** The bundled Roboto Flex family for each optical-size band, for one-off sizes (clock faces). */
+    /** The bundled Inter family for each optical-size band, for one-off sizes (clock faces). */
     val families: OpticalFamilies,
 ) {
     /** All 15 styles with their names, in scale order (used by the specimen). */
@@ -53,14 +54,14 @@ data class RovianTypography(
     )
 }
 
-/** Roboto Flex at five optical sizes. Each family carries weights 400 to 800. */
+/** Inter at five optical sizes. Each family carries weights 400 to 800. */
 @Immutable
 data class OpticalFamilies(
-    val caption: FontFamily,   // opsz 12
+    val caption: FontFamily,   // opsz 14
     val text: FontFamily,      // opsz 16
-    val title: FontFamily,     // opsz 24
-    val headline: FontFamily,  // opsz 36
-    val display: FontFamily,   // opsz 72
+    val title: FontFamily,     // opsz 22
+    val headline: FontFamily,  // opsz 28
+    val display: FontFamily,   // opsz 32
 ) {
     fun forSize(size: TextUnit): FontFamily = when {
         size.value < 14f -> caption
@@ -78,19 +79,17 @@ fun TextStyle.tabular(): TextStyle = copy(fontFeatureSettings = "tnum")
 
 @OptIn(ExperimentalTextApi::class)
 @Composable
-private fun robotoFlex(opsz: Float): FontFamily = FontFamily(
+private fun inter(opsz: Float): FontFamily = FontFamily(
     RovianWeights.map { w ->
         Font(
-            Res.font.roboto_flex,
+            Res.font.inter,
             weight = FontWeight(w),
             style = FontStyle.Normal,
             variationSettings = FontVariation.Settings(
                 FontVariation.weight(w),
-                FontVariation.width(100f),
-                FontVariation.slant(0f),
-                FontVariation.grade(0),
                 // The raw axis, not opticalSizing(TextUnit): that one needs a density, which the desktop loader rejects.
-                FontVariation.Setting("opsz", opsz),
+                // Inter's optical size runs from 14 (text) to 32 (display).
+                FontVariation.Setting("opsz", opsz.coerceIn(14f, 32f)),
             ),
         )
     }
@@ -127,11 +126,11 @@ private fun build(f: OpticalFamilies) = RovianTypography(
 @Composable
 fun rememberRovianTypography(): RovianTypography {
     val families = OpticalFamilies(
-        caption = robotoFlex(12f),
-        text = robotoFlex(16f),
-        title = robotoFlex(24f),
-        headline = robotoFlex(36f),
-        display = robotoFlex(72f),
+        caption = inter(14f),
+        text = inter(16f),
+        title = inter(22f),
+        headline = inter(28f),
+        display = inter(32f),
     )
     return build(families)
 }

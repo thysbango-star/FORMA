@@ -1,5 +1,7 @@
 package com.rovian.forma.ui
 
+import androidx.compose.ui.graphics.graphicsLayer
+
 import com.rovian.forma.design.GlassRole
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -73,12 +75,36 @@ import kotlinx.coroutines.launch
 @Composable
 fun ControlCentre(store: FormaStore, nav: FormaNav, tab: CentreTab) {
     var current by remember { mutableStateOf(tab) }
+    // Closing follows your finger up; let go and it either finishes the flick or springs back.
+    val lift = remember { androidx.compose.animation.core.Animatable(0f) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val tracker = remember { androidx.compose.ui.input.pointer.util.VelocityTracker() }
     Box(
-        Modifier.fillMaxSize().overlaySurface()
+        Modifier.fillMaxSize()
             .pointerInput(Unit) {
                 var total = 0f
-                detectVerticalDragGestures(onDragStart = { total = 0f }, onDragEnd = { if (total < -90.dp.toPx()) nav.back() }) { c, dy -> total += dy; if (total < 0) c.consume() }
+                detectVerticalDragGestures(
+                    onDragStart = { total = 0f; tracker.resetTracking() },
+                    onDragEnd = {
+                        val v = tracker.calculateVelocity().y
+                        val h = size.height.toFloat()
+                        if (total + com.rovian.forma.design.RovianMotion.project(v) < -h * 0.22f) scope.launch {
+                            lift.animateTo(-h, com.rovian.forma.design.RovianMotion.Firm.spec(), initialVelocity = v)
+                            nav.instant = true; nav.back()
+                        } else scope.launch { lift.animateTo(0f, com.rovian.forma.design.RovianMotion.Standard.spec(), initialVelocity = v) }
+                    },
+                    onDragCancel = { scope.launch { lift.animateTo(0f) } },
+                ) { c, dy ->
+                    total += dy
+                    tracker.addPosition(c.uptimeMillis, c.position)
+                    if (total < 0) { c.consume(); scope.launch { lift.snapTo(total) } }
+                }
             }
+            .graphicsLayer {
+                translationY = lift.value
+                alpha = (1f + lift.value / size.height * 1.4f).coerceIn(0f, 1f)
+            }
+            .overlaySurface()
     ) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             CentreHeader(store, nav, current) { current = it }

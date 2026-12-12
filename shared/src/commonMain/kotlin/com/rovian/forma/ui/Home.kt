@@ -1,5 +1,9 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.RovianMotion
+
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.drawBehind
 import com.rovian.forma.design.GlassRole
@@ -133,14 +137,34 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
                 .pointerInput(prefs.swipeDown, prefs.centreMode) {
                     var total = 0f
                     var startX = 0f
+                    val tracker = VelocityTracker()
+                    // Swiping down for the Control Centre (or notifications) pulls it down with your finger.
+                    val centre = prefs.swipeDown == SwipeDownAction.CONTROL_CENTRE || prefs.swipeDown == SwipeDownAction.NOTIFICATIONS
                     detectVerticalDragGestures(
-                        onDragStart = { total = 0f; startX = it.x },
+                        onDragStart = { total = 0f; startX = it.x; tracker.resetTracking() },
                         onDragEnd = {
                             val threshold = 70.dp.toPx()
-                            if (total > threshold) onSwipeDown(store, nav, startX / size.width)
+                            val h = size.height * 0.45f
+                            val v = tracker.calculateVelocity().y
+                            if (centre && nav.pull != null) {
+                                val open = (total + RovianMotion.project(v)) / h > 0.5f
+                                scope.launch { finishCentrePull(nav, open, v / h) }
+                            } else if (total > threshold) onSwipeDown(store, nav, startX / size.width)
                             else if (total < -threshold) nav.push(Route.Library)
                         },
-                    ) { change, dy -> total += dy; change.consume() }
+                        onDragCancel = { if (nav.pull != null) scope.launch { finishCentrePull(nav, false, 0f) } },
+                    ) { change, dy ->
+                        total += dy; change.consume()
+                        tracker.addPosition(change.uptimeMillis, change.position)
+                        if (centre && nav.top == null && !nav.editMode) {
+                            val h = size.height * 0.45f
+                            if (total > 0f) {
+                                val raw = total / h
+                                val p = if (raw <= 1f) raw else 1f + RovianMotion.rubberBand(total - h, h) / h
+                                nav.pull = CentrePull(centreTabFor(store, startX / size.width), p)
+                            } else nav.pull = null
+                        }
+                    }
                 },
         ) {
             if (prefs.island) ContextIsland(store, nav, Modifier.align(Alignment.CenterHorizontally).padding(top = Space.s2))
@@ -210,6 +234,13 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
             }
         }
     }
+}
+
+private fun centreTabFor(store: FormaStore, xFraction: Float): CentreTab = when {
+    store.prefs.swipeDown == SwipeDownAction.NOTIFICATIONS -> CentreTab.NOTIFICATIONS
+    store.prefs.centreMode == CentreMode.UNIFIED -> CentreTab.UNIFIED
+    xFraction < 0.5f -> CentreTab.NOTIFICATIONS
+    else -> CentreTab.CONTROLS
 }
 
 private fun onSwipeDown(store: FormaStore, nav: FormaNav, xFraction: Float) {

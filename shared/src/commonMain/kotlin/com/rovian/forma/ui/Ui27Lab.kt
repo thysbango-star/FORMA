@@ -157,7 +157,7 @@ fun TypeSpecimen() {
     val p = LocalPalette.current
     val type = LocalRovianType.current
     val time by rememberLivingTime()
-    Heading("Roboto Flex, 15 styles")
+    Heading("Inter, 15 styles")
     Caption("Bundled with the app. Width 100, slant 0, grade 0, optical size follows the text size.")
     type.all.forEach { (name, style) ->
         Column(Modifier.fillMaxWidth()) {
