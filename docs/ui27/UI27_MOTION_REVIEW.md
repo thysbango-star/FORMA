@@ -31,6 +31,8 @@ Date: 12 December 2026. Covers Forma and Nebula. Asked for because the animation
 - Rolling digits, an expanding widget grid, the generation box and Nebula's listening orb, all in the lab.
 
 **Nebula (branch `motion-fluid`)**
+- Voice now follows iOS 27 Siri, not the iOS 18 edge glow: the live screen stays put, a dark Liquid Glass orb drops out of the camera cut-out like a bead of liquid, pulses with your voice while a multicolour waveform follows you, shrinks into a turning ring while Nebula thinks (with a running task's real progress round it), and opens into a dark frosted card sized to the answer. Tap outside or flick the card up to send it back into the cut-out. (`edge/NebulaVoice27.kt`)
+- Circle to find still uses the screen edge, with the motion below.
 - Shapes growing out of the edge overshoot a little and settle; anything returning to zero stays critically damped, so nothing dips past the edge.
 - The screen takes a breath when Nebula is called: it shrinks a touch past 94 % and settles.
 - The orb pops into being.
@@ -40,7 +42,7 @@ Date: 12 December 2026. Covers Forma and Nebula. Asked for because the animation
 ## Next, if approved
 
 1. Make Forma's real Control Centre finger-tracked (the lab version shows how).
-2. Bring the iOS 27-style orb into Nebula as an option beside the Edge, so you can compare the two.
+2. Search mode from iOS 27: swipe down on the cut-out for a floating "Search or Ask" field.
 3. Photos-style pinch between grid sizes in Capture.
 4. Move Nebula's other screens (notch, chat, settings) from tweens to springs, the same way as the Edge.
 

@@ -27,7 +27,7 @@ Checked: the full Forma workflow (Android, Windows, desktop tour with the glass 
 
 **Nebula, branch `motion-fluid`** (not merged)
 
-Changed in `edge/NebulaEdge.kt` and `edge/EdgeDraw.kt`: liquid springs for shapes growing out of the edge, a breathing screen shrink, a popping orb, edge light whose speed follows the voice and drifts, organic orb breathing and colour drift, a liquid jiggle while talking. Checked: Nebula's build and the Edge film both passed; the new Edge film is on Nebula's `edge-film` branch.
+Made `edge/NebulaVoice27.kt`: voice in the iOS 27 Siri style (a Liquid Glass orb from the cut-out, live waveform, thinking ring with real task progress, a frosted answer card sized to its text, tap outside or flick up to close); `EdgeController` uses it for voice and keeps the edge for circle to find; `EdgeFilmVoice27` films it. Changed in `edge/NebulaEdge.kt` and `edge/EdgeDraw.kt`: liquid springs for shapes growing out of the edge, a breathing screen shrink, a popping orb, edge light whose speed follows the voice and drifts, organic orb breathing and colour drift, a liquid jiggle while talking. Checked: Nebula's build and the Edge film both passed; the new Edge film is on Nebula's `edge-film` branch.
 
 See `UI27_MOTION_REVIEW.md` for the references and reasoning.
 
