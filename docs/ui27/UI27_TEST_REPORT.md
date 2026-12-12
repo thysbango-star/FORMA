@@ -26,6 +26,17 @@ The prototype's source was read through screen by screen:
 
 Not yet done: watching it run. The animation has not been played in a browser here, so frame rate and how the bouncing feels still need a look on a real screen.
 
+### Milestone 1 so far (12 December, branch `ui27-m1`)
+
+| Check | Result |
+|---|---|
+| Shared code compiles for Android (`:androidApp:assembleDebug`) | Passed |
+| Full Forma workflow: Android APK, Windows EXE, desktop screenshot tour, glass contrast check, Android emulator smoke test | Passed |
+| UI 27 film renders offscreen from the real composables | Passed (56 s, 780 x 1688, 30 fps) |
+| Roboto Flex shows on desktop | Failed on the first film (default font shown); fixed by using the raw `opsz` axis, re-checked in the next film |
+| Nebula `motion-fluid`: build and Edge film | Passed |
+| On a real phone | Not run |
+
 ## 2. Plan: Milestone 1 (foundation)
 
 | # | Check | Pass when | Result |

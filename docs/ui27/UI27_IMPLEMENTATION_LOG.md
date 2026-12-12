@@ -4,6 +4,35 @@ Newest first. Each entry says what changed, where, and what was checked.
 
 ---
 
+## 12 December 2026 (later): Milestone 1 started, and a fluid motion pass
+
+**Forma, branch `ui27-m1`** (not merged; `main` and the public release are untouched)
+
+Made:
+- `design/RovianTypography.kt`: Roboto Flex (variable, bundled under `composeResources/font`, OFL licence in `third_party/roboto-flex`), the 15-style scale, weights 400 to 800, width 100, slant 0, grade 0, five optical-size bands, and `tabular()`.
+- `design/RovianMotion.kt`: UI 27 durations, curves and springs; `project()` (momentum), `rubberBand()`, `organic()` (non-repeating waves), `rememberLivingTime()` and `pressScale()`.
+- `design/RovianShapes.kt`: the UI 27 radius scale and a continuous-corner shape.
+- `design/components/`: `RollingNumber`, `GenerationBox`, `IntelligenceOrb`, `ExpandingWidgetGrid`, `FluidPullPanel`, `ThemeMorph`, sample content, and `Ui27Film` (the film timeline).
+- `ui/Ui27Lab.kt`: the UI 27 lab (Type, Motion, Fluid, Widgets, Intelligence, Theme), reached from Settings › Motion and effects › UI 27 lab, and from Settings search.
+- `desktopApp/.../Film.kt`: renders the film offscreen frame by frame from the app's own composables.
+- `.github/workflows/film.yml`: renders the film on every push to a `ui27-*` branch and publishes it to the `ui27-film` branch; also checks the Android build.
+- `catalog/apps.json`, `tools/catalog/build_catalog.py`, `.github/workflows/catalog.yml`: the installer catalogue, built from real releases with SHA-256, published to the `catalog` branch, signed once a key exists.
+
+Changed:
+- Screen transitions in `ui/Root.kt` are springs now (interruptible, keep their speed), with UI 27 Enter and Exit fades.
+- `shared/build.gradle.kts`: Compose resources added (for the bundled font).
+- Settings › Motion and effects gains a "UI 27 lab" row; the CI tour takes a lab screenshot.
+
+Checked: the full Forma workflow (Android, Windows, desktop tour with the glass contrast check, Android emulator smoke test) passed on the branch; the film rendered. The first film showed the desktop falling back to the default font; fixed by setting optical size through the raw `opsz` axis.
+
+**Nebula, branch `motion-fluid`** (not merged)
+
+Changed in `edge/NebulaEdge.kt` and `edge/EdgeDraw.kt`: liquid springs for shapes growing out of the edge, a breathing screen shrink, a popping orb, edge light whose speed follows the voice and drifts, organic orb breathing and colour drift, a liquid jiggle while talking. Checked: Nebula's build and the Edge film both passed; the new Edge film is on Nebula's `edge-film` branch.
+
+See `UI27_MOTION_REVIEW.md` for the references and reasoning.
+
+---
+
 ## 12 December 2026: repository access and real release data
 
 - Nude, Wave, Mood, R3cket and Bridge were attached to this work with API access, so their GitHub releases can now be read directly.
