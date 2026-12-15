@@ -5,14 +5,15 @@ name: Rovian catalogue
 # GitHub attests the file (Sigstore, keyless), so anyone can check it with
 #   gh attestation verify rovian-catalog.json -R thysbango-star/FORMA
 # An Ed25519 signature is added as well if a CATALOG_SIGNING_KEY secret is ever set.
-# Published to the `catalog` branch. Run by hand, or weekly.
+# Published to the `catalog` branch. Runs every hour (cheap: unchanged assets reuse their hashes),
+# so the Rovian app sees new releases, and builds on their way, within the hour. Or run it by hand.
 on:
   workflow_dispatch:
   push:
     branches: [ 'ui27-**' ]
     paths: [ 'catalog/**', 'tools/catalog/**', '.github/workflows/catalog.yml' ]
   schedule:
-    - cron: '17 3 * * 1'
+    - cron: '17 * * * *'
 
 permissions:
   contents: write
