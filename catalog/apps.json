@@ -79,6 +79,14 @@
       }
     },
     {
+      "id": "soreno",
+      "name": "Soreno",
+      "repo": "thysbango-star/Soreno",
+      "assets": {
+        "android": "Soreno.apk"
+      }
+    },
+    {
       "id": "mood",
       "name": "Mood",
       "status": "coming_soon"
