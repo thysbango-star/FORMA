@@ -106,6 +106,16 @@ jobs:
           name: Rovian-UI-preview
           path: Rovian-UI-preview.zip
           if-no-files-found: warn
+      - name: Publish the screenshots to the ui-preview branch
+        # Like the films, so the screens of every build can be looked at in the repository itself.
+        if: always()
+        run: |
+          test -d tour || exit 0
+          mkdir -p /tmp/preview && cp -r tour/. /tmp/preview/ && cd /tmp/preview
+          git init -q -b ui-preview
+          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
+          git add . && git commit -q -m "Screenshots from ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ui-preview
       - name: Spatial Glass contrast check
         run: |
           test -f tour/contrast.txt || { echo "contrast report missing"; ls tour; exit 1; }
