@@ -7,8 +7,8 @@ SHA-256. An app with no matching asset for a platform is left out for that platf
 installer can only offer what really exists. Signs the catalogue with Ed25519 when the
 CATALOG_SIGNING_KEY environment variable holds a PEM private key; otherwise writes it unsigned.
 
-Android packages also carry the APK's own package name, versionCode and versionName (read with
-aapt2), so apps compare versions by number instead of by tag text. Each app also gets its release
+Android packages also carry the APK's own package name, versionCode, versionName, target SDK and the
+permissions it asks for (read with aapt2), so apps compare versions by number instead of by tag text. Each app also gets its release
 notes, and "building" while a build is running on its main branch, so the Rovian app can say an
 update is on its way. Hashes and versions from the previous catalogue are reused for assets that
 haven't changed, so hourly runs stay cheap.
@@ -41,7 +41,12 @@ def apk_info(path):
     except subprocess.CalledProcessError:
         return {}
     m = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", out)
-    return {"package": m.group(1), "versionCode": int(m.group(2)), "versionName": m.group(3)} if m else {}
+    if not m:
+        return {}
+    perms = sorted(set(re.findall(r"uses-permission(?:-sdk-23)?: name='([^']+)'", out)))
+    sdk = re.search(r"targetSdkVersion:'(\d+)'", out)
+    return {"package": m.group(1), "versionCode": int(m.group(2)), "versionName": m.group(3),
+            "permissions": perms, "targetSdk": int(sdk.group(1)) if sdk else None}
 
 def inspect(repo, tag, name, work, android):
     """SHA-256 of a release asset, plus the APK's version for Android."""
@@ -101,8 +106,8 @@ def main(src, out):
                 android = platform == "android"
                 prev = old.get((app["id"], platform), {})
                 if prev.get("assetId") == asset["id"] and prev.get("updated") == asset.get("updated_at") and prev.get("sha256") \
-                        and (not android or prev.get("versionCode")):
-                    sha, info = prev["sha256"], {k: prev[k] for k in ("package", "versionCode", "versionName") if k in prev}
+                        and (not android or (prev.get("versionCode") and "permissions" in prev)):
+                    sha, info = prev["sha256"], {k: prev[k] for k in ("package", "versionCode", "versionName", "permissions", "targetSdk") if k in prev}
                 else:
                     sha, info = inspect(app["repo"], rel["tag_name"], asset["name"], work, android)
                 packages[platform] = {
