@@ -77,7 +77,9 @@ def building(repo):
             runs = gh_json(f"repos/{repo}/actions/runs?branch=main&status={state}&per_page=5").get("workflow_runs", [])
         except subprocess.CalledProcessError:
             return None
-        runs = [r for r in runs if r.get("event") in ("push", "workflow_dispatch")]
+        # Only an app build counts as "on its way": not this catalogue's own runs, films or other housekeeping.
+        runs = [r for r in runs if r.get("event") in ("push", "workflow_dispatch")
+                and not re.search(r"catalog|film|pages", (r.get("path") or "") + " " + (r.get("name") or ""), re.I)]
         if runs:
             r = runs[0]
             return {"since": r.get("run_started_at") or r.get("created_at"), "title": (r.get("display_title") or "")[:140]}
