@@ -20,11 +20,26 @@ android {
         ndk { abiFilters += listOf((project.findProperty("abi") as String?) ?: "arm64-v8a") }
     }
 
+    // The Rovian release key, from the ROVIAN_KEYSTORE_BASE64 and ROVIAN_KEY_PASSWORD secrets (the build workflow writes
+    // the key to a temporary file and sets ROVIAN_KEYSTORE). Every Rovian app shares it, so Soreno and Rovian Defender can
+    // tell an official update from anything else. Without it the APK is signed with the build's throwaway debug key:
+    // it installs, but a later build won't install over it.
+    val keystorePath = System.getenv("ROVIAN_KEYSTORE")?.takeIf { it.isNotBlank() }
+    signingConfigs {
+        if (keystorePath != null) {
+            create("rovian") {
+                storeFile = file(keystorePath)
+                storeType = "pkcs12"
+                storePassword = System.getenv("ROVIAN_KEY_PASSWORD")
+                keyAlias = System.getenv("ROVIAN_KEY_ALIAS") ?: "rovian"
+                keyPassword = System.getenv("ROVIAN_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Signed with the debug key so the APK installs directly from GitHub.
-            // Replace with a real upload key before any store release.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (keystorePath != null) signingConfigs.getByName("rovian") else signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

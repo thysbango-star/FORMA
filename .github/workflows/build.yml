@@ -29,7 +29,20 @@ jobs:
           n=$(grep -rn "Color(0x" shared/src/commonMain/kotlin --include=*.kt | grep -v "/design/" | wc -l)
           echo "Colour literals outside shared/design: $n (limit 29, lower it as screens move to tokens)"
           test "$n" -le 29
+      - name: Signing key
+        # The Rovian release key lives only in secrets; without them the APK gets the build's throwaway key.
+        env:
+          ROVIAN_KEYSTORE_BASE64: ${{ secrets.ROVIAN_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ROVIAN_KEYSTORE_BASE64" ]; then
+            echo "$ROVIAN_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/rovian.p12"
+            echo "ROVIAN_KEYSTORE=$RUNNER_TEMP/rovian.p12" >> "$GITHUB_ENV"
+          else
+            echo "::notice::No Rovian release key in this repository's secrets yet: signed with a throwaway key."
+          fi
       - name: Build APK
+        env:
+          ROVIAN_KEY_PASSWORD: ${{ secrets.ROVIAN_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew :androidApp:assembleRelease --stacktrace
