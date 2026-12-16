@@ -158,6 +158,15 @@ jobs:
           name: Rovian-Android-preview
           path: Rovian-Android-preview.zip
           if-no-files-found: warn
+      - name: Publish the emulator screenshots to the android-preview branch
+        if: always()
+        run: |
+          test -d android-preview || exit 0
+          mkdir -p /tmp/apreview && cp -r android-preview/. /tmp/apreview/ && cd /tmp/apreview
+          git init -q -b android-preview
+          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
+          git add . && git commit -q -m "Emulator screenshots from ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" android-preview
 
   release:
     name: Publish latest build
