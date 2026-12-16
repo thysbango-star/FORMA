@@ -61,7 +61,7 @@ whether it acts directly (no mark), opens Android's own panel (↗), or needs a 
 - **Wallpaper and Rovian Depth**: theme light, your photo, or a Depth scene where the clock sits
   between the photo and the separated subject (ML Kit subject segmentation, on device). Dim, blur,
   parallax, ambient light by time of day. Can also set the system Home and lock wallpaper.
-- **App Library**: A–Z with letter index, categories, recent, hidden, pinned, on-device
+- **App Library**: all apps in one calm grid under Pinned and Suggested, plus categories, recent and hidden; on-device
   suggestions (toggle), search, and an action menu (add to Home, pin, split screen, hide, info, uninstall).
 - **Search**: apps, natural-language settings ("make the screen darker" opens Display), contacts
   when allowed, EXO services, Nebula actions and web search.

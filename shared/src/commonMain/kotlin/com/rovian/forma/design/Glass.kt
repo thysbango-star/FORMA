@@ -133,9 +133,28 @@ fun Modifier.glass(
     val p = LocalPalette.current
     val fx = LocalEffects.current
     val sample = LocalBackdropSample.current
+    val live = LocalLiveBackdrop.current
     val g = p.glass
     val r = if (fx.solid || fx.reduceTransparency) GlassRole.SOLID else role
-    // Warm White and Graphite keep their solid foundation for content; glass reaches only their floating layer.
+    // Above Home, Warm White and Graphite surfaces become real frosted glass too: Home blurred behind, with the
+    // theme's own surface laid over it thickly enough that text keeps its contrast.
+    if (live != null && p.iconTiles && (r == GlassRole.SECONDARY || r == GlassRole.FROSTED)) {
+        val fill = if (active) lerpColor(p.surface, p.ink, 0.07f) else p.surface
+        var origin by remember { mutableStateOf(Offset.Zero) }
+        val lift = if (elevation > 0.dp && fx.shadows) Modifier.shadow(elevation.coerceAtMost(12.dp), shape,
+            ambientColor = Color.Black.copy(alpha = 0.08f), spotColor = Color.Black.copy(alpha = 0.08f)) else Modifier
+        return@composed this.then(lift).clip(shape)
+            .onGloballyPositioned { origin = it.positionInRoot() }
+            .drawWithCache {
+                val scratch = obtainGraphicsLayer()
+                onDrawBehind {
+                    drawLiveBackdrop(live, scratch, origin, blurFor(r))
+                    drawRect(fill.copy(alpha = if (r == GlassRole.FROSTED) 0.86f else 0.78f))
+                }
+            }
+            .border(1.dp, p.ink.copy(alpha = if (p.dark) 0.10f else 0.07f), shape)
+    }
+    // On Home, Warm White and Graphite keep their solid foundation for content; glass reaches only their floating layer.
     if (r == GlassRole.SOLID || (p.iconTiles && (r == GlassRole.SECONDARY || r == GlassRole.FROSTED))) {
         val fill = when {
             p.iconTiles -> if (active) lerpColor(p.surface, p.ink, 0.07f) else p.surface
@@ -160,8 +179,9 @@ fun Modifier.glass(
     this
         .then(lift)
         .clip(shape)
-        .onGloballyPositioned { if (sample != null) origin = it.positionInRoot() }
+        .onGloballyPositioned { if (sample != null || live != null) origin = it.positionInRoot() }
         .drawWithCache {
+            val scratch = if (live != null) obtainGraphicsLayer() else null
             val outline = shape.createOutline(size, layoutDirection, this)
             val opacity = (g.opacity(r) + if (active) 0.06f else 0f).coerceAtMost(1f)
             val tint = if (sample?.photo == true) lerpColor(g.tint, sample.average, 0.15f) else g.tint
@@ -171,7 +191,10 @@ fun Modifier.glass(
                 start = Offset.Zero, end = Offset(size.width, size.height))
             val filter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(g.saturation) })
             onDrawBehind {
-                if (sample != null) drawBackdropSlice(sample.forRole(r), sample.rootSize, origin, filter)
+                // Real glass: what is actually behind, blurred live. Elsewhere (on Home, or below Android 12) the
+                // softened wallpaper sample, which is what lies behind Home's own glass anyway.
+                if (live != null && scratch != null) drawLiveBackdrop(live, scratch, origin, blurFor(r), filter)
+                else if (sample != null) drawBackdropSlice(sample.forRole(r), sample.rootSize, origin, filter)
                 drawRect(tint.copy(alpha = opacity))
                 drawRect(reflection)
                 drawFinish(finish, p)
@@ -229,18 +252,52 @@ fun lerpColor(a: Color, b: Color, t: Float): Color = Color(
 )
 
 /**
- * Background for full-screen overlays (Settings, studios, the drawer, Control Centre): Frosted
- * glass over the softest wallpaper sample, so Home's tiles never show through behind controls.
- * Warm White and Graphite keep their solid canvas.
+ * How far each glass role blurs what is behind it, when it can see it live. Live glass sits above Home, mostly on
+ * a panel that is itself Home blurred by 44 dp, so it blurs about as deeply: a tile reads as a lighter platter on
+ * the frosted panel, never as a clearer window through it.
+ */
+private fun blurFor(role: GlassRole): Dp = when (role) {
+    GlassRole.FROSTED -> 46.dp
+    GlassRole.SPATIAL, GlassRole.SPATIAL_ICONS -> 32.dp
+    else -> 40.dp
+}
+
+/**
+ * Background for full-screen overlays (Settings, studios, the drawer, Control Centre). Where Forma can blur live
+ * (Android 12 and later), it is Home itself, blurred deeply, under the theme's glass tint: you see your Home
+ * behind the panel, softly, as on iOS. Elsewhere it is frosted glass over the softest wallpaper sample, so Home's
+ * tiles never show through sharply behind controls. Warm White and Graphite lay their own canvas over the blur,
+ * thickly, so their calm solid look stays.
  */
 fun Modifier.overlaySurface(): Modifier = composed {
     val p = LocalPalette.current
     val fx = LocalEffects.current
     val sample = LocalBackdropSample.current
-    val solid = fx.solid || fx.reduceTransparency || p.iconTiles
+    val live = LocalLiveBackdrop.current
+    val solid = fx.solid || fx.reduceTransparency
     val g = p.glass
+    if (live != null && !solid) {
+        var origin by remember { mutableStateOf(Offset.Zero) }
+        return@composed this
+            .onGloballyPositioned { origin = it.positionInRoot() }
+            .drawWithCache {
+                val scratch = obtainGraphicsLayer()
+                val canvas = if (p.iconTiles) p.bg.getOrElse(1) { p.surface } else null
+                val sheen = Brush.verticalGradient(listOf(g.reflection.copy(alpha = g.reflection.alpha * 0.5f), Color.Transparent), endY = size.height * 0.3f)
+                onDrawBehind {
+                    drawRect(if (p.dark) Color.Black else Color.White)
+                    drawLiveBackdrop(live, scratch, origin, 44.dp)
+                    if (canvas != null) drawRect(canvas.copy(alpha = 0.84f))
+                    else {
+                        drawRect(g.tint.copy(alpha = (g.frosted - 0.06f).coerceIn(0.78f, 0.92f)))
+                        drawRect(sheen)
+                    }
+                }
+            }
+    }
+    val flat = solid || p.iconTiles
     this.drawBehind {
-        if (solid) {
+        if (flat) {
             drawRect(if (p.iconTiles) p.bg.getOrElse(1) { p.surface } else lerpColor(g.tint, if (p.dark) Color.Black else Color.White, 0.2f))
             return@drawBehind
         }

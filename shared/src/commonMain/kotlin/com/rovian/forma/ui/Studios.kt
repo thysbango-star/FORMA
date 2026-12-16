@@ -267,6 +267,8 @@ fun IconStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages? = null
                         }
                     }
                 }
+                item { SectionTitle("Size") }
+                item { IconSizeChooser(store) }
                 item { SectionTitle("Appearance") }
                 item {
                     Column {
@@ -282,7 +284,7 @@ fun IconStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages? = null
                 item { SectionTitle("Material and motion") }
                 item {
                     GroupCard {
-                        SliderRow("Icon size", prefs.iconSize, 0.75f..1.3f, "${(prefs.iconSize * 100).toInt()}%") { v -> store.updatePrefs { it.copy(iconSize = v) } }
+                        SliderRow("Fine-tune icon size", prefs.iconSize, 0.75f..1.3f, "${(prefs.iconSize * 100).toInt()}%") { v -> store.updatePrefs { it.copy(iconSize = v) } }
                         SliderRow("Depth", prefs.iconDepth, 0f..1f) { v -> store.updatePrefs { it.copy(iconDepth = v) } }
                         SliderRow("Reflections", prefs.iconReflection, 0f..1f) { v -> store.updatePrefs { it.copy(iconReflection = v) } }
                         ToggleRow("Show app names", checked = prefs.showLabels) { v -> store.updatePrefs { it.copy(showLabels = v) } }

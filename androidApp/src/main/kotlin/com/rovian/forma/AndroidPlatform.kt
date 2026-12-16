@@ -231,7 +231,10 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                 val mono = if (Build.VERSION.SDK_INT >= 33) d.monochrome?.let { render(it, 192) } else null
                 val usableMono = mono?.takeIf { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.5f }
                 val glyph = if (usableMono == null) extractGlyph(render(d, 128).asAndroidBitmap()) else null
-                IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg), glyph = glyph)
+                // A foreground that fills most of the safe zone is artwork, not a symbol: never recolour it as one.
+                val fgGlyph = fg?.let { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.62f } ?: false
+                IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg),
+                    glyph = glyph, foregroundIsGlyph = fgGlyph)
             } else {
                 val full = render(badged, 160)
                 IconLayers(full = full, dominant = dominant(full), glyph = extractGlyph(render(d, 128).asAndroidBitmap()))
@@ -920,6 +923,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
             c.isAppearanceLightNavigationBars = light
         }
     }
+
+    override val liveBlur: Boolean get() = Build.VERSION.SDK_INT >= 31
 
     override fun systemReducedMotion(): Boolean =
         Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f

@@ -37,6 +37,12 @@ class IconLayers(
      * usable themed-icon layer. Covers the full icon frame, unlike [monochrome] which is a 108 dp layer.
      */
     val glyph: ImageBitmap? = null,
+    /**
+     * True when [foreground] is a symbol on transparency (it covers a modest part of the safe zone), so it can be
+     * recoloured. False when it is full artwork (a photo, a painted scene, a multicolour logo filling the frame):
+     * painting that in one colour turns the icon into a solid blob, so appearances keep its pixels instead.
+     */
+    val foregroundIsGlyph: Boolean = false,
 )
 
 /**
@@ -142,6 +148,12 @@ interface FormaPlatform {
 
     // Accessibility
     fun systemReducedMotion(): Boolean
+
+    /**
+     * Whether glass can blur live content behind it (Android 12 and later, desktop). Where it can't, glass
+     * falls back to the softened wallpaper sample, which looks the same over the wallpaper itself.
+     */
+    val liveBlur: Boolean get() = true
 
     /** Plain-language notes on what needs extra privileges on this platform. */
     fun capabilityNotes(): List<Pair<String, String>>

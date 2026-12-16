@@ -1,5 +1,8 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.rememberLiveBackdrop
+import com.rovian.forma.design.liveBackdropSource
+import com.rovian.forma.design.LocalLiveBackdrop
 import androidx.compose.animation.ExitTransition
 
 import androidx.compose.animation.EnterTransition
@@ -189,10 +192,16 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
                     recovery -> RecoveryScreen(store, onRecovered)
                     !store.prefs.onboarded -> Onboarding(store, images)
                     else -> {
-                        // Overlays are opaque, so Home is never blurred or re-rendered behind them.
-                        HomeScreen(store, nav, images)
-                        Overlays(store, nav, images)
-                        nav.pull?.let { CentrePullLayer(store, nav, it) }
+                        // Home is recorded as it draws; what sits above it (panels, the Control Centre being pulled
+                        // down) blurs that recording live, so glass shows what is really behind it. Home itself never
+                        // reads it, so nothing draws Home into itself.
+                        val live = rememberLiveBackdrop()
+                        val canBlur = store.platform.liveBlur && !fx.solid && !fx.reduceTransparency
+                        Box(Modifier.fillMaxSize().liveBackdropSource(live)) { HomeScreen(store, nav, images) }
+                        CompositionLocalProvider(LocalLiveBackdrop provides live.takeIf { canBlur }) {
+                            Overlays(store, nav, images)
+                            nav.pull?.let { CentrePullLayer(store, nav, it) }
+                        }
                     }
                 }
             }

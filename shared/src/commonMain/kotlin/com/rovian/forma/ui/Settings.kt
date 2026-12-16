@@ -151,13 +151,15 @@ private fun LazyListScope.mainPage(store: FormaStore, nav: FormaNav, query: Stri
 private fun LazyListScope.homePage(store: FormaStore, nav: FormaNav) {
     val prefs = store.prefs
     val layout = store.layout
+    item { SectionTitle("Icons") }
+    item { IconSizeChooser(store) }
     item { SectionTitle("Grid") }
     item {
         GroupCard {
             SliderRow("Columns", layout.columns.toFloat(), 3f..6f, "${layout.columns}") { store.setGrid(it.toInt().coerceIn(3, 6), layout.rows) }
             SliderRow("Rows", layout.rows.toFloat(), 4f..8f, "${layout.rows}") { store.setGrid(layout.columns, it.toInt().coerceIn(4, 8)) }
             SliderRow("Spacing", prefs.spacing, 0.4f..1.8f) { v -> store.updatePrefs { it.copy(spacing = v) } }
-            SliderRow("Icon size", prefs.iconSize, 0.75f..1.3f) { v -> store.updatePrefs { it.copy(iconSize = v) } }
+            SliderRow("Fine-tune icon size", prefs.iconSize, 0.75f..1.3f, "${(prefs.iconSize * 100).toInt()}%") { v -> store.updatePrefs { it.copy(iconSize = v) } }
             ToggleRow("App names", checked = prefs.showLabels) { v -> store.updatePrefs { it.copy(showLabels = v) } }
         }
     }

@@ -102,8 +102,9 @@ fun AppIcon(
 
 /**
  * Rovian Mono: the app's own symbol in ink. Light themes put it on a solid squircle tile; the symbol
- * comes from the Android themed-icon layer, else the foreground silhouette, else a quiet greyscale
- * of the flat icon. One tinted draw, so it is cheap to scroll.
+ * comes from the Android themed-icon layer, else a symbol cut from the icon, else the foreground when it is a
+ * symbol, else a quiet greyscale of the real icon. Artwork is never painted in one colour: that is what turned
+ * some icons into black blobs. One tinted draw, so it is cheap to scroll.
  */
 @Composable
 fun MonoIcon(layers: IconLayers?, size: Dp, badge: Int = 0, modifier: Modifier = Modifier) {
@@ -128,8 +129,16 @@ fun MonoIcon(layers: IconLayers?, size: Dp, badge: Int = 0, modifier: Modifier =
             when {
                 l.glyph != null -> layer(l.glyph, 1f, false, ink, glyphScale * 1.18f)
                 l.monochrome != null -> layer(l.monochrome, 1f, true, ink, glyphScale * 1.18f)
-                l.foreground != null -> layer(l.foreground, 1f, true, ink, glyphScale * 1.18f)
-                else -> layer(l.full, 0.92f, false, grayscale, glyphScale * 0.8f)
+                l.foreground != null && l.foregroundIsGlyph -> layer(l.foreground, 1f, true, ink, glyphScale * 1.18f)
+                else -> {
+                    // The real icon, quietly: greyscale, a touch lighter, inside its own rounded frame.
+                    val k = glyphScale * 0.86f
+                    val inner = this.size.minDimension * k
+                    val tl = Offset((this.size.width - inner) / 2f, (this.size.height - inner) / 2f)
+                    clipPath(Path().apply { addRoundRect(RoundRect(tl.x, tl.y, tl.x + inner, tl.y + inner, CornerRadius(inner * 0.27f))) }) {
+                        layer(l.full, if (p.dark) 0.88f else 0.82f, false, grayscale, k)
+                    }
+                }
             }
         }
         if (badge > 0) {
@@ -266,8 +275,12 @@ private fun dimMatrix(k: Float) = ColorFilter.colorMatrix(ColorMatrix(floatArray
 
 private fun DrawScope.drawDark(l: IconLayers, a: Float, glow: Color?) {
     drawRect(Brush.verticalGradient(listOf(Color(0xFF1C1F26), Color(0xFF07080B))), alpha = a)
+    val light = ColorFilter.tint(Color(0xFFF2F4F8))
     when {
-        l.monochrome != null -> layer(l.monochrome, a, true, ColorFilter.tint(Color(0xFFF2F4F8)))
+        l.monochrome != null -> layer(l.monochrome, a, true, light)
+        // A symbol (often black, made for a white tile) is drawn light, or it disappears into the dark tile.
+        l.foreground != null && l.foregroundIsGlyph -> layer(l.foreground, a, true, light)
+        l.glyph != null -> layer(l.glyph, a, false, light, 0.92f)
         l.foreground != null -> layer(l.foreground, a, true, dimMatrix(1.05f))
         else -> layer(l.full, a * 0.95f, false, dimMatrix(0.72f), scale = 0.78f)
     }
@@ -280,6 +293,9 @@ private fun DrawScope.drawTinted(l: IconLayers, a: Float, tint: Color, darkUi: B
     drawRect(tint.copy(alpha = 0.22f), alpha = a)
     when {
         l.monochrome != null -> layer(l.monochrome, a, true, ColorFilter.tint(tint))
+        // Symbols take the tint itself, so a black symbol stays visible on the dark tinted tile.
+        l.foreground != null && l.foregroundIsGlyph -> layer(l.foreground, a, true, ColorFilter.tint(tint))
+        l.glyph != null && darkUi -> layer(l.glyph, a, false, ColorFilter.tint(tint), 0.92f)
         l.foreground != null -> { layer(l.foreground, a, true, grayscale); layer(l.foreground, a * 0.85f, true, ColorFilter.tint(tint, BlendMode.Modulate)) }
         else -> layer(l.full, a, false, ColorFilter.tint(tint, BlendMode.Modulate), scale = 0.8f)
     }

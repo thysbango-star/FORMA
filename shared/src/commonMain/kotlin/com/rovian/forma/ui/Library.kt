@@ -192,7 +192,7 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
                                 store.suggestions(cols).takeIf { it.isNotEmpty() }?.let { add("Suggested for now" to it) }
                             }
                         } else emptyList()
-                        AppGrid(store, nav, appsFor(pg), cols, letters = pg == DrawerPage.All, top = top, onLong = { actions = it })
+                        AppGrid(store, nav, appsFor(pg), cols, top = top, onLong = { actions = it })
                     }
                 }
             }
@@ -265,62 +265,39 @@ private fun CategoryBar(pages: List<DrawerPage>, current: Int, onSelect: (Int) -
     }
 }
 
-/** A page of apps. On the All page apps are grouped by letter with a letter index at the side. */
+/** A page of apps: optional sections at the top (Pinned, Suggested for now), then the apps in one calm grid. */
 @Composable
 private fun AppGrid(
     store: FormaStore,
     nav: FormaNav,
     apps: List<AppInfo>,
     cols: Int,
-    letters: Boolean = false,
     top: List<Pair<String, List<AppInfo>>> = emptyList(),
     onLong: (AppInfo) -> Unit,
     empty: @Composable () -> Unit = {},
 ) {
-    val p = LocalPalette.current
     val grid = rememberLazyGridState()
-    val scope = rememberCoroutineScope()
-    val entries: List<GridEntry> = remember(apps, letters, top) {
+    val entries: List<GridEntry> = remember(apps, top) {
         buildList {
             top.forEach { (title, list) -> add(GridEntry.Header(title)); list.forEach { add(GridEntry.App(it, title)) } }
-            // One continuous grid (no half-empty rows under each letter); the index at the side still jumps by letter.
-            if (top.isNotEmpty() && apps.isNotEmpty()) add(GridEntry.Header(if (letters) "A to Z" else "Apps"))
-            apps.forEach { add(GridEntry.App(it, if (letters) "az" else "")) }
+            if (top.isNotEmpty() && apps.isNotEmpty()) add(GridEntry.Header("All apps"))
+            apps.forEach { add(GridEntry.App(it, "")) }
         }
     }
-    Row(Modifier.fillMaxSize()) {
-        LazyVerticalGrid(
-            GridCells.Fixed(cols), state = grid, modifier = Modifier.weight(1f).fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = Space.s3, vertical = Space.s2),
-            verticalArrangement = Arrangement.spacedBy(Space.s4),
-        ) {
-            if (apps.isEmpty() && top.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { empty() }
-            entries.forEach { e ->
-                when (e) {
-                    is GridEntry.Header -> item(key = "h-" + e.text, span = { GridItemSpan(maxLineSpan) }) { SectionTitle(e.text) }
-                    is GridEntry.App -> item(key = "a-" + e.group + e.app.key) {
-                        LabeledIcon(e.app, store.appearanceFor(e.app.key), 54.dp, true, 0,
-                            modifier = Modifier.fillMaxWidth().pressable(onLongClick = { onLong(e.app) }) { store.launch(e.app); nav.back() })
-                    }
-                }
-            }
-        }
-        if (letters && apps.size > 12) {
-            // First grid position of each letter, in the order the apps appear.
-            val firstOf = LinkedHashMap<String, Int>()
-            entries.forEachIndexed { idx, e -> if (e is GridEntry.App && e.group == "az") firstOf.getOrPut(letterOf(e.app.label)) { idx } }
-            Column(Modifier.padding(end = 2.dp).align(Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
-                firstOf.forEach { (l, idx) ->
-                    Box(Modifier.size(width = 24.dp, height = 18.dp).pressable(scaleDown = 0.8f) { scope.launch { grid.animateScrollToItem(idx) } }, contentAlignment = Alignment.Center) {
-                        T(l, TypeScale.label, p.inkMuted)
-                    }
+    LazyVerticalGrid(
+        GridCells.Fixed(cols), state = grid, modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = Space.s3, vertical = Space.s2),
+        verticalArrangement = Arrangement.spacedBy(Space.s4),
+    ) {
+        if (apps.isEmpty() && top.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { empty() }
+        entries.forEach { e ->
+            when (e) {
+                is GridEntry.Header -> item(key = "h-" + e.text, span = { GridItemSpan(maxLineSpan) }) { SectionTitle(e.text) }
+                is GridEntry.App -> item(key = "a-" + e.group + e.app.key) {
+                    LabeledIcon(e.app, store.appearanceFor(e.app.key), 54.dp, true, 0,
+                        modifier = Modifier.fillMaxWidth().pressable(onLongClick = { onLong(e.app) }) { store.launch(e.app); nav.back() })
                 }
             }
         }
     }
-}
-
-private fun letterOf(label: String): String {
-    val c = label.trim().firstOrNull()?.uppercaseChar() ?: '#'
-    return if (c.isLetter()) c.toString() else "#"
 }

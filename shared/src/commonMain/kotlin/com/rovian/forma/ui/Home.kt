@@ -297,6 +297,10 @@ private fun PageGrid(
     ) {
         val cw = maxWidth / cols
         val ch = maxHeight / rows
+        // Icons never outgrow their cell: with names they leave room for one line under them, and Large icons
+        // (no names) may fill most of the cell. Big sizes on a dense grid shrink to fit instead of overlapping.
+        val labels = store.prefs.showLabels
+        val iconSize = minOf(iconSize, if (labels) minOf(cw * 0.8f, ch - 24.dp) else minOf(cw, ch) * 0.86f).coerceAtLeast(24.dp)
         if (edit) {
             for (x in 0 until cols) for (y in 0 until rows) {
                 Box(Modifier.offset(cw * x, ch * y).size(cw, ch).padding(6.dp)
