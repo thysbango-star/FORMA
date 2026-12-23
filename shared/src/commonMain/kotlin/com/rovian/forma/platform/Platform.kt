@@ -44,7 +44,15 @@ class IconLayers(
      * detail survives being painted in one colour instead of becoming a solid shape.
      */
     val foregroundGlyph: ImageBitmap? = null,
-)
+    /** Average brightness (0 to 1) of the foreground's opaque pixels, so Dark can lift a dark symbol. */
+    val foregroundLuma: Float = 0.5f,
+) {
+    /**
+     * A flat icon (no adaptive layers) rebuilt edge to edge: its plate cropped and scaled to fill the tile, the
+     * corners filled with the plate's own edge colour. Null when the icon is a free symbol with no plate. Made once.
+     */
+    val fullBleed: ImageBitmap? by lazy { if (background == null) com.rovian.forma.ui.makeFullBleed(full) else null }
+}
 
 /**
  * Everything Forma needs from the operating system. Each implementation does only what its

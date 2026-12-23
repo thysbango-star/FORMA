@@ -131,7 +131,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     private val components = HashMap<String, Pair<ComponentName, UserHandle>>()
     private val iconCache = object : LruCache<String, IconLayers>(64 * 1024 * 1024) {
         override fun sizeOf(key: String, value: IconLayers): Int =
-            listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph, value.foregroundGlyph).sumOf { it.width * it.height * 4 }
+            listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph, value.foregroundGlyph, value.fullBleed).sumOf { it.width * it.height * 4 }
     }
 
     init {
@@ -235,11 +235,12 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                 val fgGlyph = fg?.takeIf { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.62f }
                     ?.let { knockout(it.asAndroidBitmap())?.asImageBitmap() ?: it }
                 IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg),
-                    glyph = glyph, foregroundGlyph = fgGlyph)
+                    glyph = glyph, foregroundGlyph = fgGlyph, foregroundLuma = fg?.let { luma(it.asAndroidBitmap()) } ?: 0.5f)
             } else {
                 val full = render(badged, 160)
                 IconLayers(full = full, dominant = dominant(full), glyph = extractGlyph(render(d, 128).asAndroidBitmap()))
             }
+            layers.fullBleed   // rebuild flat icons edge to edge here, off the main thread, not on first draw
             iconCache.put(app.key, layers); layers
         } catch (_: Throwable) { null }
     }
@@ -270,6 +271,16 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
      * is cut out of the larger one, with a soft edge. Returns null when the symbol is one tone: its silhouette is
      * already right.
      */
+    /** Average brightness (0 to 1) of a layer's opaque pixels. */
+    private fun luma(src: Bitmap): Float {
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h)
+        try { src.getPixels(px, 0, w, 0, 0, w, h) } catch (_: Throwable) { return 0.5f }
+        var sum = 0L; var n = 0
+        for (c in px) if ((c ushr 24) > 160) { sum += (((c shr 16) and 0xFF) * 54 + ((c shr 8) and 0xFF) * 183 + (c and 0xFF) * 19) shr 8; n++ }
+        return if (n == 0) 0.5f else sum / (n * 255f)
+    }
+
     private fun knockout(src: Bitmap): Bitmap? {
         val b = if (src.config == Bitmap.Config.ARGB_8888) src else src.copy(Bitmap.Config.ARGB_8888, false)
         val w = b.width; val h = b.height

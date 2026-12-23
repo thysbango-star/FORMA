@@ -209,7 +209,7 @@ fun Modifier.glass(
         }
 }
 
-private fun DrawScope.drawBackdropSlice(img: ImageBitmap, rootSize: IntSize, origin: Offset, filter: ColorFilter) {
+internal fun DrawScope.drawBackdropSlice(img: ImageBitmap, rootSize: IntSize, origin: Offset, filter: ColorFilter) {
     val rw = rootSize.width.toFloat().coerceAtLeast(1f)
     val rh = rootSize.height.toFloat().coerceAtLeast(1f)
     val s = max(rw / img.width, rh / img.height)

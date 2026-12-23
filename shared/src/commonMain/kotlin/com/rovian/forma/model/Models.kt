@@ -27,6 +27,19 @@ enum class IconAppearance(val label: String, val blurb: String) {
     TINTED("Tinted", "One accent colour across every icon."),
     GLASS("Glass", "Translucent glass with depth and soft reflections."),
     SPATIAL("Spatial", "Layered glass objects with light and perspective."),
+    LIQUID("Liquid Glass", "Every logo as a glossy glass tile that fills the whole icon: Default, Dark, Clear or Tinted."),
+}
+
+/** The four Liquid Glass looks, as on iOS. */
+@Serializable
+enum class LiquidLook(val label: String) {
+    DEFAULT("Default"), DARK("Dark"), CLEAR("Clear"), TINTED("Tinted"),
+}
+
+/** Light or dark Clear and Tinted icons; Match theme follows the current theme. */
+@Serializable
+enum class LiquidTone(val label: String) {
+    AUTO("Match theme"), LIGHT("Light"), DARK("Dark"),
 }
 
 @Serializable
@@ -205,6 +218,8 @@ data class Prefs(
     val iconDepth: Float = 0.6f,
     val iconReflection: Float = 0.6f,
     val iconTint: Long? = null,
+    val liquidLook: LiquidLook = LiquidLook.DEFAULT,
+    val liquidTone: LiquidTone = LiquidTone.AUTO,
     val showLabels: Boolean = false,
     val spacing: Float = 1f,
     val renderProfile: RenderProfile = RenderProfile.BALANCED,

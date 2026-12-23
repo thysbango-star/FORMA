@@ -143,7 +143,15 @@ fun FormaTheme(store: FormaStore, content: @Composable () -> Unit) {
     val target = remember(active, glassLevel) { active.palette().let { if (glassLevel == 0f) it else it.copy(glass = it.glass.shifted(glassLevel)) } }
     val p = animatedPalette(target)
     val fx = effectsFor(store.prefs, store.platform.systemReducedMotion())
-    val iconStyle = IconStyle(store.prefs.iconDepth, store.prefs.iconReflection, store.prefs.iconTint?.let { Color(it.toInt()) })
+    val iconStyle = IconStyle(
+        store.prefs.iconDepth, store.prefs.iconReflection, store.prefs.iconTint?.let { Color(it.toInt()) },
+        liquidLook = store.prefs.liquidLook,
+        liquidDark = when (store.prefs.liquidTone) {
+            com.rovian.forma.model.LiquidTone.AUTO -> p.dark
+            com.rovian.forma.model.LiquidTone.LIGHT -> false
+            com.rovian.forma.model.LiquidTone.DARK -> true
+        },
+    )
     val scheme = if (p.dark) darkColorScheme(primary = p.accent, onPrimary = p.accentInk, background = p.surface, surface = p.surface, onSurface = p.ink, onBackground = p.ink)
     else lightColorScheme(primary = p.accent, onPrimary = p.accentInk, background = p.surface, surface = p.surface, onSurface = p.ink, onBackground = p.ink)
     LaunchedEffect(target.dark) { store.platform.setLightSystemBars(!target.dark) }

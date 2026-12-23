@@ -61,7 +61,14 @@ import kotlin.math.sin
 val LocalTilt = compositionLocalOf<State<Offset>?> { null }
 
 /** Global icon controls from the Icon Studio. */
-data class IconStyle(val depth: Float = 0.6f, val reflection: Float = 0.6f, val tint: Color? = null)
+data class IconStyle(
+    val depth: Float = 0.6f,
+    val reflection: Float = 0.6f,
+    val tint: Color? = null,
+    val liquidLook: com.rovian.forma.model.LiquidLook = com.rovian.forma.model.LiquidLook.DEFAULT,
+    /** Clear and Tinted Liquid Glass in their dark version. */
+    val liquidDark: Boolean = false,
+)
 val LocalIconStyle = compositionLocalOf { IconStyle() }
 
 private data class MaterialTargets(val glass: Float, val spatial: Float, val dark: Float, val tint: Float)
@@ -72,6 +79,7 @@ private fun targets(a: IconAppearance) = when (a) {
     IconAppearance.TINTED -> MaterialTargets(0f, 0f, 0f, 1f)
     IconAppearance.GLASS -> MaterialTargets(1f, 0f, 0f, 0f)
     IconAppearance.SPATIAL -> MaterialTargets(1f, 1f, 0f, 0f)
+    IconAppearance.LIQUID -> MaterialTargets(0f, 0f, 0f, 0f)   // drawn by LiquidIcon
 }
 
 /**
@@ -96,8 +104,17 @@ fun AppIcon(
     val layers by androidx.compose.runtime.produceState(platform.cachedIcon(app), app.key) {
         if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { platform.icon(app) }
     }
-    if (appearance == IconAppearance.MONO) MonoIcon(layers, size, badge, described)
-    else IconArt(layers, app.label, appearance, size, index, badge, described)
+    when (appearance) {
+        IconAppearance.MONO -> MonoIcon(layers, size, badge, described)
+        IconAppearance.LIQUID -> {
+            val style = LocalIconStyle.current
+            Box(described.size(size)) {
+                LiquidIcon(layers, app.label, style.liquidLook, style.liquidDark, size, index)
+                if (badge > 0) Badge(badge, Modifier.align(Alignment.TopEnd))
+            }
+        }
+        else -> IconArt(layers, app.label, appearance, size, index, badge, described)
+    }
 }
 
 /**
@@ -212,13 +229,18 @@ fun IconArt(
                     cornerRadius = CornerRadius(r, r), style = Stroke(width = 1.4f.dp.toPx()))
             }
         }
-        if (badge > 0) {
-            Box(
-                Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = (-4).dp).size(if (badge > 9) 22.dp else 18.dp)
-                    .clip(CircleShape).background(p.accent), contentAlignment = Alignment.Center,
-            ) { T(if (badge > 99) "99" else badge.toString(), TypeScale.label, p.accentInk) }
-        }
+        if (badge > 0) Badge(badge, Modifier.align(Alignment.TopEnd))
     }
+}
+
+/** The notification count on an icon's corner. */
+@Composable
+private fun Badge(badge: Int, modifier: Modifier) {
+    val p = LocalPalette.current
+    Box(
+        modifier.offset(x = 4.dp, y = (-4).dp).size(if (badge > 9) 22.dp else 18.dp).clip(CircleShape).background(p.accent),
+        contentAlignment = Alignment.Center,
+    ) { T(if (badge > 99) "99" else badge.toString(), TypeScale.label, p.accentInk) }
 }
 
 @Composable
