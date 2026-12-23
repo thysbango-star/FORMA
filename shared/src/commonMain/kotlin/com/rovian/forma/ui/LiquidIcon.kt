@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.rovian.forma.design.LiquidGlassTokens as G
 import com.rovian.forma.design.LocalBackdropSample
 import com.rovian.forma.design.LocalPalette
 import com.rovian.forma.design.Motion
@@ -131,8 +132,8 @@ private fun DrawScope.drawDefault(l: IconLayers, depth: Float) {
 }
 
 private fun DrawScope.drawDarkGlass(l: IconLayers, depth: Float) {
-    drawRect(Brush.verticalGradient(listOf(Color(0xFF2A2D35), Color(0xFF111217), Color(0xFF07080A))))
-    val light = ColorFilter.tint(Color(0xFFF2F4F8))
+    drawRect(Brush.verticalGradient(listOf(G.darkTop, G.darkMid, G.darkBottom)))
+    val light = ColorFilter.tint(G.lightSymbol)
     val fg = l.foreground
     when {
         // The symbol keeps its colours on black glass, unless it is itself dark: then it is drawn light.
@@ -149,9 +150,9 @@ private fun DrawScope.drawDarkGlass(l: IconLayers, depth: Float) {
 
 private fun DrawScope.drawClear(l: IconLayers, darkTone: Boolean, backdrop: (() -> Unit)?, depth: Float) {
     backdrop?.invoke()
-    if (darkTone) drawRect(Brush.verticalGradient(listOf(Color(0xFF4A4E57).copy(alpha = 0.78f), Color(0xFF1C1E23).copy(alpha = 0.86f))))
-    else drawRect(Brush.verticalGradient(listOf(Color(0xFFE4E6EA).copy(alpha = 0.70f), Color(0xFFB4B8C0).copy(alpha = 0.80f))))
-    glassSymbol(l, if (darkTone) Color(0xFFE9EBEF) else Color.White, depth)
+    if (darkTone) drawRect(Brush.verticalGradient(listOf(G.clearDarkTop.copy(alpha = 0.78f), G.clearDarkBottom.copy(alpha = 0.86f))))
+    else drawRect(Brush.verticalGradient(listOf(G.clearLightTop.copy(alpha = 0.70f), G.clearLightBottom.copy(alpha = 0.80f))))
+    glassSymbol(l, if (darkTone) G.clearDarkSymbol else Color.White, depth)
 }
 
 private fun DrawScope.drawTintedGlass(l: IconLayers, darkTone: Boolean, tint: Color, backdrop: (() -> Unit)?, depth: Float) {
