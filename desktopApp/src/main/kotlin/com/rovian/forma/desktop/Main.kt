@@ -131,6 +131,20 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
     store.applyTheme("warm-white")
     nav.editMode = true; shot("21-edit-mode")
     nav.editMode = false
+    // Tablet: the same Forma in a tablet-sized window (1180 by 820, landscape), with a tablet's 6 by 5 grid.
+    javax.swing.SwingUtilities.invokeAndWait { window.setSize(1180, 820) }
+    store.setGrid(6, 5)
+    nav.home(); shot("t-01-home", 3600)
+    nav.push(Route.Settings()); shot("t-02-settings")
+    nav.replace(Route.Settings(SettingsPage.HOME)); shot("t-03-settings-home")
+    nav.replace(Route.Centre(CentreTab.UNIFIED)); shot("t-04-control-centre")
+    nav.replace(Route.Library); shot("t-05-app-library")
+    nav.replace(Route.Themes); shot("t-06-themes")
+    nav.replace(Route.IconStudio); shot("t-07-icon-studio")
+    nav.home()
+    // Back to the phone-sized window and grid for the theme passes.
+    javax.swing.SwingUtilities.invokeAndWait { window.setSize(412, 880) }
+    store.resetLayout()
     // Every built-in theme, Home and Control Centre, for design reviews (Spatial Glass audit).
     com.rovian.forma.design.BuiltInThemes.all.forEachIndexed { i, t ->
         store.applyTheme(t.id); nav.home(); shot("theme-${(i + 1).toString().padStart(2, '0')}-${t.id}-home", 3200)
@@ -148,15 +162,4 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
     }
     store.setLook(com.rovian.forma.model.Look.NATIVE)
     store.applyTheme("warm-white")
-    // Tablet: the same Forma in a tablet-sized window (1180 by 820, landscape), with a tablet's 6 by 5 grid.
-    javax.swing.SwingUtilities.invokeAndWait { window.setSize(1180, 820) }
-    store.setGrid(6, 5)
-    nav.home(); shot("t-01-home", 3600)
-    nav.push(Route.Settings()); shot("t-02-settings")
-    nav.replace(Route.Settings(SettingsPage.HOME)); shot("t-03-settings-home")
-    nav.replace(Route.Centre(CentreTab.UNIFIED)); shot("t-04-control-centre")
-    nav.replace(Route.Library); shot("t-05-app-library")
-    nav.replace(Route.Themes); shot("t-06-themes")
-    nav.replace(Route.IconStudio); shot("t-07-icon-studio")
-    nav.home()
 }
