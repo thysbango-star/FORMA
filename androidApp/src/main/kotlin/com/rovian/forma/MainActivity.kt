@@ -137,6 +137,16 @@ class MainActivity : ComponentActivity(), ActivityHost {
             "motion" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.MOTION)) }
             "apps" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.APPS)) }
         }
+        // CI only: a theme and an icon look, so the emulator can photograph Home in each (LOOK:TONE, or "off").
+        intent.getStringExtra("forma_theme")?.let { app.store.applyTheme(it) }
+        intent.getStringExtra("forma_liquid")?.let { v ->
+            if (v == "off") app.store.updatePrefs { it.copy(iconAppearance = com.rovian.forma.model.Prefs().iconAppearance) }
+            else runCatching {
+                val (look, tone) = v.split(":")
+                app.store.updatePrefs { it.copy(iconAppearance = com.rovian.forma.model.IconAppearance.LIQUID,
+                    liquidLook = com.rovian.forma.model.LiquidLook.valueOf(look), liquidTone = com.rovian.forma.model.LiquidTone.valueOf(tone)) }
+            }
+        }
         // CI only: download and check Soreno from its GitHub release (without installing), to test that path for real.
         if (intent.getBooleanExtra("forma_fetch_soreno", false)) app.store.getSoreno(install = false)
         when {

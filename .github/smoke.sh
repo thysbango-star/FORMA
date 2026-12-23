@@ -35,6 +35,20 @@ for i in 1 2 3; do
 done
 adb shell input keyevent KEYCODE_BACK
 sleep 2
+# Home in the Liquid Glass looks, then in Graphite (dark), then back to how it was.
+for v in DEFAULT:AUTO CLEAR:LIGHT TINTED:DARK DARK:AUTO; do
+  adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home --es forma_liquid $v
+  sleep 6
+  adb exec-out screencap -p > "$OUT/07-liquid-${v%%:*}-${v##*:}.png"
+done
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home --es forma_theme graphite --es forma_liquid DEFAULT:AUTO
+sleep 6
+adb exec-out screencap -p > $OUT/08-graphite-liquid.png
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route centre
+sleep 5
+adb exec-out screencap -p > $OUT/08-graphite-centre.png
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home --es forma_theme warm-white --es forma_liquid off
+sleep 4
 # The phone's own wallpaper should now match Rovian's: check the lock screen and Android's record.
 adb shell dumpsys wallpaper > $OUT/wallpaper.txt 2>&1 || true
 adb shell input keyevent KEYCODE_SLEEP
