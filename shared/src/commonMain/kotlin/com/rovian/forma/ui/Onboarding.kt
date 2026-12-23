@@ -72,7 +72,13 @@ import kotlinx.coroutines.delay
 @Composable
 fun Onboarding(store: FormaStore, images: WallpaperImages) {
     var step by remember { mutableStateOf(0) }
-    val steps = 6
+    // Soreno, Rovian's app store, comes with Forma: on a phone that can install apps, setup offers it before the end.
+    val pages = remember(store.platform.canInstallApps) {
+        buildList { add(0); add(1); add(2); add(3); add(4); if (store.platform.canInstallApps) add(SORENO_PAGE); add(5) }
+    }
+    val steps = pages.size
+    // On Wi-Fi, Soreno downloads quietly while you choose a look, so it's ready when you reach it.
+    LaunchedEffect(Unit) { store.prefetchSoreno() }
     val p = LocalPalette.current
     Box(Modifier.fillMaxSize()) {
         Wallpaper(store, images, p, LocalEffects.current)
@@ -84,12 +90,13 @@ fun Onboarding(store: FormaStore, images: WallpaperImages) {
                 (fadeIn(tween(320)) + scaleIn(Motion.rise(), initialScale = 0.94f)) togetherWith fadeOut(tween(160))
             }, label = "onboarding") { s ->
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
-                    when (s) {
+                    when (pages.getOrElse(s) { 5 }) {
                         0 -> Hello()
                         1 -> ChooseTheme(store)
                         2 -> ChooseIcons(store)
                         3 -> ChooseNavigation(store)
                         4 -> ChooseProfile(store)
+                        SORENO_PAGE -> SorenoStep(store)
                         else -> MakeDefault(store)
                     }
                 }
@@ -107,6 +114,8 @@ fun Onboarding(store: FormaStore, images: WallpaperImages) {
         }
     }
 }
+
+private const val SORENO_PAGE = 50
 
 @Composable
 private fun Hello() {

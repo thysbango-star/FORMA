@@ -167,8 +167,39 @@ interface FormaPlatform {
     /** A tablet (smallest screen side 600 dp or more), or a computer: more room, so wider layouts. */
     val tablet: Boolean get() = false
 
+    /** Whether this device can install apps that Forma downloads (Android). */
+    val canInstallApps: Boolean get() = false
+
+    /** Whether the current network is Wi-Fi or another unmetered one, so a large download costs no data. */
+    val unmeteredNetwork: Boolean get() = false
+
+    /**
+     * Downloads the newest release of [app] from GitHub (pre-releases included) and checks it: the SHA-256 GitHub
+     * published for the file, and that it's the app it says it is. Reports each step; true once it's ready to install.
+     */
+    suspend fun downloadApp(app: GitHubApp, report: (GetState) -> Unit): Boolean {
+        report(GetState(GetStep.FAILED, error = "Installing apps isn't available here.")); return false
+    }
+
+    /** Installs the file [downloadApp] fetched. Asks for Android's "install unknown apps" permission first if needed. */
+    suspend fun installApp(app: GitHubApp, report: (GetState) -> Unit) {
+        report(GetState(GetStep.FAILED, error = "Installing apps isn't available here."))
+    }
+
     /** Plain-language notes on what needs extra privileges on this platform. */
     fun capabilityNotes(): List<Pair<String, String>>
 }
 
 val LocalPlatform = compositionLocalOf<FormaPlatform> { error("No platform") }
+
+
+/** An app Forma can fetch from its GitHub releases and install. Soreno, Rovian's app store, comes with Forma this way. */
+data class GitHubApp(val name: String, val repo: String, val asset: String, val packageName: String)
+
+enum class GetStep { IDLE, LOOKING, DOWNLOADING, READY, ALLOW, INSTALLING, DONE, FAILED }
+
+/** Where getting an app has reached. [done] and [total] are bytes while downloading. */
+data class GetState(val step: GetStep = GetStep.IDLE, val done: Long = 0, val total: Long = 0, val error: String? = null) {
+    val fraction: Float get() = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
+    val busy: Boolean get() = step == GetStep.LOOKING || step == GetStep.DOWNLOADING || step == GetStep.ALLOW || step == GetStep.INSTALLING
+}

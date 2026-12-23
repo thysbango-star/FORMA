@@ -194,7 +194,7 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
                                 store.suggestions(cols).takeIf { it.isNotEmpty() }?.let { add("Suggested for now" to it) }
                             }
                         } else emptyList()
-                        AppGrid(store, nav, appsFor(pg), cols, top = top, onLong = { actions = it })
+                        AppGrid(store, nav, appsFor(pg), cols, top = top, offerSoreno = pg == DrawerPage.All, onLong = { actions = it })
                     }
                 }
             }
@@ -275,6 +275,7 @@ private fun AppGrid(
     apps: List<AppInfo>,
     cols: Int,
     top: List<Pair<String, List<AppInfo>>> = emptyList(),
+    offerSoreno: Boolean = false,
     onLong: (AppInfo) -> Unit,
     empty: @Composable () -> Unit = {},
 ) {
@@ -293,6 +294,8 @@ private fun AppGrid(
         contentPadding = PaddingValues(horizontal = Space.s3, vertical = Space.s2),
         verticalArrangement = Arrangement.spacedBy(Space.s4),
     ) {
+        // Soreno comes with Forma: until it's on the phone, All apps opens with it.
+        if (offerSoreno) item(key = "soreno", span = { GridItemSpan(maxLineSpan) }) { SorenoOffer(store, Modifier.padding(horizontal = Space.s1)) }
         if (apps.isEmpty() && top.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { empty() }
         entries.forEach { e ->
             when (e) {

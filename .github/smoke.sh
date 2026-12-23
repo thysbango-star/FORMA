@@ -17,6 +17,14 @@ for r in glance centre library search write themes icons settings wallpaper moti
   sleep 6
   adb exec-out screencap -p > $OUT/02-$r.png
 done
+# Soreno comes with Forma: Settings › Apps offers it; fetch and check the real release (no install), then look again.
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route apps
+sleep 4
+adb exec-out screencap -p > $OUT/05-soreno-offer.png
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route apps --ez forma_fetch_soreno true
+sleep 45
+adb exec-out screencap -p > $OUT/06-soreno-fetched.png
+adb shell su 0 ls -l /data/data/com.rovian.forma/cache/apps/ > $OUT/soreno-cache.txt 2>&1 || true
 # The app drawer: swipe sideways from "All apps" to the next categories.
 adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route library
 sleep 4

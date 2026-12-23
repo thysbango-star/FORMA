@@ -80,6 +80,8 @@ import com.rovian.forma.model.MediaState
 import com.rovian.forma.model.PermissionKind
 import com.rovian.forma.model.PlatformKind
 import com.rovian.forma.model.SystemTarget
+import com.rovian.forma.platform.GitHubApp
+import com.rovian.forma.platform.GetState
 import com.rovian.forma.platform.FormaPlatform
 import com.rovian.forma.platform.IconLayers
 import kotlinx.coroutines.CoroutineScope
@@ -1015,6 +1017,21 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     override val liveBlur: Boolean get() = Build.VERSION.SDK_INT >= 31
 
     override val tablet: Boolean get() = ctx.resources.configuration.smallestScreenWidthDp >= 600
+
+    // ---------------------------------------------------------------- apps from GitHub (Soreno comes with Forma)
+
+    override val canInstallApps: Boolean get() = true
+
+    override val unmeteredNetwork: Boolean get() = runCatching {
+        val cm = ctx.getSystemService(android.net.ConnectivityManager::class.java)
+        cm.activeNetwork != null && !cm.isActiveNetworkMetered
+    }.getOrDefault(false)
+
+    override suspend fun downloadApp(app: GitHubApp, report: (GetState) -> Unit): Boolean =
+        GitHubInstaller.download(ctx, app, report)
+
+    override suspend fun installApp(app: GitHubApp, report: (GetState) -> Unit) =
+        GitHubInstaller.install(ctx, app, report)
 
     override fun systemReducedMotion(): Boolean =
         Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f

@@ -21,6 +21,10 @@ Motion design: [Rovian Intelligence — Spatial Glass Motion (Jitter)](https://j
 1. Open the APK link on the phone and download it.
 2. Allow your browser (or My Files) to install unknown apps when Android asks.
 3. Open **Rovian**. The setup explains what making it your Home screen means before Android asks.
+   Near the end it offers **Soreno**, Rovian's app store, which comes with Forma: tap **Get** and Forma downloads
+   the newest Soreno from GitHub, checks it against the SHA-256 GitHub published, and Android asks you to confirm
+   the install. (On Wi-Fi it starts downloading while you set up; never on mobile data.) Missed it? It's at the top
+   of All apps and in **Settings › Apps**.
 4. To go back at any time: **Rovian Settings › Experience Manager › Switch to Samsung One UI**.
    One UI Home is never removed or modified.
 
@@ -89,6 +93,7 @@ whether it acts directly (no mark), opens Android's own panel (↗), or needs a 
 | Modify system settings | Brightness slider, auto-rotate tile |
 | Do Not Disturb access | DND tile |
 | Default Home app | Rovian as the Home screen (fully reversible) |
+| Install unknown apps | Installing Soreno, Rovian's app store, from its GitHub release (Android asks you to confirm each install) |
 
 ### Opens Android's own panel (Android doesn't let other apps toggle these)
 

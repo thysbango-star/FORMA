@@ -220,6 +220,8 @@ data class Prefs(
     val iconTint: Long? = null,
     val liquidLook: LiquidLook = LiquidLook.DEFAULT,
     val liquidTone: LiquidTone = LiquidTone.AUTO,
+    // Soreno, Rovian's app store: the App Library stops offering it after "Not now".
+    val sorenoLater: Boolean = false,
     val showLabels: Boolean = false,
     val spacing: Float = 1f,
     val renderProfile: RenderProfile = RenderProfile.BALANCED,

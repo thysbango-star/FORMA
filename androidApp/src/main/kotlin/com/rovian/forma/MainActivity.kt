@@ -135,7 +135,10 @@ class MainActivity : ComponentActivity(), ActivityHost {
             "glance" -> { app.nav.home(); app.nav.homePageRequest = 1 }
             "wallpaper" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.WallpaperStudio) }
             "motion" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.MOTION)) }
+            "apps" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.APPS)) }
         }
+        // CI only: download and check Soreno from its GitHub release (without installing), to test that path for real.
+        if (intent.getBooleanExtra("forma_fetch_soreno", false)) app.store.getSoreno(install = false)
         when {
             intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME) -> if (!fresh) app.nav.home()
             intent.action == Intent.ACTION_SEND && intent.type?.startsWith("image/") == true -> {

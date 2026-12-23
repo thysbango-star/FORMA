@@ -47,6 +47,7 @@ val settingsIndex: List<SettingEntry> = listOf(
     SettingEntry("Default Home app", "Apps", listOf("launcher", "home app", "one ui", "samsung", "default home", "switch launcher"), system = SystemTarget.HOME_APP),
     SettingEntry("Switch to Samsung One UI", "Rovian › Experience Manager", listOf("one ui", "samsung", "switch", "go back", "original launcher", "experience"), route = Route.Settings(SettingsPage.EXPERIENCE)),
     SettingEntry("Hidden apps", "Rovian › Apps", listOf("hidden", "hide apps", "hidden apps"), route = Route.Settings(SettingsPage.APPS)),
+    SettingEntry("Soreno, Rovian's app store", "Rovian › Apps", listOf("soreno", "app store", "store", "get apps", "rovian apps", "install apps"), route = Route.Settings(SettingsPage.APPS)),
     SettingEntry("Privacy", "Privacy", listOf("privacy", "permission manager", "camera access", "microphone access", "tracking"), system = SystemTarget.PRIVACY),
     SettingEntry("Rovian permissions", "Rovian › Privacy", listOf("permissions", "access", "allow", "calendar", "contacts", "notification access"), route = Route.Settings(SettingsPage.PRIVACY)),
     SettingEntry("Security and lock screen", "Security", listOf("security", "fingerprint", "face", "pin", "password", "lock", "biometrics", "screen lock"), system = SystemTarget.SECURITY),

@@ -328,6 +328,12 @@ private fun LazyListScope.centrePage(store: FormaStore) {
 
 private fun LazyListScope.appsPage(store: FormaStore) {
     val prefs = store.prefs
+    // Soreno, Rovian's app store, comes with Forma: get it (or open it) from here any time.
+    if (store.platform.canInstallApps) {
+        item { SectionTitle("App store") }
+        item { SorenoCard(store) }
+        item { SectionTitle("Suggestions") }
+    }
     item {
         GroupCard {
             ToggleRow("App suggestions", "Worked out on this device from when you use apps. Never uploaded.", prefs.suggestions) { v -> store.updatePrefs { it.copy(suggestions = v) } }

@@ -123,14 +123,18 @@ jobs:
           if grep -q FAIL tour/contrast.txt; then echo "A glass material is below its contrast floor"; exit 1; fi
 
   android-smoke:
-    name: Android emulator smoke test (API ${{ matrix.api }})
+    name: Android emulator smoke test (API ${{ matrix.api }}, ${{ matrix.profile }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        # Android 14, and Android 8.0: the oldest version Forma supports.
+        # Android 14, Android 8.0 (the oldest version Forma supports), and a tablet on Android 14.
         api: [ 34, 26 ]
+        profile: [ pixel_6 ]
+        include:
+          - api: 34
+            profile: pixel_tablet
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -153,12 +157,12 @@ jobs:
           api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: ${{ matrix.profile }}
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/smoke.sh
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.api == 34
+        if: always() && matrix.api == 34 && matrix.profile == 'pixel_6'
         with:
           name: Rovian-Android-preview
           path: Rovian-Android-preview.zip
@@ -167,7 +171,7 @@ jobs:
         # android-preview for Android 14, android-preview-26 for Android 8.0.
         if: always()
         env:
-          BRANCH: ${{ matrix.api == 34 && 'android-preview' || format('android-preview-{0}', matrix.api) }}
+          BRANCH: ${{ matrix.profile == 'pixel_tablet' && 'android-preview-tablet' || (matrix.api == 34 && 'android-preview' || format('android-preview-{0}', matrix.api)) }}
         run: |
           test -d android-preview || exit 0
           mkdir -p /tmp/apreview && cp -r android-preview/. /tmp/apreview/ && cd /tmp/apreview

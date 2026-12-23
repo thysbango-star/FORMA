@@ -407,6 +407,37 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
 
     fun deleteProfile(id: String) { profiles = profiles.filterNot { it.id == id }; persist() }
 
+    // ------------------------------------------------------------------ Soreno comes with Forma
+
+    /** Soreno, Rovian's app store. Forma fetches its newest release from GitHub and Android installs it. */
+    val soreno = com.rovian.forma.platform.GitHubApp("Soreno", "thysbango-star/Soreno", "Soreno.apk", "com.rovian.soreno")
+    var sorenoGet by mutableStateOf(com.rovian.forma.platform.GetState())
+        private set
+    private var sorenoJob: Job? = null
+    private var sorenoInstallWanted = false
+
+    fun sorenoInstalled(apps: List<AppInfo>): Boolean = apps.any { it.packageName == soreno.packageName }
+
+    /**
+     * Gets Soreno: downloads it (if it isn't already downloaded and checked), then, when [install], asks Android to
+     * install it. A download already running carries on into the install.
+     */
+    fun getSoreno(install: Boolean = true) {
+        if (!platform.canInstallApps || sorenoInstalled(platform.apps.value)) return
+        if (install) sorenoInstallWanted = true
+        if (sorenoJob?.isActive == true) return
+        sorenoJob = scope.launch {
+            val ready = platform.downloadApp(soreno) { sorenoGet = it }
+            if (ready && sorenoInstallWanted) {
+                sorenoInstallWanted = false
+                platform.installApp(soreno) { sorenoGet = it }
+            }
+        }
+    }
+
+    /** On Wi-Fi, downloads Soreno quietly so it's ready by the time you reach it in setup. Never on mobile data. */
+    fun prefetchSoreno() { if (platform.unmeteredNetwork && sorenoGet.step == com.rovian.forma.platform.GetStep.IDLE) getSoreno(install = false) }
+
     fun createPresetProfiles() {
         if (profiles.isNotEmpty()) return
         val base = layout
