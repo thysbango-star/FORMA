@@ -48,8 +48,12 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
 
     var prefs by mutableStateOf(load("prefs") { Prefs() })
         private set
-    var layout by mutableStateOf(load("layout") { HomeLayout() })
+    // A tablet starts with a wider grid (6 by 5) than a phone (4 by 6), using the room it has.
+    var layout by mutableStateOf(load("layout") { if (platform.tablet) HomeLayout(columns = 6, rows = 5) else HomeLayout() })
         private set
+
+    /** The most Home columns this device allows: 8 on a tablet, 6 on a phone. */
+    val maxColumns: Int get() = if (platform.tablet) 8 else 6
     var profiles by mutableStateOf(load<List<Profile>>("profiles") { emptyList() })
         private set
     var weather by mutableStateOf<Weather?>(null)

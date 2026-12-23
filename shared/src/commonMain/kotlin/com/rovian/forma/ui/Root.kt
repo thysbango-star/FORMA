@@ -1,6 +1,7 @@
 package com.rovian.forma.ui
 
 import com.rovian.forma.design.rememberLiveBackdrop
+import com.rovian.forma.design.Adaptive
 import com.rovian.forma.design.liveBackdropSource
 import com.rovian.forma.design.LocalLiveBackdrop
 import androidx.compose.animation.ExitTransition
@@ -205,7 +206,7 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
                         // reads it, so nothing draws Home into itself.
                         val live = rememberLiveBackdrop()
                         val canBlur = store.platform.liveBlur && !fx.solid && !fx.reduceTransparency
-                        Box(Modifier.fillMaxSize().liveBackdropSource(live)) { HomeScreen(store, nav, images) }
+                        Box(Modifier.fillMaxSize().liveBackdropSource(live)) { Adaptive { HomeScreen(store, nav, images) } }
                         CompositionLocalProvider(LocalLiveBackdrop provides live.takeIf { canBlur }) {
                             Overlays(store, nav, images)
                             nav.pull?.let { CentrePullLayer(store, nav, it) }
@@ -228,7 +229,7 @@ private fun Overlays(store: FormaStore, nav: FormaNav, images: WallpaperImages) 
         label = "overlay",
     ) { route ->
         if (route == null) { Box(Modifier.fillMaxSize()); return@AnimatedContent }
-        WidthCap { when (route) {
+        Adaptive { when (route) {
             Route.Library -> AppLibrary(store, nav)
             is Route.Search -> SearchScreen(store, nav, route.query, route.nebula)
             is Route.Centre -> ControlCentre(store, nav, route.tab)
@@ -258,7 +259,7 @@ private fun CentrePullLayer(store: FormaStore, nav: FormaNav, pull: CentrePull) 
         alpha = (k * 1.7f).coerceIn(0f, 1f)
         val s = 0.95f + 0.05f * k; scaleX = s; scaleY = s
         transformOrigin = TransformOrigin(0.5f, 0f)
-    }) { WidthCap { ControlCentre(store, nav, pull.tab) } }
+    }) { Adaptive { ControlCentre(store, nav, pull.tab) } }
 }
 
 /** Let go of a pull: settle open (then it becomes the real Control Centre, with no second animation) or closed. */
@@ -268,20 +269,6 @@ suspend fun finishCentrePull(nav: FormaNav, open: Boolean, velocity: Float) {
     a.animateTo(if (open) 1f else 0f, RovianMotion.Soft.spec(), initialVelocity = velocity) { nav.pull = nav.pull?.copy(progress = value) }
     if (open) { nav.instant = true; nav.push(Route.Centre(start.tab)) }
     nav.pull = null
-}
-
-/**
- * On wide windows (tablets, laptops) panels keep a readable width and sit centred, instead of
- * stretching settings rows and app grids across the whole screen.
- */
-@Composable
-private fun WidthCap(content: @Composable () -> Unit) {
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (maxWidth <= 720.dp) content()
-        else Box(Modifier.fillMaxSize().background(LocalPalette.current.bg[1]), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
-            Box(Modifier.widthIn(max = 680.dp).fillMaxHeight()) { content() }
-        }
-    }
 }
 
 private fun overlayTransition(from: Route?, to: Route?): ContentTransform {

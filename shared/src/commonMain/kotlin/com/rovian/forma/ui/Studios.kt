@@ -1,5 +1,7 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.FormFactor
+import com.rovian.forma.design.LocalFormFactor
 import com.rovian.forma.model.Look
 import com.rovian.forma.design.LocalBackdropSample
 import com.rovian.forma.design.resolve
@@ -128,7 +130,7 @@ fun ThemeGallery(store: FormaStore, nav: FormaNav) {
     Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             ScreenHeader("Themes", onBack = { nav.back() })
-            LazyVerticalGrid(GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s4),
+            LazyVerticalGrid(if (LocalFormFactor.current == FormFactor.TABLET) GridCells.Adaptive(190.dp) else GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s4),
                 horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalArrangement = Arrangement.spacedBy(Space.s4)) {
                 item(span = { GridItemSpan(2) }) {
                     // Spatial Glass: every theme in its own look, light, dark, or following the phone.

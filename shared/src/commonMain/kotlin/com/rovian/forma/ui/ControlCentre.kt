@@ -1,5 +1,6 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.LocalWide
 import androidx.compose.ui.graphics.graphicsLayer
 
 import com.rovian.forma.design.GlassRole
@@ -108,7 +109,20 @@ fun ControlCentre(store: FormaStore, nav: FormaNav, tab: CentreTab) {
     ) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             CentreHeader(store, nav, current) { current = it }
-            when (current) {
+            when {
+                // On a tablet the panel is wide enough to show controls and notifications next to each other.
+                LocalWide.current && current == CentreTab.UNIFIED -> Row(Modifier.weight(1f).padding(horizontal = Space.s4), horizontalArrangement = Arrangement.spacedBy(Space.s5)) {
+                    LazyColumn(Modifier.weight(1f)) {
+                        item { ControlsSection(store, nav, compact = false) }
+                        item { MediaCard(store) }
+                        item { InfoStrip(store) }
+                    }
+                    LazyColumn(Modifier.weight(1f)) {
+                        item { SectionTitle("Notifications") }
+                        notificationItems(store, nav)
+                    }
+                }
+                else -> when (current) {
                 CentreTab.UNIFIED -> LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {
                     item { ControlsSection(store, nav, compact = true) }
                     item { MediaCard(store) }
@@ -122,6 +136,7 @@ fun ControlCentre(store: FormaStore, nav: FormaNav, tab: CentreTab) {
                 }
                 CentreTab.NOTIFICATIONS -> LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {
                     notificationItems(store, nav)
+                }
                 }
             }
         }

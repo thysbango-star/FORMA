@@ -1,5 +1,8 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.LocalWide
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.fillMaxHeight
 import com.rovian.forma.design.GlassRole
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -54,36 +57,71 @@ import com.rovian.forma.state.FormaStore
 @Composable
 fun SettingsScreen(store: FormaStore, nav: FormaNav, page: SettingsPage, images: WallpaperImages) {
     var query by remember { mutableStateOf("") }
+    // On a tablet (or any wide window) Settings is two panes, as on iPad: the sections on the left, the chosen
+    // section on the right. Picking a section changes the right pane; Back leaves Settings.
+    if (LocalWide.current) {
+        var detail by remember(page) { mutableStateOf(if (page == SettingsPage.MAIN) SettingsPage.HOME else page) }
+        val open: (Route) -> Unit = { r -> if (r is Route.Settings && r.page != SettingsPage.MAIN) detail = r.page else nav.push(r) }
+        Box(Modifier.fillMaxSize().overlaySurface()) {
+            Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+                Column(Modifier.width(360.dp).fillMaxHeight()) {
+                    ScreenHeader(SettingsPage.MAIN.title, onBack = { nav.back() })
+                    LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {
+                        mainPage(store, nav, query, { query = it }, open, selected = detail)
+                        item { Spacer(Modifier.height(Space.s12)) }
+                    }
+                }
+                Box(Modifier.width(1.dp).fillMaxHeight().background(LocalPalette.current.ink.copy(alpha = 0.08f)))
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    T(detail.title, TypeScale.title2, modifier = Modifier.padding(horizontal = Space.s6, vertical = Space.s4))
+                    androidx.compose.animation.AnimatedContent(detail, label = "settings-detail",
+                        transitionSpec = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(180)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) },
+                    ) { d ->
+                        LazyColumn(Modifier.fillMaxSize().padding(horizontal = Space.s6)) {
+                            settingsPage(store, nav, d, query, { query = it }, open)
+                            item { Spacer(Modifier.height(Space.s12)) }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
     Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
             ScreenHeader(page.title, onBack = { nav.back() })
             LazyColumn(Modifier.weight(1f).padding(horizontal = Space.s4)) {
-                when (page) {
-                    SettingsPage.MAIN -> mainPage(store, nav, query) { query = it }
-                    SettingsPage.HOME -> homePage(store, nav)
-                    SettingsPage.APPEARANCE -> appearancePage(store, nav)
-                    SettingsPage.ICONS -> item { SettingRow("Open Icon Studio", null, Icons.Rounded.AutoAwesome, onClick = { nav.replace(Route.IconStudio) }) }
-                    SettingsPage.MOTION -> motionPage(store, nav)
-                    SettingsPage.NOTIFICATIONS -> notificationsPage(store)
-                    SettingsPage.CONTROL_CENTRE -> centrePage(store)
-                    SettingsPage.APPS -> appsPage(store)
-                    SettingsPage.SEARCH -> searchPage(store)
-                    SettingsPage.PRIVACY -> privacyPage(store)
-                    SettingsPage.EXPERIENCE -> experiencePage(store)
-                    SettingsPage.PROFILES -> profilesPage(store)
-                    SettingsPage.EXO -> exoPage(store)
-                    SettingsPage.NEBULA -> nebulaPage(store, nav)
-                    SettingsPage.BACKUP -> backupPage(store)
-                    SettingsPage.ABOUT -> aboutPage(store)
-                    SettingsPage.WEATHER -> weatherPage(store)
-                }
+                settingsPage(store, nav, page, query, { query = it }) { nav.push(it) }
                 item { Spacer(Modifier.height(Space.s12)) }
             }
         }
     }
 }
 
-private fun LazyListScope.mainPage(store: FormaStore, nav: FormaNav, query: String, onQuery: (String) -> Unit) {
+/** One Settings section's rows. [open] opens a route: on a phone it stacks; in two panes, sections replace the right pane. */
+private fun LazyListScope.settingsPage(store: FormaStore, nav: FormaNav, page: SettingsPage, query: String, onQuery: (String) -> Unit, open: (Route) -> Unit) {
+    when (page) {
+        SettingsPage.MAIN -> mainPage(store, nav, query, onQuery, open)
+        SettingsPage.HOME -> homePage(store, nav)
+        SettingsPage.APPEARANCE -> appearancePage(store, nav)
+        SettingsPage.ICONS -> item { SettingRow("Open Icon Studio", null, Icons.Rounded.AutoAwesome, onClick = { nav.replace(Route.IconStudio) }) }
+        SettingsPage.MOTION -> motionPage(store, nav)
+        SettingsPage.NOTIFICATIONS -> notificationsPage(store)
+        SettingsPage.CONTROL_CENTRE -> centrePage(store)
+        SettingsPage.APPS -> appsPage(store)
+        SettingsPage.SEARCH -> searchPage(store)
+        SettingsPage.PRIVACY -> privacyPage(store)
+        SettingsPage.EXPERIENCE -> experiencePage(store)
+        SettingsPage.PROFILES -> profilesPage(store)
+        SettingsPage.EXO -> exoPage(store)
+        SettingsPage.NEBULA -> nebulaPage(store, nav)
+        SettingsPage.BACKUP -> backupPage(store)
+        SettingsPage.ABOUT -> aboutPage(store)
+        SettingsPage.WEATHER -> weatherPage(store)
+    }
+}
+
+private fun LazyListScope.mainPage(store: FormaStore, nav: FormaNav, query: String, onQuery: (String) -> Unit, open: (Route) -> Unit, selected: SettingsPage? = null) {
     item {
         RovianTextField(query, onQuery, "Search settings, e.g. “make the screen darker”", Modifier.fillMaxWidth().padding(vertical = Space.s2), Icons.Rounded.Search)
     }
@@ -94,7 +132,7 @@ private fun LazyListScope.mainPage(store: FormaStore, nav: FormaNav, query: Stri
                 if (hits.isEmpty()) SettingRow("No matches", "Try different words, or open Android settings.", Icons.Rounded.SearchOff, onClick = { store.platform.openSystem(SystemTarget.SETTINGS) })
                 hits.forEach { e ->
                     SettingRow(e.title, e.where, if (e.system != null) Icons.Rounded.Settings else Icons.Rounded.AutoAwesome, badge = if (e.system != null) "System" else null, onClick = {
-                        if (e.route != null) nav.push(e.route) else e.system?.let { store.platform.openSystem(it) }
+                        if (e.route != null) open(e.route) else e.system?.let { store.platform.openSystem(it) }
                     })
                 }
             }
@@ -104,36 +142,36 @@ private fun LazyListScope.mainPage(store: FormaStore, nav: FormaNav, query: Stri
     item { SectionTitle("Rovian") }
     item {
         GroupCard {
-            SettingRow("Home screen", "Grid, labels, dock, pages, widgets", Icons.Rounded.GridView, onClick = { nav.push(Route.Settings(SettingsPage.HOME)) })
-            SettingRow("Themes", store.theme.name, Icons.Rounded.Palette, onClick = { nav.push(Route.Themes) })
-            SettingRow("Icons", store.globalAppearance.label, Icons.Rounded.AutoAwesome, onClick = { nav.push(Route.IconStudio) })
-            SettingRow("Wallpaper and Depth", null, Icons.Rounded.Wallpaper, onClick = { nav.push(Route.WallpaperStudio) })
-            SettingRow("Motion and effects", store.prefs.renderProfile.label, Icons.Rounded.Animation, onClick = { nav.push(Route.Settings(SettingsPage.MOTION)) })
-            SettingRow("Control Centre", store.prefs.centreMode.label, Icons.Rounded.Tune, onClick = { nav.push(Route.Settings(SettingsPage.CONTROL_CENTRE)) })
-            SettingRow("Notifications", store.prefs.grouping.label, Icons.Rounded.Notifications, onClick = { nav.push(Route.Settings(SettingsPage.NOTIFICATIONS)) })
-            SettingRow("Apps", "Hidden, pinned and suggestions", Icons.Rounded.Apps, onClick = { nav.push(Route.Settings(SettingsPage.APPS)) })
-            SettingRow("Search", store.prefs.searchScope.label, Icons.Rounded.Search, onClick = { nav.push(Route.Settings(SettingsPage.SEARCH)) })
-            SettingRow("Profiles", "${store.profiles.size} saved", Icons.Rounded.Layers, onClick = { nav.push(Route.Settings(SettingsPage.PROFILES)) })
-            SettingRow("Weather", store.prefs.weatherCity, Icons.Rounded.WbSunny, onClick = { nav.push(Route.Settings(SettingsPage.WEATHER)) })
+            SettingRow("Home screen", "Grid, labels, dock, pages, widgets", Icons.Rounded.GridView, onClick = { open(Route.Settings(SettingsPage.HOME)) })
+            SettingRow("Themes", store.theme.name, Icons.Rounded.Palette, onClick = { open(Route.Themes) })
+            SettingRow("Icons", store.globalAppearance.label, Icons.Rounded.AutoAwesome, onClick = { open(Route.IconStudio) })
+            SettingRow("Wallpaper and Depth", null, Icons.Rounded.Wallpaper, onClick = { open(Route.WallpaperStudio) })
+            SettingRow("Motion and effects", store.prefs.renderProfile.label, Icons.Rounded.Animation, onClick = { open(Route.Settings(SettingsPage.MOTION)) })
+            SettingRow("Control Centre", store.prefs.centreMode.label, Icons.Rounded.Tune, onClick = { open(Route.Settings(SettingsPage.CONTROL_CENTRE)) })
+            SettingRow("Notifications", store.prefs.grouping.label, Icons.Rounded.Notifications, onClick = { open(Route.Settings(SettingsPage.NOTIFICATIONS)) })
+            SettingRow("Apps", "Hidden, pinned and suggestions", Icons.Rounded.Apps, onClick = { open(Route.Settings(SettingsPage.APPS)) })
+            SettingRow("Search", store.prefs.searchScope.label, Icons.Rounded.Search, onClick = { open(Route.Settings(SettingsPage.SEARCH)) })
+            SettingRow("Profiles", "${store.profiles.size} saved", Icons.Rounded.Layers, onClick = { open(Route.Settings(SettingsPage.PROFILES)) })
+            SettingRow("Weather", store.prefs.weatherCity, Icons.Rounded.WbSunny, onClick = { open(Route.Settings(SettingsPage.WEATHER)) })
         }
     }
     item { SectionTitle("Intelligence and ecosystem") }
     item {
         GroupCard {
-            SettingRow("Rovian Intelligence", "Writing tools, summaries, look-up, smart replies", Icons.Rounded.AutoAwesome, onClick = { nav.push(Route.Settings(SettingsPage.NEBULA)) })
-            SettingRow("EXO", "Connected Rovian apps and devices", Icons.Rounded.Hub, onClick = { nav.push(Route.Settings(SettingsPage.EXO)) })
-            SettingRow("Privacy and permissions", "What Rovian can access, and why", Icons.Rounded.Shield, onClick = { nav.push(Route.Settings(SettingsPage.PRIVACY)) })
+            SettingRow("Rovian Intelligence", "Writing tools, summaries, look-up, smart replies", Icons.Rounded.AutoAwesome, onClick = { open(Route.Settings(SettingsPage.NEBULA)) })
+            SettingRow("EXO", "Connected Rovian apps and devices", Icons.Rounded.Hub, onClick = { open(Route.Settings(SettingsPage.EXO)) })
+            SettingRow("Privacy and permissions", "What Rovian can access, and why", Icons.Rounded.Shield, onClick = { open(Route.Settings(SettingsPage.PRIVACY)) })
         }
     }
     item { SectionTitle("Your device") }
     item {
         GroupCard {
             SettingRow("Experience Manager", "Switch between Rovian and " + (if (store.platform.kind == PlatformKind.ANDROID) "Samsung One UI" else "the Windows desktop"),
-                Icons.Rounded.SwapHoriz, onClick = { nav.push(Route.Settings(SettingsPage.EXPERIENCE)) })
-            SettingRow("Backup and restore", "Export your setup", Icons.Rounded.Backup, onClick = { nav.push(Route.Settings(SettingsPage.BACKUP)) })
+                Icons.Rounded.SwapHoriz, onClick = { open(Route.Settings(SettingsPage.EXPERIENCE)) })
+            SettingRow("Backup and restore", "Export your setup", Icons.Rounded.Backup, onClick = { open(Route.Settings(SettingsPage.BACKUP)) })
             SettingRow("All device settings", "Opens " + (if (store.platform.kind == PlatformKind.ANDROID) "Android" else "Windows") + " settings", Icons.Rounded.Settings, badge = "System",
                 onClick = { store.platform.openSystem(SystemTarget.SETTINGS) })
-            SettingRow("About Rovian", "What works, what needs permissions", Icons.Rounded.Info, onClick = { nav.push(Route.Settings(SettingsPage.ABOUT)) })
+            SettingRow("About Rovian", "What works, what needs permissions", Icons.Rounded.Info, onClick = { open(Route.Settings(SettingsPage.ABOUT)) })
         }
     }
     item { SectionTitle("Quick routes to system settings") }
@@ -156,7 +194,7 @@ private fun LazyListScope.homePage(store: FormaStore, nav: FormaNav) {
     item { SectionTitle("Grid") }
     item {
         GroupCard {
-            SliderRow("Columns", layout.columns.toFloat(), 3f..6f, "${layout.columns}") { store.setGrid(it.toInt().coerceIn(3, 6), layout.rows) }
+            SliderRow("Columns", layout.columns.toFloat(), 3f..store.maxColumns.toFloat(), "${layout.columns}") { store.setGrid(it.toInt().coerceIn(3, store.maxColumns), layout.rows) }
             SliderRow("Rows", layout.rows.toFloat(), 4f..8f, "${layout.rows}") { store.setGrid(layout.columns, it.toInt().coerceIn(4, 8)) }
             SliderRow("Spacing", prefs.spacing, 0.4f..1.8f) { v -> store.updatePrefs { it.copy(spacing = v) } }
             SliderRow("Fine-tune icon size", prefs.iconSize, 0.75f..1.3f, "${(prefs.iconSize * 100).toInt()}%") { v -> store.updatePrefs { it.copy(iconSize = v) } }

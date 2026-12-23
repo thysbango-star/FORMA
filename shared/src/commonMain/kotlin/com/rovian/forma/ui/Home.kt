@@ -525,7 +525,8 @@ fun FolderSheet(store: FormaStore, nav: FormaNav, id: String) {
     var name by remember(id) { mutableStateOf(folder?.name ?: "") }
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)).pointerInput(Unit) { detectTapGestures { nav.back() } }, contentAlignment = Alignment.Center) {
         if (folder == null) return@Box
-        Column(Modifier.padding(Space.s6).fillMaxWidth().glass(shapeXl(), GlassRole.SECONDARY, elevation = 8.dp).padding(Space.s5)
+        // A folder is a centred panel on every screen; on a tablet it keeps a comfortable width, as on iPad.
+        Column(Modifier.padding(Space.s6).widthIn(max = 560.dp).fillMaxWidth().glass(shapeXl(), GlassRole.SECONDARY, elevation = 8.dp).padding(Space.s5)
             .pointerInput(Unit) { detectTapGestures { } }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (renaming) {

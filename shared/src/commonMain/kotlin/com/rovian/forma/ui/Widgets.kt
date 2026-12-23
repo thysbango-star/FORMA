@@ -1,5 +1,7 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.FormFactor
+import com.rovian.forma.design.LocalFormFactor
 import com.rovian.forma.design.GlassRole
 import com.rovian.forma.design.asRole
 import androidx.compose.foundation.Canvas
@@ -448,7 +450,7 @@ fun WidgetPicker(store: FormaStore, nav: FormaNav, page: Int) {
         Column(Modifier.fillMaxSize().padding(top = 40.dp).clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)).overlaySurface()) {
             ScreenHeader("Add a widget", onBack = { nav.back() })
             val kinds = WidgetKind.entries.filter { it != WidgetKind.HOSTED }
-            LazyVerticalGrid(GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s3), verticalArrangement = Arrangement.spacedBy(Space.s3),
+            LazyVerticalGrid(if (LocalFormFactor.current == FormFactor.TABLET) GridCells.Adaptive(200.dp) else GridCells.Fixed(2), Modifier.weight(1f).padding(horizontal = Space.s3), verticalArrangement = Arrangement.spacedBy(Space.s3),
                 horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
                 if (store.platform.supportsHostedWidgets) {
                     item {

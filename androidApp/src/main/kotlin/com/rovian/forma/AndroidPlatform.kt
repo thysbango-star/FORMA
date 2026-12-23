@@ -1014,6 +1014,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
 
     override val liveBlur: Boolean get() = Build.VERSION.SDK_INT >= 31
 
+    override val tablet: Boolean get() = ctx.resources.configuration.smallestScreenWidthDp >= 600
+
     override fun systemReducedMotion(): Boolean =
         Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
 

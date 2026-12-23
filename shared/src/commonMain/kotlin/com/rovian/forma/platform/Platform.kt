@@ -164,6 +164,9 @@ interface FormaPlatform {
      */
     val liveBlur: Boolean get() = true
 
+    /** A tablet (smallest screen side 600 dp or more), or a computer: more room, so wider layouts. */
+    val tablet: Boolean get() = false
+
     /** Plain-language notes on what needs extra privileges on this platform. */
     fun capabilityNotes(): List<Pair<String, String>>
 }

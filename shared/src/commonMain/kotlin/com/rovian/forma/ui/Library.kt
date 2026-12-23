@@ -1,5 +1,7 @@
 package com.rovian.forma.ui
 
+import com.rovian.forma.design.FormFactor
+import com.rovian.forma.design.LocalFormFactor
 import com.rovian.forma.design.GlassRole
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -284,8 +286,10 @@ private fun AppGrid(
             apps.forEach { add(GridEntry.App(it, "")) }
         }
     }
+    // A tablet fills its width with as many columns as fit; a phone keeps its fixed four or five.
+    val tablet = LocalFormFactor.current == FormFactor.TABLET
     LazyVerticalGrid(
-        GridCells.Fixed(cols), state = grid, modifier = Modifier.fillMaxSize(),
+        if (tablet) GridCells.Adaptive(96.dp) else GridCells.Fixed(cols), state = grid, modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = Space.s3, vertical = Space.s2),
         verticalArrangement = Arrangement.spacedBy(Space.s4),
     ) {
