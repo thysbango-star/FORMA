@@ -268,7 +268,7 @@ fun IconStudio(store: FormaStore, nav: FormaNav, images: WallpaperImages? = null
                     }
                 }
                 item { SectionTitle("Liquid Glass") }
-                item { LiquidGallery(store, preview.firstOrNull()) }
+                item { LiquidGallery(store, preview.firstOrNull(), remember(preview, apps) { (preview + apps).distinctBy { it.key } }) }
                 item { SectionTitle("Size") }
                 item { IconSizeChooser(store) }
                 item { SectionTitle("Appearance") }

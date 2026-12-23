@@ -136,12 +136,11 @@ private fun DrawScope.drawDarkGlass(l: IconLayers, depth: Float) {
     val light = ColorFilter.tint(G.lightSymbol)
     val fg = l.foreground
     when {
-        // The symbol keeps its colours on black glass, unless it is itself dark: then it is drawn light.
-        fg != null && l.background != null && l.foregroundGlyph != null ->
-            if (l.foregroundLuma < 0.3f) raisedSymbol(l.foregroundGlyph, true, 1f, light, depth)
+        // As on iOS, the logo keeps its colours on black glass; only a symbol that is itself dark is drawn light.
+        fg != null && l.background != null ->
+            if (l.foregroundLuma < 0.3f) raisedSymbol(l.foregroundGlyph ?: l.monochrome ?: fg, true, 1f, light, depth)
             else raisedSymbol(fg, true, 1f, null, depth)
         l.monochrome != null -> raisedSymbol(l.monochrome, true, 1f, light, depth)
-        fg != null && l.background != null -> raisedSymbol(fg, true, 1f, dim(0.92f), depth)
         l.fullBleed != null -> art(l.fullBleed!!, inset = false, filter = dim(0.62f))
         l.glyph != null -> raisedSymbol(l.glyph, false, 0.92f, light, depth)
         else -> raisedSymbol(l.full, false, 0.78f, dim(0.8f), depth)
@@ -203,7 +202,7 @@ private fun DrawScope.glassFinish(r: Float, reflection: Float, dark: Boolean) {
     val w = size.width; val h = size.height
     val k = 0.5f + reflection
     // Curved specular sheen, like light on a domed surface.
-    drawOval(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.30f * k), Color.White.copy(alpha = 0f)), startY = -h * 0.32f, endY = h * 0.40f),
+    drawOval(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.36f * k), Color.White.copy(alpha = 0f)), startY = -h * 0.32f, endY = h * 0.40f),
         topLeft = Offset(-w * 0.18f, -h * 0.55f), size = Size(w * 1.36f, h * 0.98f))
     // Depth towards the bottom edge.
     drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = if (dark) 0.22f else 0.13f)), startY = h * 0.62f, endY = h))

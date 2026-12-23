@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,7 +46,7 @@ private val choices = listOf(
  * Glass in that look; the chosen one is outlined. Below, whether Clear and Tinted follow the theme or stay light/dark.
  */
 @Composable
-fun LiquidGallery(store: FormaStore, app: AppInfo?) {
+fun LiquidGallery(store: FormaStore, app: AppInfo?, apps: List<AppInfo> = emptyList()) {
     val p = LocalPalette.current
     val prefs = store.prefs
     val on = store.globalAppearance == IconAppearance.LIQUID
@@ -74,6 +75,19 @@ fun LiquidGallery(store: FormaStore, app: AppInfo?) {
                         LiquidSample(app, c.look, c.dark, 62.dp)
                         Muted(c.label, TypeScale.caption, modifier = Modifier.padding(top = Space.s2))
                     }
+                }
+            }
+        }
+        // Your apps in the chosen look (Default until you pick one), so you see your Home before switching.
+        val shown = apps.take(10)
+        if (shown.isNotEmpty()) {
+            val look = if (on) prefs.liquidLook else LiquidLook.DEFAULT
+            val dark = if (on) style.liquidDark else false
+            Muted(if (on) "Your apps in ${look.label}" else "Your apps in Liquid Glass", TypeScale.caption, modifier = Modifier.padding(top = Space.s2, bottom = Space.s2))
+            shown.chunked(5).forEach { row ->
+                Row(Modifier.fillMaxWidth().padding(bottom = Space.s2), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    row.forEach { LiquidSample(it, look, dark, 52.dp) }
+                    repeat(5 - row.size) { androidx.compose.foundation.layout.Spacer(Modifier.size(52.dp)) }
                 }
             }
         }
