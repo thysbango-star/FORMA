@@ -129,7 +129,7 @@ fun MonoIcon(layers: IconLayers?, size: Dp, badge: Int = 0, modifier: Modifier =
             when {
                 l.glyph != null -> layer(l.glyph, 1f, false, ink, glyphScale * 1.18f)
                 l.monochrome != null -> layer(l.monochrome, 1f, true, ink, glyphScale * 1.18f)
-                l.foreground != null && l.foregroundIsGlyph -> layer(l.foreground, 1f, true, ink, glyphScale * 1.18f)
+                l.foregroundGlyph != null -> layer(l.foregroundGlyph, 1f, true, ink, glyphScale * 1.18f)
                 else -> {
                     // The real icon, quietly: greyscale, a touch lighter, inside its own rounded frame.
                     val k = glyphScale * 0.86f
@@ -279,7 +279,7 @@ private fun DrawScope.drawDark(l: IconLayers, a: Float, glow: Color?) {
     when {
         l.monochrome != null -> layer(l.monochrome, a, true, light)
         // A symbol (often black, made for a white tile) is drawn light, or it disappears into the dark tile.
-        l.foreground != null && l.foregroundIsGlyph -> layer(l.foreground, a, true, light)
+        l.foregroundGlyph != null -> layer(l.foregroundGlyph, a, true, light)
         l.glyph != null -> layer(l.glyph, a, false, light, 0.92f)
         l.foreground != null -> layer(l.foreground, a, true, dimMatrix(1.05f))
         else -> layer(l.full, a * 0.95f, false, dimMatrix(0.72f), scale = 0.78f)
@@ -294,7 +294,7 @@ private fun DrawScope.drawTinted(l: IconLayers, a: Float, tint: Color, darkUi: B
     when {
         l.monochrome != null -> layer(l.monochrome, a, true, ColorFilter.tint(tint))
         // Symbols take the tint itself, so a black symbol stays visible on the dark tinted tile.
-        l.foreground != null && l.foregroundIsGlyph -> layer(l.foreground, a, true, ColorFilter.tint(tint))
+        l.foregroundGlyph != null -> layer(l.foregroundGlyph, a, true, ColorFilter.tint(tint))
         l.glyph != null && darkUi -> layer(l.glyph, a, false, ColorFilter.tint(tint), 0.92f)
         l.foreground != null -> { layer(l.foreground, a, true, grayscale); layer(l.foreground, a * 0.85f, true, ColorFilter.tint(tint, BlendMode.Modulate)) }
         else -> layer(l.full, a, false, ColorFilter.tint(tint, BlendMode.Modulate), scale = 0.8f)

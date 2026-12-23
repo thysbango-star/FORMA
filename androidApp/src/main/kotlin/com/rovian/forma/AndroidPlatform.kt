@@ -131,7 +131,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     private val components = HashMap<String, Pair<ComponentName, UserHandle>>()
     private val iconCache = object : LruCache<String, IconLayers>(64 * 1024 * 1024) {
         override fun sizeOf(key: String, value: IconLayers): Int =
-            listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph).sumOf { it.width * it.height * 4 }
+            listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph, value.foregroundGlyph).sumOf { it.width * it.height * 4 }
     }
 
     init {
@@ -232,9 +232,10 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                 val usableMono = mono?.takeIf { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.5f }
                 val glyph = if (usableMono == null) extractGlyph(render(d, 128).asAndroidBitmap()) else null
                 // A foreground that fills most of the safe zone is artwork, not a symbol: never recolour it as one.
-                val fgGlyph = fg?.let { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.62f } ?: false
+                val fgGlyph = fg?.takeIf { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.62f }
+                    ?.let { knockout(it.asAndroidBitmap())?.asImageBitmap() ?: it }
                 IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg),
-                    glyph = glyph, foregroundIsGlyph = fgGlyph)
+                    glyph = glyph, foregroundGlyph = fgGlyph)
             } else {
                 val full = render(badged, 160)
                 IconLayers(full = full, dominant = dominant(full), glyph = extractGlyph(render(d, 128).asAndroidBitmap()))
@@ -263,6 +264,48 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
      * on a ring inside its shape, then keeps only pixels clearly different from it, as white with
      * alpha. Returns null when no clean symbol stands out (a photo, a busy icon).
      */
+    /**
+     * A symbol's two tones, kept apart for one-colour drawing. Splits the opaque pixels by brightness (Otsu); when
+     * the two groups clearly differ, the smaller one is the detail (a play triangle, the lines in a chat bubble) and
+     * is cut out of the larger one, with a soft edge. Returns null when the symbol is one tone: its silhouette is
+     * already right.
+     */
+    private fun knockout(src: Bitmap): Bitmap? {
+        val b = if (src.config == Bitmap.Config.ARGB_8888) src else src.copy(Bitmap.Config.ARGB_8888, false)
+        val w = b.width; val h = b.height
+        val px = IntArray(w * h); b.getPixels(px, 0, w, 0, 0, w, h)
+        fun lum(c: Int) = (((c shr 16) and 0xFF) * 54 + ((c shr 8) and 0xFF) * 183 + (c and 0xFF) * 19) shr 8
+        val hist = IntArray(256); var n = 0
+        for (c in px) if ((c ushr 24) > 160) { hist[lum(c)]++; n++ }
+        if (n < 64) return null
+        var sum = 0L; for (i in 0..255) sum += i.toLong() * hist[i]
+        var sumB = 0L; var wB = 0; var best = -1.0; var t = 128
+        for (i in 0..255) {
+            wB += hist[i]; if (wB == 0) continue
+            val wF = n - wB; if (wF == 0) break
+            sumB += i.toLong() * hist[i]
+            val mB = sumB.toDouble() / wB; val mF = (sum - sumB).toDouble() / wF
+            val between = wB.toDouble() * wF * (mB - mF) * (mB - mF)
+            if (between > best) { best = between; t = i }
+        }
+        var lo = 0; var hi = 0; var sLo = 0L; var sHi = 0L
+        for (i in 0..255) if (i <= t) { lo += hist[i]; sLo += i.toLong() * hist[i] } else { hi += hist[i]; sHi += i.toLong() * hist[i] }
+        if (lo == 0 || hi == 0) return null
+        val minor = minOf(lo, hi).toFloat() / n
+        // One tone, or a speck of the other (antialiasing, a shadow): the silhouette is right as it is.
+        if (sHi / hi - sLo / lo < 70 || minor < 0.04f) return null
+        val cutLight = hi < lo
+        val out = IntArray(w * h)
+        for (i in px.indices) {
+            val c = px[i]; val a = c ushr 24
+            if (a == 0) continue
+            val l = lum(c)
+            val keep = (if (cutLight) (t + 14 - l) else (l - (t - 14))).coerceIn(0, 28) / 28f
+            out[i] = ((a * keep).toInt().coerceIn(0, 255) shl 24) or 0xFFFFFF
+        }
+        return Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888)
+    }
+
     private fun extractGlyph(src: Bitmap): ImageBitmap? = try {
         val w = src.width; val h = src.height
         val px = IntArray(w * h); src.getPixels(px, 0, w, 0, 0, w, h)

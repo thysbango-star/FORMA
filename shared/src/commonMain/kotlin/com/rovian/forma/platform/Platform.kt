@@ -38,11 +38,12 @@ class IconLayers(
      */
     val glyph: ImageBitmap? = null,
     /**
-     * True when [foreground] is a symbol on transparency (it covers a modest part of the safe zone), so it can be
-     * recoloured. False when it is full artwork (a photo, a painted scene, a multicolour logo filling the frame):
-     * painting that in one colour turns the icon into a solid blob, so appearances keep its pixels instead.
+     * The foreground as a one-colour symbol, in the foreground's frame, for Mono, Dark and Tinted: only when the
+     * foreground is a symbol (it covers a modest part of the safe zone), never for full artwork. When the symbol has
+     * two tones (a white play triangle inside a red shape) the smaller tone is cut out of the larger one, so the
+     * detail survives being painted in one colour instead of becoming a solid shape.
      */
-    val foregroundIsGlyph: Boolean = false,
+    val foregroundGlyph: ImageBitmap? = null,
 )
 
 /**
