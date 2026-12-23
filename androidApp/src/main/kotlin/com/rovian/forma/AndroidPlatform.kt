@@ -236,8 +236,10 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                 // A foreground that fills most of the safe zone is artwork, not a symbol: never recolour it as one.
                 val fgGlyph = fg?.takeIf { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.62f }
                     ?.let { knockout(it.asAndroidBitmap())?.asImageBitmap() ?: it }
+                val fgLuma = fg?.let { luma(it.asAndroidBitmap()) } ?: 0.5f
+                android.util.Log.i("FormaIcons", "${cn.packageName}: fgLuma=$fgLuma bg=${bg != null} mono=${usableMono != null} glyph=${glyph != null} fgGlyph=${fgGlyph != null}")
                 IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg),
-                    glyph = glyph, foregroundGlyph = fgGlyph, foregroundLuma = fg?.let { luma(it.asAndroidBitmap()) } ?: 0.5f)
+                    glyph = glyph, foregroundGlyph = fgGlyph, foregroundLuma = fgLuma)
             } else {
                 val full = render(badged, 160)
                 IconLayers(full = full, dominant = dominant(full), glyph = extractGlyph(render(d, 128).asAndroidBitmap()))
@@ -280,7 +282,9 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         try { src.getPixels(px, 0, w, 0, 0, w, h) } catch (_: Throwable) { return 0.5f }
         var sum = 0L; var n = 0
         for (c in px) if ((c ushr 24) > 160) { sum += (((c shr 16) and 0xFF) * 54 + ((c shr 8) and 0xFF) * 183 + (c and 0xFF) * 19) shr 8; n++ }
-        return if (n == 0) 0.5f else sum / (n * 255f)
+        // Some apps (Chrome, for one) put the whole logo in the background layer and leave the foreground empty:
+        // report that as -1, so the glass looks don't lift an empty symbol.
+        return if (n < w * h / 100) -1f else sum / (n * 255f)
     }
 
     private fun knockout(src: Bitmap): Bitmap? {

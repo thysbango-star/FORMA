@@ -44,9 +44,14 @@ class IconLayers(
      * detail survives being painted in one colour instead of becoming a solid shape.
      */
     val foregroundGlyph: ImageBitmap? = null,
-    /** Average brightness (0 to 1) of the foreground's opaque pixels, so Dark can lift a dark symbol. */
+    /**
+     * Average brightness (0 to 1) of the foreground's opaque pixels, so Dark can lift a dark symbol. -1 when the
+     * foreground is empty because the app keeps its whole logo in the background layer (Chrome does).
+     */
     val foregroundLuma: Float = 0.5f,
 ) {
+    val foregroundEmpty: Boolean get() = foregroundLuma < 0f
+
     /**
      * A flat icon (no adaptive layers) rebuilt edge to edge: its plate cropped and scaled to fill the tile, the
      * corners filled with the plate's own edge colour. Null when the icon is a free symbol with no plate. Made once.

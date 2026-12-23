@@ -136,6 +136,9 @@ private fun DrawScope.drawDarkGlass(l: IconLayers, depth: Float) {
     val light = ColorFilter.tint(G.lightSymbol)
     val fg = l.foreground
     when {
+        // The logo lives in the background layer (the foreground is empty): its symbol, drawn light on black glass.
+        fg != null && l.background != null && l.foregroundEmpty ->
+            if (l.monochrome != null) raisedSymbol(l.monochrome, true, 1f, light, depth) else art(l.background, inset = true, filter = dim(0.62f))
         // As on iOS, the logo keeps its colours on black glass; only a symbol that is itself dark is drawn light.
         fg != null && l.background != null ->
             if (l.foregroundLuma < 0.3f) raisedSymbol(l.foregroundGlyph ?: l.monochrome ?: fg, true, 1f, light, depth)
@@ -167,7 +170,7 @@ private fun DrawScope.glassSymbol(l: IconLayers, color: Color, depth: Float) {
     when {
         l.monochrome != null -> raisedSymbol(l.monochrome, true, 1f, tinted, depth, glassy = true)
         l.glyph != null -> raisedSymbol(l.glyph, false, 0.92f, tinted, depth, glassy = true)
-        l.foregroundGlyph != null -> raisedSymbol(l.foregroundGlyph, true, 1f, tinted, depth, glassy = true)
+        l.foregroundGlyph != null && !l.foregroundEmpty -> raisedSymbol(l.foregroundGlyph, true, 1f, tinted, depth, glassy = true)
         // No symbol to cut: the icon's own outline, desaturated, as a piece of glass.
         else -> raisedSymbol(l.full, false, 0.80f, ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }), depth, glassy = true)
     }
