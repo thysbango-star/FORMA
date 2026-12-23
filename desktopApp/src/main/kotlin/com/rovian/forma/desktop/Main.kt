@@ -106,13 +106,12 @@ private suspend fun runTour(store: FormaStore, nav: FormaNav, window: ComposeWin
     store.updatePrefs { it.copy(iconSize = 1f, showLabels = true) }; shot("09c-home-small-icons", 3200)
     store.updatePrefs { it.copy(iconAppearance = com.rovian.forma.model.IconAppearance.MONO) }; shot("09d-home-mono-icons", 3200)
     run {
-        val L = com.rovian.forma.model.LiquidLook; val T = com.rovian.forma.model.LiquidTone
-        store.updatePrefs { it.copy(iconAppearance = com.rovian.forma.model.IconAppearance.LIQUID, liquidLook = L.DEFAULT) }; shot("09f-home-liquid-default", 3200)
-        store.updatePrefs { it.copy(liquidLook = L.CLEAR, liquidTone = T.LIGHT) }; shot("09g-home-liquid-clear-light", 3200)
-        store.updatePrefs { it.copy(liquidLook = L.TINTED, liquidTone = T.DARK) }; shot("09h-home-liquid-tinted-dark", 3200)
-        store.updatePrefs { it.copy(liquidLook = L.DARK) }; shot("09i-home-liquid-dark", 3200)
+        store.updatePrefs { it.copy(iconAppearance = com.rovian.forma.model.IconAppearance.LIQUID, liquidLook = com.rovian.forma.model.LiquidLook.DEFAULT) }; shot("09f-home-liquid-default", 3200)
+        store.updatePrefs { it.copy(liquidLook = com.rovian.forma.model.LiquidLook.CLEAR, liquidTone = com.rovian.forma.model.LiquidTone.LIGHT) }; shot("09g-home-liquid-clear-light", 3200)
+        store.updatePrefs { it.copy(liquidLook = com.rovian.forma.model.LiquidLook.TINTED, liquidTone = com.rovian.forma.model.LiquidTone.DARK) }; shot("09h-home-liquid-tinted-dark", 3200)
+        store.updatePrefs { it.copy(liquidLook = com.rovian.forma.model.LiquidLook.DARK) }; shot("09i-home-liquid-dark", 3200)
         nav.push(Route.IconStudio); shot("09j-icon-studio-liquid", 3200); nav.home()
-        store.updatePrefs { it.copy(liquidLook = L.DEFAULT, liquidTone = T.AUTO) }
+        store.updatePrefs { it.copy(liquidLook = com.rovian.forma.model.LiquidLook.DEFAULT, liquidTone = com.rovian.forma.model.LiquidTone.AUTO) }
     }
     store.updatePrefs { it.copy(iconAppearance = null, iconSize = 1f, showLabels = false) }
     nav.push(Route.Folder(store.layout.pages.flatMap { it.items }.filterIsInstance<com.rovian.forma.model.HomeItem.Folder>().firstOrNull()?.id ?: ""))
