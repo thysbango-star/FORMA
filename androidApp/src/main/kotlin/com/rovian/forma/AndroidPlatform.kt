@@ -522,7 +522,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         val wifi = try { ctx.applicationContext.getSystemService(WifiManager::class.java).isWifiEnabled } catch (_: Throwable) { null }
         val bt = try { ctx.getSystemService(BluetoothManager::class.java).adapter?.isEnabled } catch (_: Throwable) { null }
         val airplane = Settings.Global.getInt(ctx.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) == 1
-        val location = try { ctx.getSystemService(LocationManager::class.java).isLocationEnabled } catch (_: Throwable) { null }
+        val location = try { androidx.core.location.LocationManagerCompat.isLocationEnabled(ctx.getSystemService(LocationManager::class.java)) } catch (_: Throwable) { null }
         val saver = ctx.getSystemService(PowerManager::class.java).isPowerSaveMode
         val rotation = Settings.System.getInt(ctx.contentResolver, Settings.System.ACCELEROMETER_ROTATION, 1) == 1
         val night = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
@@ -608,6 +608,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     }
 
     private fun openPanel(action: String, fallback: SystemTarget) {
+        if (Build.VERSION.SDK_INT < 29) { openSystem(fallback); return }
         try { start(Intent(action)) } catch (_: Throwable) { openSystem(fallback) }
     }
 
@@ -646,8 +647,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
             SystemTarget.CAST -> Settings.ACTION_CAST_SETTINGS
             SystemTarget.BATTERY_SAVER -> Settings.ACTION_BATTERY_SAVER_SETTINGS
             SystemTarget.DND -> Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS
-            SystemTarget.INTERNET_PANEL -> Settings.Panel.ACTION_INTERNET_CONNECTIVITY
-            SystemTarget.VOLUME_PANEL -> Settings.Panel.ACTION_VOLUME
+            SystemTarget.INTERNET_PANEL -> if (Build.VERSION.SDK_INT >= 29) Settings.Panel.ACTION_INTERNET_CONNECTIVITY else Settings.ACTION_WIRELESS_SETTINGS
+            SystemTarget.VOLUME_PANEL -> if (Build.VERSION.SDK_INT >= 29) Settings.Panel.ACTION_VOLUME else Settings.ACTION_SOUND_SETTINGS
             SystemTarget.WALLPAPER -> Intent.ACTION_SET_WALLPAPER
             SystemTarget.KEYBOARD -> Settings.ACTION_INPUT_METHOD_SETTINGS
             SystemTarget.USAGE -> Settings.ACTION_USAGE_ACCESS_SETTINGS
@@ -715,6 +716,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     }
 
     override fun requestHomeRole() {
+        // The "make this your Home app" prompt exists from Android 10; on 8 and 9 the Home app settings do the job.
+        if (Build.VERSION.SDK_INT < 29) { openHomeSettings(); return }
         val rm = ctx.getSystemService(RoleManager::class.java)
         if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_HOME) && !rm.isRoleHeld(RoleManager.ROLE_HOME)) host?.requestRole(rm.createRequestRoleIntent(RoleManager.ROLE_HOME))
             ?: openHomeSettings()
@@ -743,7 +746,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         } ?: onPicked(null)
     }
 
-    fun decode(uri: Uri, max: Int): Bitmap? = try {
+    fun decode(uri: Uri, max: Int): Bitmap? = if (Build.VERSION.SDK_INT < 28) decodeLegacy(uri, max) else try {
         val src = android.graphics.ImageDecoder.createSource(ctx.contentResolver, uri)
         android.graphics.ImageDecoder.decodeBitmap(src) { d, info, _ ->
             val s = info.size
@@ -752,6 +755,37 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
             d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
         }
     } catch (_: Throwable) { null }
+
+    /** Android 8: read the size first, decode at the nearest power-of-two below [max], then scale to fit, upright. */
+    private fun decodeLegacy(uri: Uri, max: Int): Bitmap? = try {
+        val cr = ctx.contentResolver
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        cr.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
+        val w = bounds.outWidth; val h = bounds.outHeight
+        if (w <= 0 || h <= 0) null else {
+            var sample = 1
+            while (maxOf(w, h) / (sample * 2) >= max) sample *= 2
+            val opts = android.graphics.BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 }
+            val raw = cr.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, opts) }
+            raw?.let { b ->
+                val rotation = try {
+                    cr.openInputStream(uri)?.use { exifRotation(it) } ?: 0
+                } catch (_: Throwable) { 0 }
+                val scale = (max.toFloat() / maxOf(b.width, b.height)).coerceAtMost(1f)
+                val m = android.graphics.Matrix().apply { postScale(scale, scale); if (rotation != 0) postRotate(rotation.toFloat()) }
+                if (scale == 1f && rotation == 0) b else Bitmap.createBitmap(b, 0, 0, b.width, b.height, m, true)
+            }
+        }
+    } catch (_: Throwable) { null }
+
+    /** Camera photos carry their rotation in EXIF; ImageDecoder applies it, BitmapFactory does not. */
+    private fun exifRotation(input: java.io.InputStream): Int = when (
+        android.media.ExifInterface(input).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, android.media.ExifInterface.ORIENTATION_NORMAL)) {
+        android.media.ExifInterface.ORIENTATION_ROTATE_90 -> 90
+        android.media.ExifInterface.ORIENTATION_ROTATE_180 -> 180
+        android.media.ExifInterface.ORIENTATION_ROTATE_270 -> 270
+        else -> 0
+    }
 
     override fun saveWallpaper(image: ImageBitmap?, name: String) {
         val f = File(ctx.filesDir, "wallpaper-$name.png")

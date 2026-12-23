@@ -123,9 +123,14 @@ jobs:
           if grep -q FAIL tour/contrast.txt; then echo "A glass material is below its contrast floor"; exit 1; fi
 
   android-smoke:
-    name: Android emulator smoke test
+    name: Android emulator smoke test (API ${{ matrix.api }})
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 14, and Android 8.0: the oldest version Forma supports.
+        api: [ 34, 26 ]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -145,7 +150,7 @@ jobs:
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -153,20 +158,23 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/smoke.sh
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.api == 34
         with:
           name: Rovian-Android-preview
           path: Rovian-Android-preview.zip
           if-no-files-found: warn
-      - name: Publish the emulator screenshots to the android-preview branch
+      - name: Publish the emulator screenshots to a branch
+        # android-preview for Android 14, android-preview-26 for Android 8.0.
         if: always()
+        env:
+          BRANCH: ${{ matrix.api == 34 && 'android-preview' || format('android-preview-{0}', matrix.api) }}
         run: |
           test -d android-preview || exit 0
           mkdir -p /tmp/apreview && cp -r android-preview/. /tmp/apreview/ && cd /tmp/apreview
-          git init -q -b android-preview
+          git init -q -b "$BRANCH"
           git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
-          git add . && git commit -q -m "Emulator screenshots from ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" android-preview
+          git add . && git commit -q -m "Emulator screenshots (API ${{ matrix.api }}) from ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
 
   release:
     name: Publish latest build

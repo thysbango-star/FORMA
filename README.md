@@ -7,7 +7,7 @@ desktop experience for Windows, built on one shared design system: **Rovian Spat
 
 | Download | |
 |---|---|
-| Android (Galaxy A56 and other arm64 Galaxy phones) | [Rovian-Forma.apk](https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma.apk) |
+| Android 8.0 or later (64-bit and 32-bit phones) | [Rovian-Forma.apk](https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma.apk) |
 | Windows installer | [Rovian-Forma-Setup.exe](https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma-Setup.exe) |
 | Windows portable | [Rovian-Forma-Windows-Portable.zip](https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma-Windows-Portable.zip) |
 
