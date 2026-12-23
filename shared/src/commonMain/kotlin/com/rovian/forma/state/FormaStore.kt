@@ -49,8 +49,11 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
     var prefs by mutableStateOf(load("prefs") { Prefs() })
         private set
     // A tablet starts with a wider grid (6 by 5) than a phone (4 by 6), using the room it has.
-    var layout by mutableStateOf(load("layout") { if (platform.tablet) HomeLayout(columns = 6, rows = 5) else HomeLayout() })
+    var layout by mutableStateOf(load("layout") { emptyLayout() })
         private set
+
+    /** An empty Home grid for this device: 6 by 5 on a tablet (more room), 4 by 6 on a phone. */
+    private fun emptyLayout() = if (platform.tablet) HomeLayout(columns = 6, rows = 5) else HomeLayout()
 
     /** The most Home columns this device allows: 8 on a tablet, 6 on a phone. */
     val maxColumns: Int get() = if (platform.tablet) 8 else 6
@@ -212,16 +215,24 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
         val picks = wanted.mapNotNull { find(*it) }.toMutableList()
         apps.filter { it.key !in used && !it.isSystem }.forEach { if (picks.size < 12) { picks += it.key; used += it.key } }
         apps.filter { it.key !in used }.forEach { if (picks.size < 12) { picks += it.key; used += it.key } }
-        val slots = listOf(2 to 0, 3 to 0, 2 to 1, 3 to 1) + (0 until 8).map { (it % 4) to (2 + it / 4) }
+        // A tablet gets a wider grid (6 by 5): apps fill the four columns beside the date, then a row below.
+        val tablet = platform.tablet
+        val cols = if (tablet) 6 else 4
+        val slots = (0 until 2 * (cols - 2)).map { (2 + it % (cols - 2)) to (it / (cols - 2)) } + (0 until 2 * cols).map { (it % cols) to (2 + it / cols) }
         val main = mutableListOf<HomeItem>(HomeItem.Widget(newId(), WidgetKind.DATE, 0, 0, 2, 2))
-        picks.take(slots.size).forEachIndexed { i, k -> main += HomeItem.App(newId(), k, slots[i].first, slots[i].second) }
-        val info = HomePage(newId(), listOf(
+        picks.take(minOf(12, slots.size)).forEachIndexed { i, k -> main += HomeItem.App(newId(), k, slots[i].first, slots[i].second) }
+        val info = HomePage(newId(), if (tablet) listOf(
+            HomeItem.Widget(newId(), WidgetKind.AGENDA, 0, 0, 4, 2),
+            HomeItem.Widget(newId(), WidgetKind.WEATHER, 4, 0, 2, 2),
+            HomeItem.Widget(newId(), WidgetKind.BATTERY, 0, 2, 2, 2),
+            HomeItem.Widget(newId(), WidgetKind.MUSIC, 2, 2, 4, 2),
+        ) else listOf(
             HomeItem.Widget(newId(), WidgetKind.AGENDA, 0, 0, 4, 2),
             HomeItem.Widget(newId(), WidgetKind.WEATHER, 0, 2, 2, 2),
             HomeItem.Widget(newId(), WidgetKind.BATTERY, 2, 2, 2, 2),
             HomeItem.Widget(newId(), WidgetKind.MUSIC, 0, 4, 4, 2),
         ))
-        updateLayout { HomeLayout(pages = listOf(HomePage(newId(), main), info), dock = dock, columns = 4, rows = 6) }
+        updateLayout { HomeLayout(pages = listOf(HomePage(newId(), main), info), dock = dock, columns = cols, rows = if (tablet) 5 else 6) }
     }
 
     /** One-time move to Rovian Spatial (v3) for existing installs; personal themes and data are kept. */
@@ -236,7 +247,7 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
             island = false, nebulaEnabled = false, showLabels = false, iconSize = 1f,
             wallpaper = prefs.wallpaper.copy(kind = com.rovian.forma.model.WallpaperKind.THEME),
         )
-        layout = HomeLayout()
+        layout = emptyLayout()
         persist()
     }
 
@@ -458,7 +469,7 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
         prefs = b.prefs; layout = b.layout; profiles = b.profiles; persist(); true
     } catch (e: Throwable) { false }
 
-    fun resetLayout() { updateLayout { HomeLayout() }; ensureLayout(platform.apps.value) }
+    fun resetLayout() { updateLayout { emptyLayout() }; ensureLayout(platform.apps.value) }
 
     // ---- Weather (Open-Meteo, cached, no location tracking) -----------------------------
 
