@@ -189,6 +189,20 @@ private fun LazyListScope.mainPage(store: FormaStore, nav: FormaNav, query: Stri
 private fun LazyListScope.homePage(store: FormaStore, nav: FormaNav) {
     val prefs = store.prefs
     val layout = store.layout
+    item {
+        if (com.rovian.forma.design.LocalFormFactor.current == com.rovian.forma.design.FormFactor.TABLET) {
+            SectionTitle("Tablet")
+            GroupCard {
+                ToggleRow("Menu bar", "Forma's menus, search and the Control Centre along the top of Home, like a laptop", prefs.menuBar) { v ->
+                    store.updatePrefs { it.copy(menuBar = v) }
+                }
+            }
+            Column(Modifier.padding(horizontal = Space.s3, vertical = Space.s2)) {
+                Muted("Keyboard shortcuts", TypeScale.caption)
+                Shortcuts.all.forEach { (keys, what) -> Muted("$keys: $what", TypeScale.callout) }
+            }
+        }
+    }
     item { SectionTitle("Icons") }
     item { IconSizeChooser(store) }
     item { SectionTitle("Grid") }

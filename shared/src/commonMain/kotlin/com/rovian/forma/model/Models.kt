@@ -233,6 +233,8 @@ data class Prefs(
     val motionIntensity: Float = 1f,
     /** HyperOH, the frame-pacing engine (tuned motion, icon sizes and a frame guard on Android 8 and weaker phones). */
     val hyperOH: Boolean = true,
+    /** Tablets: the laptop-style menu bar along the top of Home. */
+    val menuBar: Boolean = true,
     val swipeDown: SwipeDownAction = SwipeDownAction.CONTROL_CENTRE,
     val centreMode: CentreMode = CentreMode.UNIFIED,
     val grouping: NotificationGrouping = NotificationGrouping.INTELLIGENT,

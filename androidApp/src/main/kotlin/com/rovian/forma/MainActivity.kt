@@ -186,6 +186,54 @@ class MainActivity : ComponentActivity(), ActivityHost {
     }
     override fun onPause() { HyperOhAndroid.detach(this); super.onPause() }
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean { HyperOhAndroid.noteTouch(ev); return super.dispatchTouchEvent(ev) }
+
+    // ---- keyboard (tablets with a keyboard work like a laptop; the list is Shortcuts.all) ----------------------
+
+    override fun dispatchKeyEvent(e: android.view.KeyEvent): Boolean {
+        if (e.action == android.view.KeyEvent.ACTION_DOWN && e.repeatCount == 0 && shortcut(e)) return true
+        return super.dispatchKeyEvent(e)
+    }
+
+    private fun shortcut(e: android.view.KeyEvent): Boolean {
+        val nav = app.nav
+        val mod = e.isCtrlPressed || e.isMetaPressed
+        val top = nav.top
+        fun open(r: com.rovian.forma.ui.Route) { if (top != r) nav.push(r) }
+        when {
+            mod && e.keyCode == android.view.KeyEvent.KEYCODE_SPACE -> if (top !is com.rovian.forma.ui.Route.Search) nav.push(com.rovian.forma.ui.Route.Search())
+            mod && e.keyCode == android.view.KeyEvent.KEYCODE_COMMA -> open(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.MAIN))
+            mod && e.keyCode == android.view.KeyEvent.KEYCODE_L -> open(com.rovian.forma.ui.Route.Library)
+            mod && e.keyCode == android.view.KeyEvent.KEYCODE_N -> open(com.rovian.forma.ui.Route.Centre(com.rovian.forma.ui.CentreTab.NOTIFICATIONS))
+            mod && e.keyCode == android.view.KeyEvent.KEYCODE_J -> open(com.rovian.forma.ui.Route.Centre(com.rovian.forma.ui.CentreTab.CONTROLS))
+            mod && e.keyCode == android.view.KeyEvent.KEYCODE_H -> nav.home()
+            !mod && e.keyCode == android.view.KeyEvent.KEYCODE_ESCAPE -> return nav.back()
+            // Typing on Home starts a search with what you typed (like Spotlight). Letters and digits only.
+            !mod && !e.isAltPressed && top == null && !nav.editMode && app.store.prefs.onboarded &&
+                e.device?.let { !it.isVirtual && it.keyboardType == android.view.InputDevice.KEYBOARD_TYPE_ALPHABETIC } == true -> {
+                val c = e.unicodeChar
+                if (c == 0 || !Character.isLetterOrDigit(c)) return false
+                nav.push(com.rovian.forma.ui.Route.Search(query = String(Character.toChars(c))))
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    /** Lists Forma's shortcuts in Android's own keyboard shortcut helper (Meta + /). */
+    override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>, menu: android.view.Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        val ctrl = android.view.KeyEvent.META_CTRL_ON
+        fun k(label: String, code: Int, mods: Int) = android.view.KeyboardShortcutInfo(label, code, mods)
+        data.add(android.view.KeyboardShortcutGroup("Rovian Forma", listOf(
+            k("Search", android.view.KeyEvent.KEYCODE_SPACE, ctrl),
+            k("Settings", android.view.KeyEvent.KEYCODE_COMMA, ctrl),
+            k("All apps", android.view.KeyEvent.KEYCODE_L, ctrl),
+            k("Notifications", android.view.KeyEvent.KEYCODE_N, ctrl),
+            k("Control Centre", android.view.KeyEvent.KEYCODE_J, ctrl),
+            k("Home", android.view.KeyEvent.KEYCODE_H, ctrl),
+            k("Back", android.view.KeyEvent.KEYCODE_ESCAPE, 0),
+        )))
+    }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); app.platform.trimMemory(level) }
     @Suppress("DEPRECATION")
     override fun onLowMemory() { super.onLowMemory(); app.platform.trimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) }

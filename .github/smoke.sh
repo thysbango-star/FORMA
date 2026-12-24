@@ -40,6 +40,28 @@ adb exec-out screencap -p > $OUT/09-exo.png
 adb shell input swipe 540 1700 540 700 400
 sleep 2
 adb exec-out screencap -p > $OUT/09-exo-more.png
+# Laptop features: Ctrl Space opens Search (Android 13+ can inject key combinations), and on a tablet the menu
+# bar's Apps menu.
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home
+sleep 3
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then
+  adb shell input keycombination 113 62 && sleep 2 && adb exec-out screencap -p > $OUT/10-ctrl-space.png
+  adb shell input keyevent 111; sleep 2
+fi
+SIZE=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1)
+if [ "${SIZE%%x*}" -ge 1600 ] 2>/dev/null; then
+  adb shell uiautomator dump /sdcard/home.xml >/dev/null 2>&1 && adb pull /sdcard/home.xml $OUT/home-tree.xml >/dev/null 2>&1
+  XY=$(python3 - "$OUT/home-tree.xml" <<'PY'
+import re, sys
+try: s = open(sys.argv[1]).read()
+except OSError: s = ""
+m = re.search(r'text="Apps"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+print(f"{(int(m[1]) + int(m[3])) // 2} {(int(m[2]) + int(m[4])) // 2}" if m else "")
+PY
+)
+  adb exec-out screencap -p > $OUT/10-menu-bar.png
+  if [ -n "$XY" ]; then adb shell input tap $XY; sleep 2; adb exec-out screencap -p > $OUT/10-menu-bar-apps.png; adb shell input keyevent 4; sleep 1; fi
+fi
 # The app drawer: swipe sideways from "All apps" to the next categories.
 adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route library
 sleep 4

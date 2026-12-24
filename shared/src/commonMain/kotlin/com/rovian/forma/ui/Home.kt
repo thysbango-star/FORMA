@@ -134,6 +134,7 @@ fun HomeScreen(store: FormaStore, nav: FormaNav, images: WallpaperImages) {
         }
         Column(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(top = LocalMenuBarInset.current)
                 .pointerInput(prefs.swipeDown, prefs.centreMode) {
                     var total = 0f
                     var startX = 0f

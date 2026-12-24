@@ -225,9 +225,9 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
 
     override fun cachedIcon(app: AppInfo): IconLayers? = iconCache.get(app.key)
 
-    /** Edge, in pixels, icon layers are decoded at: HyperOH's tier cap, and never more than the biggest slot (72 dp). */
+    /** Edge, in pixels, icon layers are decoded at: HyperOH's tier cap, and never more than the biggest slot (94 dp: a 72 dp tile at 130%). */
     private val iconPx: Int
-        get() = com.rovian.forma.perf.HyperOH.profile.iconPx.coerceAtMost((72 * ctx.resources.displayMetrics.density).toInt().coerceAtLeast(96))
+        get() = com.rovian.forma.perf.HyperOH.profile.iconPx.coerceAtMost((94 * ctx.resources.displayMetrics.density).toInt().coerceAtLeast(96))
 
     /** Gives icon memory back when Android is short of it (not merely because Home went behind an app). */
     fun trimMemory(level: Int) {

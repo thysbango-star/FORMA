@@ -43,6 +43,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
@@ -209,7 +210,18 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
                         // reads it, so nothing draws Home into itself.
                         val live = rememberLiveBackdrop()
                         val canBlur = store.platform.liveBlur && !fx.solid && !fx.reduceTransparency
-                        Box(Modifier.fillMaxSize().liveBackdropSource(live)) { Adaptive { HomeScreen(store, nav, images) } }
+                        Box(Modifier.fillMaxSize().liveBackdropSource(live)) {
+                            Adaptive {
+                                // Tablets: a laptop-style menu bar along the top of Home (iPadOS 26), and Home makes room for it.
+                                val bar = com.rovian.forma.design.LocalFormFactor.current == com.rovian.forma.design.FormFactor.TABLET && store.prefs.menuBar
+                                CompositionLocalProvider(LocalMenuBarInset provides if (bar) (MENU_BAR_HEIGHT + 8).dp else 0.dp) {
+                                    HomeScreen(store, nav, images)
+                                }
+                                if (bar && nav.top == null && !nav.editMode) {
+                                    MenuBar(store, nav, Modifier.windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.statusBars))
+                                }
+                            }
+                        }
                         CompositionLocalProvider(LocalLiveBackdrop provides live.takeIf { canBlur }) {
                             Overlays(store, nav, images)
                             nav.pull?.let { CentrePullLayer(store, nav, it) }

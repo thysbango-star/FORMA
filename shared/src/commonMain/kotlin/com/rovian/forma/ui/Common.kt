@@ -484,8 +484,12 @@ fun RovianTextField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) { Icon(leading, null, tint = p.inkMuted, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(Space.s2)) }
+        // The cursor starts after any text already there (type-to-search hands Search its first letter), and moves to
+        // the end when the text is replaced from outside (voice, a suggestion).
+        var state by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(value, androidx.compose.ui.text.TextRange(value.length))) }
+        val shown = if (state.text == value) state else androidx.compose.ui.text.input.TextFieldValue(value, androidx.compose.ui.text.TextRange(value.length))
         androidx.compose.foundation.text.BasicTextField(
-            value, onChange, singleLine = singleLine,
+            shown, { state = it; if (it.text != value) onChange(it.text) }, singleLine = singleLine,
             textStyle = TypeScale.body.copy(color = p.ink),
             cursorBrush = androidx.compose.ui.graphics.SolidColor(p.accent),
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
