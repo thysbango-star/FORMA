@@ -49,7 +49,7 @@ adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home
 sleep 3; calm
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then
   adb shell input keycombination 113 62 && sleep 2 && adb exec-out screencap -p > $OUT/10-ctrl-space.png
-  adb shell input keyevent 111; sleep 2
+  adb shell input keyevent 111; sleep 1; adb shell input keyevent 111; sleep 2   # the first Esc closes the on-screen keyboard
 fi
 SIZE=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1)
 if [ "${SIZE%%x*}" -ge 1600 ] 2>/dev/null; then
