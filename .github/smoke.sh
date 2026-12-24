@@ -31,7 +31,7 @@ adb shell su 0 ls -l /data/data/com.rovian.forma/cache/apps/ > $OUT/soreno-cache
 # EXO: install real Rovian apps the way people do (downloaded from GitHub, not from Soreno) and check EXO finds them.
 for spec in "thysbango-star/Nude RovianDefender.apk" "thysbango-star/Soreno Soreno.apk" "thysbango-star/nebula Nebula.apk"; do
   set -- $spec
-  url=$(curl -s "https://api.github.com/repos/$1/releases?per_page=5" | jq -r --arg n "$2" '[.[] | .assets[] | select(.name == $n)][0].browser_download_url // empty')
+  url=$(curl -s ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} "https://api.github.com/repos/$1/releases?per_page=5" | jq -r --arg n "$2" '[.[] | .assets[] | select(.name == $n)][0].browser_download_url // empty')
   [ -n "$url" ] && curl -sL -o "/tmp/$2" "$url" && adb install -r "/tmp/$2" > "$OUT/exo-install-$2.txt" 2>&1 || true
 done
 adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route exo
