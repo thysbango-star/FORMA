@@ -206,7 +206,7 @@ object RovianApps {
         Triple("Nude Browser", "os.nude.browser", "thysbango-star/Nude" to "Nude-Android.apk"),
         Triple("PassGate", "os.rovian.passgate", "thysbango-star/Nude" to "PassGate.apk"),
         Triple("BootUp", "com.rovian.bootup", "thysbango-star/FORMA" to "Rovian-BootUp.apk"),
-        Triple("Rovian Workspace", "com.rovian.workspace", "thysbango-star/Rovian-Workspace" to "Rovian-Workspace.apk"),
+        Triple("Rovian Workspace", "com.rovian.workspace", "thysbango-star/FORMA" to "Rovian-Workspace.apk"),
     )
 
     fun installed(ctx: Context): List<App> = known.mapNotNull { (name, pkg, rel) ->

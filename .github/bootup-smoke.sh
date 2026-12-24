@@ -36,3 +36,31 @@ cat $OUT/bootup-log.txt
 grep -E "FATAL EXCEPTION" -A 30 $OUT/logcat.txt > $OUT/crashes.txt || true
 if grep -q "Process: $PKG" $OUT/crashes.txt; then echo "BootUp crashed"; head -60 $OUT/crashes.txt; exit 1; fi
 echo "No crashes."
+
+# Rovian Workspace on Android 8: open it, let the web app load, and show what a person sees.
+if [ -f Rovian-Workspace.apk ]; then
+  WS=com.rovian.workspace
+  adb install -r Rovian-Workspace.apk > $OUT/workspace-install.txt 2>&1 || cat $OUT/workspace-install.txt
+  adb shell dumpsys package com.google.android.webview | grep -m1 versionName > $OUT/workspace-webview.txt || true
+  adb logcat -c
+  adb shell am start -W -n $WS/.MainActivity
+  sleep 3; shot workspace-01-opening
+  sleep 20; shot workspace-02-loaded
+  # On an emulator with the old built-in web engine the app offers the update: try anyway, to see the page itself.
+  adb shell uiautomator dump /sdcard/ws.xml >/dev/null 2>&1 && adb pull /sdcard/ws.xml $OUT/workspace-screen.xml >/dev/null 2>&1
+  XY=$(python3 - "$OUT/workspace-screen.xml" <<'PY'
+import re, sys
+try:
+    s = open(sys.argv[1]).read()
+except OSError:
+    s = ""
+m = re.search(r'text="Try anyway"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+print(f"{(int(m[1]) + int(m[3])) // 2} {(int(m[2]) + int(m[4])) // 2}" if m else "")
+PY
+)
+  if [ -n "$XY" ]; then adb shell input tap $XY; sleep 20; shot workspace-03-anyway; fi
+  adb logcat -d > $OUT/workspace-logcat.txt
+  grep -E "FATAL EXCEPTION" -A 30 $OUT/workspace-logcat.txt > $OUT/workspace-crashes.txt || true
+  if grep -q "Process: $WS" $OUT/workspace-crashes.txt; then echo "Rovian Workspace crashed"; head -60 $OUT/workspace-crashes.txt; exit 1; fi
+  echo "Rovian Workspace: no crashes."
+fi

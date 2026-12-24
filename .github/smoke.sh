@@ -33,6 +33,9 @@ for spec in "thysbango-star/Nude RovianDefender.apk" "thysbango-star/Soreno Sore
 done
 adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route exo
 sleep 5
+# Installing apps can leave the emulator's own launcher "not responding" in the background; its dialog would cover
+# the screenshot, so wait it out (Back chooses Wait).
+for i in 1 2 3; do adb shell dumpsys window windows | grep -q "Application Not Responding" && { adb shell input keyevent 4; sleep 2; }; done
 adb exec-out screencap -p > $OUT/09-exo.png
 adb shell input swipe 540 1700 540 700 400
 sleep 2
