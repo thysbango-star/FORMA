@@ -285,7 +285,7 @@ class MainActivity : ComponentActivity() {
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
     }
 
-    private fun buildUpdate(pkg: String, version: String?): View = FrameLayout(this).apply {
+    private fun buildUpdate(pkg: String, version: String?): View = FrameLayout(this).apply screen@{
         setBackgroundColor(Color.parseColor("#F9FAFB"))
         isClickable = true
         addView(LinearLayout(context).apply {
@@ -309,7 +309,7 @@ class MainActivity : ComponentActivity() {
             })
             addView(Button(context, null, android.R.attr.borderlessButtonStyle).apply {
                 text = "Try anyway"; isAllCaps = false
-                setOnClickListener { (this@apply.parent.parent as View).visibility = View.GONE; splash.visibility = View.VISIBLE; start(null) }
+                setOnClickListener { this@screen.visibility = View.GONE; splash.visibility = View.VISIBLE; start(null) }
             })
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
     }

@@ -421,7 +421,7 @@ fun Stage(st: ImageState, pager: PagerState, reduced: Boolean, modifier: Modifie
             } else {
                 EmptyStage(st, Modifier.fillMaxSize())
             }
-            AnimatedVisibility(st.busy, enter = fadeIn(tween(220)), exit = fadeOut(tween(320))) { LiquidBusy(reduced, "Making your picture", Modifier.fillMaxSize()) }
+            Fade(st.busy) { LiquidBusy(reduced, "Making your picture", Modifier.fillMaxSize()) }
         }
         Orbit(st.concepts, side, reduced) { st.concepts.remove(it) }
         if (st.results.size > 1) {
@@ -479,6 +479,12 @@ fun Orbit(concepts: List<Concept>, side: Dp, reduced: Boolean, onRemove: (Concep
             ) { Text(c.emoji, fontSize = 22.sp) }
         }
     }
+}
+
+/** Fades content in and out (outside any Column or Row, so it is the plain AnimatedVisibility). */
+@Composable
+fun Fade(visible: Boolean, content: @Composable () -> Unit) {
+    AnimatedVisibility(visible, enter = fadeIn(tween(220)), exit = fadeOut(tween(320))) { content() }
 }
 
 @Composable
@@ -670,9 +676,7 @@ fun EmojiTab(
                     }
                     else -> Text("Pick up to three emoji to mix, or describe a new one.", color = S.muted, textAlign = TextAlign.Center, modifier = Modifier.padding(36.dp))
                 }
-                AnimatedVisibility(st.busy, enter = fadeIn(tween(220)), exit = fadeOut(tween(320))) {
-                    LiquidBusy(reduced, "Mixing", Modifier.fillMaxSize().clip(CircleShape))
-                }
+                Fade(st.busy) { LiquidBusy(reduced, "Mixing", Modifier.fillMaxSize().clip(CircleShape)) }
             }
         }
         AnimatedVisibility(st.result != null) {
