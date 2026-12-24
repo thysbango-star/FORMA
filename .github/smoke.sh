@@ -84,6 +84,14 @@ adb shell dumpsys gfxinfo com.rovian.forma reset > /dev/null
 for i in 1 2 3 4 5; do adb shell input swipe 900 1300 150 1300 160; sleep 0.5; done
 for i in 1 2 3 4 5; do adb shell input swipe 150 1300 900 1300 160; sleep 0.5; done
 adb shell dumpsys gfxinfo com.rovian.forma > $OUT/hyperoh-swipes.txt
+# Then finger-speed drags (400 ms each, like a person), filmed so the motion can be checked frame by frame.
+adb shell screenrecord --time-limit 9 /sdcard/drawer-swipes.mp4 &
+REC=$!
+sleep 1
+for i in 1 2 3; do adb shell input swipe 900 1300 150 1300 400; sleep 0.7; done
+for i in 1 2 3; do adb shell input swipe 150 1300 900 1300 400; sleep 0.7; done
+wait $REC 2>/dev/null; sleep 1
+adb pull /sdcard/drawer-swipes.mp4 $OUT/drawer-swipes.mp4 > /dev/null 2>&1 || true
 adb shell am start -W -a android.settings.SETTINGS > $OUT/hyperoh-launch.txt
 sleep 2
 adb shell dumpsys gfxinfo com.rovian.forma reset > /dev/null

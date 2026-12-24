@@ -64,6 +64,18 @@ object HyperOH {
     var interventions by mutableStateOf(0)
         private set
 
+    /** What the guard has decided; it reaches the screen only through [settle], once nothing is moving. */
+    @Volatile private var wanted = false
+
+    /**
+     * Applies the guard's decision. The platform calls this once frames have stopped for a moment: changing effects
+     * redraws the whole screen, which must never happen in the middle of a swipe or an animation.
+     */
+    fun settle() {
+        if (!active) wanted = false
+        if (wanted != lightened) { lightened = wanted; if (wanted) interventions++ }
+    }
+
     private const val WINDOW = 60
     private var frames = 0
     private var slow = 0
@@ -78,7 +90,7 @@ object HyperOH {
      * thread, so it only counts; the state flips at most once per 60-frame window.
      */
     fun onFrame(totalMs: Float) {
-        if (!active) { if (lightened) lightened = false; return }
+        if (!active) { wanted = false; return }
         frames++
         if (totalMs > budgetMs * 1.5f) slow++
         if (frames < WINDOW) return
@@ -87,17 +99,17 @@ object HyperOH {
         val p = profile
         if (share > p.slowShare) {
             goodWindows = 0
-            if (++badWindows >= 2 && !lightened) { lightened = true; interventions++ }
+            if (++badWindows >= 2) wanted = true
         } else if (share < 0.05f) {
             badWindows = 0
-            if (lightened && ++goodWindows >= 4) { lightened = false; goodWindows = 0 }
+            if (wanted && ++goodWindows >= 4) { wanted = false; goodWindows = 0 }
         } else {
             badWindows = 0; goodWindows = 0
         }
     }
 
     /** Pure check for tests: how a run of frame times would leave the guard. */
-    internal fun resetGuard() { frames = 0; slow = 0; badWindows = 0; goodWindows = 0; lightened = false; interventions = 0; budgetMs = 1000f / 60f }
+    internal fun resetGuard() { frames = 0; slow = 0; badWindows = 0; goodWindows = 0; wanted = false; lightened = false; interventions = 0; budgetMs = 1000f / 60f }
 
     /** Tier from the phone's memory and Android version (the platform passes what it knows). */
     fun tierFor(totalMemBytes: Long, lowRam: Boolean, sdk: Int): HyperTier {

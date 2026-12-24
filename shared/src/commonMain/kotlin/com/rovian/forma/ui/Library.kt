@@ -153,13 +153,20 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
         }
     }
     val pager = rememberPagerState { pages.size }
-    val page = pages.getOrElse(pager.currentPage) { DrawerPage.All }
-    fun appsFor(pg: DrawerPage): List<AppInfo> = when (pg) {
-        DrawerPage.All -> visible.sortedBy { it.label.lowercase() }
-        DrawerPage.Recent -> recents
-        is DrawerPage.Category -> visible.filter { it.category == pg.category }.sortedBy { it.label.lowercase() }
-        DrawerPage.Hidden -> all.filter { it.key in prefs.hiddenApps }.sortedBy { it.label.lowercase() }
+    // Each page's apps are worked out once, not on every frame of a swipe.
+    val pageApps: Map<String, List<AppInfo>> = remember(pages, visible, recents, all, prefs.hiddenApps) {
+        pages.associate { pg ->
+            pg.key to when (pg) {
+                DrawerPage.All -> visible.sortedBy { it.label.lowercase() }
+                DrawerPage.Recent -> recents
+                is DrawerPage.Category -> visible.filter { it.category == pg.category }.sortedBy { it.label.lowercase() }
+                DrawerPage.Hidden -> all.filter { it.key in prefs.hiddenApps }.sortedBy { it.label.lowercase() }
+            }
+        }
     }
+    fun appsFor(pg: DrawerPage): List<AppInfo> = pageApps[pg.key].orEmpty()
+    val pinned = remember(prefs.pinnedApps, all) { prefs.pinnedApps.mapNotNull { store.appByKey(it) } }
+    val suggested = remember(all, prefs.lastLaunched, cols) { store.suggestions(cols) }
     val matches = remember(query, visible) {
         if (query.isBlank()) emptyList()
         else visible.filter { it.label.contains(query, true) || it.packageName.contains(query, true) }
@@ -168,14 +175,8 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
 
     Box(Modifier.fillMaxSize().overlaySurface()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))) {
-            Row(Modifier.fillMaxWidth().padding(start = Space.s6, end = Space.s4, top = Space.s4, bottom = Space.s2), verticalAlignment = Alignment.Bottom) {
-                val searching = query.isNotBlank()
-                val count = if (searching) matches.size else appsFor(page).size
-                Column(Modifier.weight(1f)) {
-                    T(if (searching) "Results" else page.title, TypeScale.title1, maxLines = 1)
-                    Muted(if (count == 1) "1 app" else "$count apps", TypeScale.callout)
-                }
-                RoundIconButton(Icons.Rounded.KeyboardArrowDown, "Close", onClick = { nav.back() })
+            if (query.isNotBlank()) {
+                DrawerTitle("Results", matches.size, Modifier.fillMaxWidth()) { RoundIconButton(Icons.Rounded.KeyboardArrowDown, "Close", onClick = { nav.back() }) }
             }
             Box(Modifier.weight(1f)) {
                 if (query.isNotBlank()) {
@@ -185,17 +186,23 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
                         }
                     }
                 } else {
-                    HorizontalPager(pager, Modifier.fillMaxSize(), key = { pages[it].key }, beyondViewportPageCount = 0) { i ->
+                    // Each category is its own page and its name travels with it, so a swipe moves one whole page
+                    // under your finger. The pages either side are built before you swipe, so the first frame of
+                    // a swipe has nothing to build (that was the stall, then jump, on slower tablets).
+                    HorizontalPager(pager, Modifier.fillMaxSize(), key = { pages[it].key }, beyondViewportPageCount = 1) { i ->
                         val pg = pages[i]
-                        val top = if (pg == DrawerPage.All) {
-                            val pinned = prefs.pinnedApps.mapNotNull { store.appByKey(it) }
-                            buildList {
-                                if (pinned.isNotEmpty()) add("Pinned" to pinned)
-                                store.suggestions(cols).takeIf { it.isNotEmpty() }?.let { add("Suggested for now" to it) }
-                            }
+                        val top = if (pg == DrawerPage.All) buildList {
+                            if (pinned.isNotEmpty()) add("Pinned" to pinned)
+                            if (suggested.isNotEmpty()) add("Suggested for now" to suggested)
                         } else emptyList()
-                        AppGrid(store, nav, appsFor(pg), cols, top = top, offerSoreno = pg == DrawerPage.All, onLong = { actions = it })
+                        Column(Modifier.fillMaxSize()) {
+                            DrawerTitle(pg.title, appsFor(pg).size, Modifier.fillMaxWidth().padding(end = 52.dp)) {}
+                            Box(Modifier.weight(1f)) {
+                                AppGrid(store, nav, appsFor(pg), cols, top = top, offerSoreno = pg == DrawerPage.All, onLong = { actions = it })
+                            }
+                        }
                     }
+                    RoundIconButton(Icons.Rounded.KeyboardArrowDown, "Close", Modifier.align(Alignment.TopEnd).padding(top = Space.s4 + 6.dp, end = Space.s4), onClick = { nav.back() })
                 }
             }
             if (query.isBlank() && pages.size > 1) {
@@ -230,6 +237,18 @@ fun AppLibrary(store: FormaStore, nav: FormaNav) {
                 if (!app.isSystem) MenuRow(Icons.Rounded.Delete, "Uninstall", danger = true) { go { store.platform.uninstall(app) } }
             }
         }
+    }
+}
+
+/** The page's name, large, and how many apps it holds. */
+@Composable
+private fun DrawerTitle(title: String, count: Int, modifier: Modifier, trailing: @Composable () -> Unit) {
+    Row(modifier.padding(start = Space.s6, end = Space.s4, top = Space.s4, bottom = Space.s2), verticalAlignment = Alignment.Bottom) {
+        Column(Modifier.weight(1f)) {
+            T(title, TypeScale.title1, maxLines = 1)
+            Muted(if (count == 1) "1 app" else "$count apps", TypeScale.callout)
+        }
+        trailing()
     }
 }
 

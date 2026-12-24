@@ -23,6 +23,7 @@ object HyperOhAndroid {
     private const val TAG = "HyperOH"
     private var thread: HandlerThread? = null
     private var listener: Window.OnFrameMetricsAvailableListener? = null
+    private var settleRunnable: Runnable? = null
 
     // Where the last tap landed (screen pixels), written on every touch-up without allocating.
     @Volatile private var tapX = -1f
@@ -46,14 +47,21 @@ object HyperOhAndroid {
         val hz = activity.windowManager.defaultDisplay.refreshRate
         HyperOH.setRefreshRate(hz)
         val t = thread ?: HandlerThread("HyperOH-frames").also { it.start(); thread = it }
-        var wasLightened = HyperOH.lightened
+        val handler = Handler(t.looper)
+        // The guard's decision is applied only after frames have stopped for 300 ms (a swipe or animation is over),
+        // because changing effects redraws the whole screen.
+        val settle = settleRunnable ?: Runnable {
+            val before = HyperOH.lightened
+            HyperOH.settle()
+            if (HyperOH.lightened != before) Log.i(TAG, if (HyperOH.lightened) "frames behind: lighter effects" else "frames recovered: full effects")
+        }.also { settleRunnable = it }
         val l = Window.OnFrameMetricsAvailableListener { _, metrics, _ ->
             if (metrics.getMetric(FrameMetrics.FIRST_DRAW_FRAME) == 1L) return@OnFrameMetricsAvailableListener
             HyperOH.onFrame(metrics.getMetric(FrameMetrics.TOTAL_DURATION) / 1_000_000f)
-            val now = HyperOH.lightened
-            if (now != wasLightened) { wasLightened = now; Log.i(TAG, if (now) "frames behind: lighter effects" else "frames recovered: full effects") }
+            handler.removeCallbacks(settle)
+            handler.postDelayed(settle, 300)
         }
-        runCatching { activity.window.addOnFrameMetricsAvailableListener(l, Handler(t.looper)); listener = l }
+        runCatching { activity.window.addOnFrameMetricsAvailableListener(l, handler); listener = l }
     }
 
     fun detach(activity: Activity) {
