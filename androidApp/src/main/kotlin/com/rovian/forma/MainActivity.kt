@@ -136,6 +136,7 @@ class MainActivity : ComponentActivity(), ActivityHost {
             "wallpaper" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.WallpaperStudio) }
             "motion" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.MOTION)) }
             "apps" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.APPS)) }
+            "exo" -> { app.nav.home(); app.nav.push(com.rovian.forma.ui.Route.Settings(com.rovian.forma.ui.SettingsPage.EXO)) }
         }
         // CI only: a theme and an icon look, so the emulator can photograph Home in each (LOOK:TONE, or "off").
         intent.getStringExtra("forma_theme")?.let { app.store.applyTheme(it) }

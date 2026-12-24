@@ -73,6 +73,10 @@ import com.rovian.forma.model.ContactHit
 import com.rovian.forma.model.ControlKind
 import com.rovian.forma.model.ControlTile
 import com.rovian.forma.model.ExoCapability
+import com.rovian.forma.model.RovianApps
+import com.rovian.forma.model.RovianApp
+import com.rovian.forma.model.InstallSource
+import com.rovian.forma.model.InstalledRovianApp
 import com.rovian.forma.model.FormaNotification
 import com.rovian.forma.model.LaunchMode
 import com.rovian.forma.model.MediaAction
@@ -971,7 +975,11 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
 
     // ---- EXO -----------------------------------------------------------------------------
 
-    override fun exoCapabilities(): List<ExoCapability> = try {
+    override fun exoCapabilities(): List<ExoCapability> = registeredCapabilities() +
+        RovianApps.all.filter { a -> try { pm.getPackageInfo(a.packageName, 0); true } catch (_: Throwable) { false } }
+            .flatMap { builtinActions(it) }.filter { it.builtin != "open" }
+
+    private fun registeredCapabilities(): List<ExoCapability> = try {
         pm.queryIntentActivities(Intent(EXO_ACTION), PackageManager.GET_META_DATA).map { r ->
             val md = r.activityInfo.metaData
             ExoCapability(
@@ -984,12 +992,64 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         }
     } catch (_: Throwable) { emptyList() }
 
+    /**
+     * Rovian apps, found by package name so an app installed from GitHub, a file or Soreno all show. Each lists what
+     * it registered with EXO, plus the actions EXO knows from its own public intents.
+     */
+    override fun rovianApps(): List<InstalledRovianApp> {
+        val registered = registeredCapabilities()
+        return RovianApps.all.mapNotNull { app ->
+            val info = try { pm.getPackageInfo(app.packageName, 0) } catch (_: Throwable) { null } ?: return@mapNotNull null
+            if (info.applicationInfo?.enabled == false) return@mapNotNull null
+            val installer = try {
+                if (Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(app.packageName).installingPackageName
+                else @Suppress("DEPRECATION") pm.getInstallerPackageName(app.packageName)
+            } catch (_: Throwable) { null }
+            val source = when (installer) {
+                "com.rovian.soreno" -> InstallSource.SORENO
+                ctx.packageName -> InstallSource.FORMA
+                "com.android.vending" -> InstallSource.PLAY
+                null, "com.google.android.packageinstaller", "com.android.packageinstaller", "com.android.shell" -> InstallSource.FILE
+                else -> if (installer.contains("packageinstaller")) InstallSource.FILE else InstallSource.OTHER
+            }
+            val mine = registered.filter { it.packageName == app.packageName }
+            InstalledRovianApp(app, info.versionName ?: "", source, mine.isNotEmpty(), mine + builtinActions(app))
+        }
+    }
+
+    /** What EXO can do in an app through the intents the app already accepts (checked against its manifest). */
+    private fun builtinActions(app: RovianApp): List<ExoCapability> {
+        fun cap(id: String, label: String) = ExoCapability(app.packageName, app.name, id, label, "", builtin = id)
+        val list = mutableListOf(cap("open", "Open"))
+        fun accepts(i: Intent) = try { pm.queryIntentActivities(i.setPackage(app.packageName), 0).isNotEmpty() } catch (_: Throwable) { false }
+        if (accepts(Intent(Intent.ACTION_VIEW, Uri.parse("https://rovian.app")))) list += cap("open-page", "Open a page")
+        if (accepts(Intent(Intent.ACTION_WEB_SEARCH))) list += cap("search", "Search the web")
+        if (app.id == "defender" && accepts(Intent(Intent.ACTION_SEND).setType("text/plain"))) list += cap("check", "Check a link")
+        if (app.id == "defender") list += cap("privacy", "Privacy and calls")
+        if (app.id == "soreno") list += cap("updates", "Check for updates")
+        return list
+    }
+
     override fun invokeCapability(cap: ExoCapability, payload: String?) {
+        if (cap.builtin != null) { invokeBuiltin(cap, payload); return }
         try {
             start(Intent(EXO_ACTION).setComponent(ComponentName(cap.packageName, cap.action))
                 .putExtra("com.rovian.exo.extra.CAPABILITY", cap.capability)
                 .apply { if (payload != null) putExtra("com.rovian.exo.extra.PAYLOAD", payload) })
         } catch (_: Throwable) {}
+    }
+
+    private fun invokeBuiltin(cap: ExoCapability, payload: String?) {
+        val p = cap.packageName
+        val i: Intent? = when (cap.builtin) {
+            "open", "updates" -> pm.getLaunchIntentForPackage(p)
+            "privacy" -> pm.getLaunchIntentForPackage(p)?.putExtra("tab", "privacy")
+            "open-page" -> Intent(Intent.ACTION_VIEW, Uri.parse(payload?.let { if (it.startsWith("http")) it else "https://$it" } ?: "https://www.google.com")).setPackage(p)
+            "search" -> Intent(Intent.ACTION_WEB_SEARCH).putExtra(android.app.SearchManager.QUERY, payload ?: "").setPackage(p)
+            "check" -> if (payload.isNullOrBlank()) pm.getLaunchIntentForPackage(p) else Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, payload).setPackage(p)
+            else -> null
+        }
+        try { if (i != null) start(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) {}
     }
 
     override fun publishTheme(json: String) {

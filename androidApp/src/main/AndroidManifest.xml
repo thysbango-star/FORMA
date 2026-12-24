@@ -29,6 +29,18 @@
         <intent>
             <action android:name="com.rovian.exo.action.CAPABILITY" />
         </intent>
+        <!-- EXO finds Rovian apps by package name, however they were installed (Android 11+ needs them listed). -->
+        <package android:name="com.nebula.assistant" />
+        <package android:name="com.rovian.soreno" />
+        <package android:name="os.rovian.defender" />
+        <package android:name="os.nude.browser" />
+        <package android:name="os.rovian.passgate" />
+        <package android:name="os.nude.companion" />
+        <package android:name="app.wave.android" />
+        <package android:name="com.rovian.capture" />
+        <package android:name="com.rovian.mood" />
+        <package android:name="com.rovian.bootup" />
+        <package android:name="com.rovian.workspace" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>

@@ -70,7 +70,7 @@ fun interpret(query: String, store: FormaStore, nav: FormaNav): List<LocalAction
         apps.filter { it.label.lowercase().contains(name) || name.contains(it.label.lowercase()) }.take(2).forEach { a ->
             out += LocalAction("Open ${a.label}", "App", Icons.Rounded.OpenInNew) { store.launch(a); nav.home() }
         }
-        store.platform.exoCapabilities().filter { name.split(" ").any { w -> w.length > 2 && it.appLabel.lowercase().contains(w) } }.take(2).forEach { c ->
+        store.platform.exoCapabilities().filter { it.builtin == null && name.split(" ").any { w -> w.length > 2 && it.appLabel.lowercase().contains(w) } }.take(2).forEach { c ->
             out += LocalAction(c.label, "${c.appLabel} · EXO", Icons.Rounded.Hub) { store.platform.invokeCapability(c, name) }
         }
     }
@@ -207,7 +207,7 @@ fun SearchScreen(store: FormaStore, nav: FormaNav, initial: String, nebula: Bool
                     item {
                         GroupCard {
                             if (exoHits.isEmpty()) SettingRow("No Rovian apps have registered search with EXO yet", "Install Nebula, Nude or other EXO apps to search them here.", Icons.Rounded.Hub)
-                            exoHits.forEach { c -> SettingRow(c.label, c.appLabel, Icons.Rounded.Hub, onClick = { platform.invokeCapability(c, query) }) }
+                            exoHits.forEach { c -> SettingRow(c.label, c.appLabel, Icons.Rounded.Hub, onClick = { platform.invokeCapability(c, exoPayload(c, query)) }) }
                         }
                     }
                 }
@@ -237,3 +237,11 @@ private fun AppRow(store: FormaStore, apps: List<AppInfo>, nav: FormaNav) {
 
 @Suppress("unused")
 private val unusedIconSize = Modifier.size(1.dp)
+
+
+/** What to hand an EXO action from a search: the words for a registered action or a web search, a link only if it is one. */
+internal fun exoPayload(c: ExoCapability, query: String): String? = when (c.builtin) {
+    null, "search" -> query
+    "check", "open-page" -> query.trim().takeIf { ' ' !in it && '.' in it }
+    else -> null
+}

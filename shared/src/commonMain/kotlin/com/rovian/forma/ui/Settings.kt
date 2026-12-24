@@ -478,33 +478,7 @@ private fun LazyListScope.profilesPage(store: FormaStore) {
     item { Muted("Switching profiles changes the layout, theme, icons and wallpaper together, and you can switch back any time.", TypeScale.caption, modifier = Modifier.padding(Space.s3)) }
 }
 
-private fun LazyListScope.exoPage(store: FormaStore) {
-    val caps = store.platform.exoCapabilities()
-    item {
-        GroupCard {
-            Column(Modifier.padding(Space.s5)) {
-                Muted("EXO Home", TypeScale.section)
-                T(if (caps.isEmpty()) "No Rovian apps connected" else "${caps.map { it.packageName }.distinct().size} Rovian apps connected", TypeScale.title2, modifier = Modifier.padding(top = 4.dp))
-                Muted("EXO finds Rovian apps through documented Android intents. Each app keeps its own permissions; Rovian never reads another app's private data.", TypeScale.callout, modifier = Modifier.padding(top = 4.dp))
-            }
-        }
-    }
-    item { SectionTitle("Registered services") }
-    if (caps.isEmpty()) item {
-        GroupCard {
-            SettingRow("Nebula, Nude, Mood, PassGate, Defender, Wave", "Install a Rovian app that supports EXO and its services appear here automatically.", Icons.Rounded.Hub)
-        }
-    }
-    items(caps) { c -> SettingRow(c.label, "${c.appLabel} · ${c.capability}", Icons.Rounded.Hub, onClick = { store.platform.invokeCapability(c) }) }
-    item { SectionTitle("Sync") }
-    item {
-        GroupCard {
-            ToggleRow("Large transfers on Wi-Fi only", "Protects your mobile data", store.prefs.wifiOnlySync) { v -> store.updatePrefs { it.copy(wifiOnlySync = v) } }
-            SettingRow("Shared theme", "Rovian publishes your current theme to EXO apps that ask for it", Icons.Rounded.Palette)
-            SettingRow("Rovian Account and Handoff", "Needs the EXO account service. Not connected on this device yet.", Icons.Rounded.AccountCircle)
-        }
-    }
-}
+private fun LazyListScope.exoPage(store: FormaStore) = exoHub(store)
 
 private fun LazyListScope.nebulaPage(store: FormaStore, nav: FormaNav) {
     item {

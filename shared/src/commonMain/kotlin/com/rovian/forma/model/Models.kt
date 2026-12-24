@@ -338,14 +338,66 @@ data class ControlTile(
     val level: Float? = null,
 )
 
-/** A capability that a Rovian app registered with EXO (discovered via documented intents). */
+/**
+ * Something EXO can ask a Rovian app to do. Either the app registered it (an activity for
+ * com.rovian.exo.action.CAPABILITY), or EXO knows it from the app's own public intents ([builtin], such as Nude
+ * opening a page). Both work the same way from Search, the Nebula bar and Settings.
+ */
 data class ExoCapability(
     val packageName: String,
     val appLabel: String,
     val capability: String,
     val label: String,
     val action: String,
+    /** Set for actions EXO knows from the app's own intents rather than an EXO registration. */
+    val builtin: String? = null,
 )
+
+/** A Rovian app, known to EXO by its Android package name so it's found however it was installed. */
+data class RovianApp(
+    val id: String,
+    val name: String,
+    val packageName: String,
+    /** One or two words: what it's for. */
+    val role: String,
+    /** Where its Android releases are, if it has any yet ("owner/repo" on GitHub). */
+    val repo: String? = null,
+    val asset: String? = null,
+)
+
+/** Where an installed app came from, as Android records it. */
+enum class InstallSource(val label: String) {
+    SORENO("From Soreno"), FORMA("Installed by Forma"), PLAY("From Google Play"),
+    FILE("From GitHub or a file"), OTHER("Installed by another app"),
+}
+
+/** A Rovian app that is on this device. */
+data class InstalledRovianApp(
+    val app: RovianApp,
+    val version: String,
+    val source: InstallSource,
+    /** It registered with EXO itself (not only actions EXO knows). */
+    val registered: Boolean,
+    val capabilities: List<ExoCapability>,
+)
+
+object RovianApps {
+    /** Every Rovian Android app, by package. Forma itself isn't listed: it is the hub. */
+    val all = listOf(
+        RovianApp("nebula", "Nebula", "com.nebula.assistant", "Assistant", "thysbango-star/nebula", "Nebula.apk"),
+        RovianApp("soreno", "Soreno", "com.rovian.soreno", "App store", "thysbango-star/Soreno", "Soreno.apk"),
+        RovianApp("defender", "Rovian Defender", "os.rovian.defender", "Security", "thysbango-star/Nude", "RovianDefender.apk"),
+        RovianApp("nude", "Nude Browser", "os.nude.browser", "Browser", "thysbango-star/Nude", "Nude-Android.apk"),
+        RovianApp("passgate", "PassGate", "os.rovian.passgate", "Passwords", "thysbango-star/Nude", "PassGate.apk"),
+        RovianApp("companion", "Nude Companion", "os.nude.companion", "Browser companion", "thysbango-star/Nude", "NudeCompanion.apk"),
+        RovianApp("wave", "Wave", "app.wave.android", "Music"),
+        RovianApp("capture", "Capture", "com.rovian.capture", "Photos"),
+        RovianApp("mood", "Mood", "com.rovian.mood", "TV and mood"),
+        RovianApp("bootup", "BootUp", "com.rovian.bootup", "Startup and device care", "thysbango-star/FORMA", "Rovian-BootUp.apk"),
+        RovianApp("workspace", "Rovian Workspace", "com.rovian.workspace", "Design and documents", "thysbango-star/Rovian-Workspace", "Rovian-Workspace.apk"),
+    )
+    fun byPackage(p: String) = all.firstOrNull { it.packageName == p }
+}
 
 enum class LaunchMode { NORMAL, SPLIT, POPUP }
 

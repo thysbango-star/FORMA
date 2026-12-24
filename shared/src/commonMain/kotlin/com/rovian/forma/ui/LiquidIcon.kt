@@ -3,6 +3,10 @@ package com.rovian.forma.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import com.rovian.forma.design.BackdropSample
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -83,19 +87,36 @@ fun LiquidIcon(
     }
     val needsBackdrop = look == LiquidLook.CLEAR || look == LiquidLook.TINTED
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
-        Canvas(
+        // The icon is drawn once into a recorded layer and replayed: the gloss has several layers of its own, and
+        // replaying keeps scrolling smooth on older phones (Android 8). It redraws only when the look, size or the
+        // backdrop under a Clear or Tinted icon changes.
+        Spacer(
             Modifier.size(size)
                 .then(if (needsBackdrop && sample != null) Modifier.onGloballyPositioned { origin = it.positionInRoot() } else Modifier)
                 .graphicsLayer { val dip = 1f - 0.07f * sin(PI.toFloat() * morph.value); scaleX = dip; scaleY = dip }
-        ) {
+                .drawWithCache {
+                    val rec = obtainGraphicsLayer()
+                    rec.record { drawTile(layers, look, darkTone, p.accent, tint, style, sample, origin) }
+                    onDrawBehind { drawLayer(rec) }
+                }
+        )
+    }
+}
+
+/** One Liquid Glass tile: contact shadow, the look, then the glass finish. */
+private fun DrawScope.drawTile(
+    layers: IconLayers?, look: LiquidLook, darkTone: Boolean, accent: Color, tint: Color, style: IconStyle,
+    sample: BackdropSample?, origin: Offset,
+) {
+        run {
             val r = this.size.minDimension * 0.27f
-            val tile = Path().apply { addRoundRect(RoundRect(0f, 0f, this@Canvas.size.width, this@Canvas.size.height, CornerRadius(r, r))) }
+            val tile = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(r, r))) }
             // A soft contact shadow under the tile, so it sits on the wallpaper like an object.
             drawRoundRect(Color.Black.copy(alpha = 0.10f), topLeft = Offset(0f, this.size.height * 0.035f), cornerRadius = CornerRadius(r, r))
             clipPath(tile) {
                 val l = layers
                 if (l == null) {
-                    drawRect(Brush.linearGradient(listOf(p.accent, lerp(p.accent, Color.Black, 0.25f)), Offset.Zero, Offset(this.size.width, this.size.height)))
+                    drawRect(Brush.linearGradient(listOf(accent, lerp(accent, Color.Black, 0.25f)), Offset.Zero, Offset(this.size.width, this.size.height)))
                 } else when (look) {
                     LiquidLook.DEFAULT -> drawDefault(l, style.depth)
                     LiquidLook.DARK -> drawDarkGlass(l, style.depth)
@@ -105,7 +126,6 @@ fun LiquidIcon(
                 glassFinish(r, style.reflection, darkTone || look == LiquidLook.DARK)
             }
         }
-    }
 }
 
 private val frost = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.6f) })
@@ -179,25 +199,50 @@ private fun DrawScope.glassSymbol(l: IconLayers, color: Color, depth: Float) {
 // ---- glass ---------------------------------------------------------------------------------
 
 /**
- * A symbol lifted off the tile: a soft two-step shadow below it, a bright hairline along its upper edge, and a
- * gloss over its top half that only lands on the symbol itself. [glassy] symbols are slightly translucent.
+ * The app's symbol as a glossy object lifted off the tile, lit from the top left like iOS 26's Liquid Glass icons.
+ *
+ * Under it: a soft two-step shadow. In it, kept inside its own shape by a layer:
+ * - a body gradient, brighter over the top and deeper towards the bottom, so it reads as rounded;
+ * - a specular highlight, a soft hot spot near the top left, which is most of what makes it look glossy;
+ * - a bevel: a bright rim just inside its top and left edges, and a darker one inside the bottom, so its edges
+ *   look thick and polished rather than printed.
+ * [glassy] symbols (Clear, Tinted) are a little translucent and lit harder, like clear glass.
  */
 private fun DrawScope.raisedSymbol(img: ImageBitmap, inset: Boolean, scale: Float, filter: ColorFilter?, depth: Float, glassy: Boolean = false) {
     val d = size.minDimension
     val k = 0.4f + depth   // depth 0..1 from the Icon Studio
-    art(img, inset, ColorFilter.tint(Color.Black), scale, Offset(0f, d * 0.020f * k), 0.16f * k)
-    art(img, inset, ColorFilter.tint(Color.Black), scale, Offset(0f, d * 0.042f * k), 0.09f * k)
-    art(img, inset, ColorFilter.tint(Color.White), scale, Offset(0f, -d * 0.010f), if (glassy) 0.70f else 0.40f)
-    // The symbol and its gloss in their own layer, so the sheen stays inside the symbol's shape.
+    val shadow = ColorFilter.tint(Color.Black)
+    art(img, inset, shadow, scale, Offset(0f, d * 0.022f * k), 0.18f * k)
+    art(img, inset, shadow, scale, Offset(0f, d * 0.048f * k), 0.08f * k)
+    val bounds = Rect(Offset.Zero, size)
+    val white = ColorFilter.tint(Color.White)
     drawIntoCanvas { c ->
-        c.saveLayer(Rect(Offset.Zero, size), Paint())
-        art(img, inset, filter, scale, alpha = if (glassy) 0.92f else 1f)
-        drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (glassy) 0.55f else 0.32f), Color.White.copy(alpha = 0f)),
-            startY = size.height * 0.12f, endY = size.height * 0.62f), blendMode = BlendMode.SrcAtop)
-        drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = if (glassy) 0.10f else 0.14f)),
-            startY = size.height * 0.55f, endY = size.height), blendMode = BlendMode.SrcAtop)
+        c.saveLayer(bounds, Paint())
+        art(img, inset, filter, scale, alpha = if (glassy) 0.90f else 1f)
+        // Body: rounded, brighter on top, deeper at the bottom.
+        drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (glassy) 0.42f else 0.24f), Color.White.copy(alpha = 0f)),
+            startY = size.height * 0.10f, endY = size.height * 0.58f), blendMode = BlendMode.SrcAtop)
+        drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = if (glassy) 0.12f else 0.20f)),
+            startY = size.height * 0.52f, endY = size.height * 0.98f), blendMode = BlendMode.SrcAtop)
+        // Specular hot spot, top left.
+        drawRect(Brush.radialGradient(listOf(Color.White.copy(alpha = if (glassy) 0.62f else 0.46f), Color.White.copy(alpha = 0f)),
+            center = Offset(size.width * 0.34f, size.height * 0.24f), radius = d * 0.40f), blendMode = BlendMode.SrcAtop)
+        // Bevel light: the symbol in white, minus itself moved down and right, leaves a rim inside the top-left edges.
+        bevel(c, img, inset, scale, white, Offset(d * 0.010f, d * 0.020f), if (glassy) 0.95f else 0.80f)
+        bevel(c, img, inset, scale, white, Offset(d * 0.022f, d * 0.044f), if (glassy) 0.30f else 0.22f)
+        // Bevel shade: the same moved up, in black, inside the bottom edge.
+        bevel(c, img, inset, scale, shadow, Offset(-d * 0.006f, -d * 0.024f), if (glassy) 0.18f else 0.26f)
         c.restore()
     }
+}
+
+/** A rim inside the symbol's edge on the side opposite [shift]: the symbol in [tint], minus itself moved by [shift]. */
+private fun DrawScope.bevel(c: androidx.compose.ui.graphics.Canvas, img: ImageBitmap, inset: Boolean, scale: Float, tint: ColorFilter, shift: Offset, alpha: Float) {
+    // Composited SrcAtop, so the rim lands only on the symbol already drawn in the layer below.
+    c.saveLayer(Rect(Offset.Zero, size), Paint().apply { blendMode = BlendMode.SrcAtop; this.alpha = alpha })
+    art(img, inset, tint, scale)
+    art(img, inset, tint, scale, shift, blend = BlendMode.DstOut)
+    c.restore()
 }
 
 /** The tile as glass: a curved sheen over the top, a bevel brighter at the top-left, and depth at the bottom. */
@@ -231,13 +276,14 @@ private fun dim(k: Float) = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
 /** An image filling the tile; adaptive layers ([inset]) show their 72 of 108 dp visible area. */
 private fun DrawScope.art(
     img: ImageBitmap, inset: Boolean, filter: ColorFilter? = null, scale: Float = 1f, offset: Offset = Offset.Zero, alpha: Float = 1f,
+    blend: BlendMode = BlendMode.SrcOver,
 ) {
     val cut = if (inset) 1f / 6f else 0f
     val sx = (img.width * cut).roundToInt(); val sy = (img.height * cut).roundToInt()
     val dw = size.width * scale; val dh = size.height * scale
     drawImage(img, IntOffset(sx, sy), IntSize((img.width - 2 * sx).coerceAtLeast(1), (img.height - 2 * sy).coerceAtLeast(1)),
         IntOffset(((size.width - dw) / 2f + offset.x).roundToInt(), ((size.height - dh) / 2f + offset.y).roundToInt()),
-        IntSize(dw.roundToInt().coerceAtLeast(1), dh.roundToInt().coerceAtLeast(1)), alpha, colorFilter = filter, filterQuality = FilterQuality.Medium)
+        IntSize(dw.roundToInt().coerceAtLeast(1), dh.roundToInt().coerceAtLeast(1)), alpha, colorFilter = filter, blendMode = blend, filterQuality = FilterQuality.Medium)
 }
 
 /**

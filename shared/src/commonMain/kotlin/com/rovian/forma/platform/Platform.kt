@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
 import com.rovian.forma.model.AppInfo
+import com.rovian.forma.model.InstalledRovianApp
 import com.rovian.forma.model.BatteryState
 import com.rovian.forma.model.CalendarEvent
 import com.rovian.forma.model.ContactHit
@@ -138,6 +139,8 @@ interface FormaPlatform {
 
     // EXO
     fun exoCapabilities(): List<ExoCapability>
+    /** The Rovian apps on this device, found by package name however they were installed, with what EXO can do in each. */
+    fun rovianApps(): List<InstalledRovianApp> = emptyList()
     fun invokeCapability(cap: ExoCapability, payload: String? = null)
     fun publishTheme(json: String) {}
 
