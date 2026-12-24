@@ -44,6 +44,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
@@ -218,7 +220,7 @@ fun FormaApp(store: FormaStore, nav: FormaNav, recovery: Boolean = false, onReco
                                     HomeScreen(store, nav, images)
                                 }
                                 if (bar && nav.top == null && !nav.editMode) {
-                                    MenuBar(store, nav, Modifier.windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.statusBars))
+                                    MenuBar(store, nav, Modifier.windowInsetsPadding(WindowInsets.statusBars))
                                 }
                             }
                         }
