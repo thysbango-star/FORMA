@@ -3,6 +3,9 @@
 set -u
 OUT=android-preview
 mkdir -p $OUT
+# The emulator's own launcher sometimes goes "not responding" in the background; its dialog would cover a
+# screenshot, so wait it out (Back chooses Wait) before taking one.
+calm() { for i in 1 2 3; do adb shell dumpsys window windows | grep -q "Application Not Responding" && { adb shell input keyevent 4; sleep 2; }; done; }
 APK=androidApp/build/outputs/apk/release/androidApp-release.apk
 adb install -r "$APK" || exit 1
 adb logcat -c
@@ -43,7 +46,7 @@ adb exec-out screencap -p > $OUT/09-exo-more.png
 # Laptop features: Ctrl Space opens Search (Android 13+ can inject key combinations), and on a tablet the menu
 # bar's Apps menu.
 adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home
-sleep 3
+sleep 3; calm
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then
   adb shell input keycombination 113 62 && sleep 2 && adb exec-out screencap -p > $OUT/10-ctrl-space.png
   adb shell input keyevent 111; sleep 2
@@ -113,11 +116,11 @@ if adb logcat -d | grep -q "ANR in com.rovian.forma"; then echo "Forma stopped r
 # Home in the Liquid Glass looks, then in Graphite (dark), then back to how it was.
 for v in DEFAULT:AUTO CLEAR:LIGHT TINTED:DARK DARK:AUTO; do
   adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home --es forma_liquid $v
-  sleep 6
+  sleep 6; calm
   adb exec-out screencap -p > "$OUT/07-liquid-${v%%:*}-${v##*:}.png"
 done
 adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home --es forma_theme graphite --es forma_liquid DEFAULT:AUTO
-sleep 6
+sleep 6; calm
 adb exec-out screencap -p > $OUT/08-graphite-liquid.png
 adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route centre
 sleep 5
