@@ -97,8 +97,11 @@ fun StartupSequence(modifier: Modifier = Modifier, scale: Float = 1f, play: Int 
             if (reduced) {
                 appear.snapTo(1f); markT.snapTo(RovianMark.LOOP); reveal.snapTo(1f)
             } else {
+                // Start from the single dot, so the mark builds itself (dot, five dots, squircle, arcs) instead of
+                // appearing whole and collapsing first.
+                markT.snapTo(RovianMark.DOT)
                 appear.animateTo(1f, tween(650, easing = Out))
-                markT.animateTo(RovianMark.LOOP, tween((RovianMark.LOOP * 1000).toInt(), easing = LinearEasing))
+                markT.animateTo(RovianMark.LOOP, tween(((RovianMark.LOOP - RovianMark.DOT) * 1000).toInt(), easing = LinearEasing))
                 reveal.animateTo(1f, tween(1500, easing = LinearEasing))
             }
             status.animateTo(1f, tween(420, easing = Out))

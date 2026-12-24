@@ -32,6 +32,8 @@ object RovianMark {
     private fun tip(i: Int) = centres[i] + Offset(R * cos(Math.toRadians(tipAngle[i].toDouble())).toFloat(), R * sin(Math.toRadians(tipAngle[i].toDouble())).toFloat())
 
     const val LOOP = 4.6f
+    /** The moment in the loop when the mark is a single dot (closed at 1.2 s, splits at 1.6 s). */
+    const val DOT = 1.25f
 
     /** Draws the mark in a [box]-pixel square at the current origin, at [t] seconds into its loop. */
     fun DrawScope.drawMark(t: Float, box: Float = size.minDimension) {
