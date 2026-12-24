@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Rovian Intelligence mark (from Nebula's RovianLogo): four arcs sweeping from bright tips. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M49.86,38.70 A11.04,11.04 0 0,1 36.90,49.57" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M36.90,49.57 A11.04,11.04 0 0,1 28.45,34.92" />
+    <path android:strokeColor="#4DFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M28.45,34.92 A11.04,11.04 0 0,1 44.34,29.14" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M46.14,38.70 a3.72,3.72 0 1,0 7.44,0 a3.72,3.72 0 1,0 -7.44,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M69.06,49.74 A11.04,11.04 0 0,1 58.19,36.78" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M58.19,36.78 A11.04,11.04 0 0,1 72.84,28.33" />
+    <path android:strokeColor="#4DFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M72.84,28.33 A11.04,11.04 0 0,1 78.62,44.22" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M65.34,49.74 a3.72,3.72 0 1,0 7.44,0 a3.72,3.72 0 1,0 -7.44,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M58.02,69.00 A11.04,11.04 0 0,1 70.98,58.13" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M70.98,58.13 A11.04,11.04 0 0,1 79.43,72.78" />
+    <path android:strokeColor="#4DFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M79.43,72.78 A11.04,11.04 0 0,1 63.54,78.56" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54.30,69.00 a3.72,3.72 0 1,0 7.44,0 a3.72,3.72 0 1,0 -7.44,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M38.82,57.96 A11.04,11.04 0 0,1 49.69,70.92" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M49.69,70.92 A11.04,11.04 0 0,1 35.04,79.37" />
+    <path android:strokeColor="#4DFFFFFF" android:strokeWidth="7.44" android:strokeLineCap="butt" android:pathData="M35.04,79.37 A11.04,11.04 0 0,1 29.26,63.48" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M35.10,57.96 a3.72,3.72 0 1,0 7.44,0 a3.72,3.72 0 1,0 -7.44,0" />
+</vector>

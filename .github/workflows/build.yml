@@ -45,13 +45,19 @@ jobs:
           ROVIAN_KEY_PASSWORD: ${{ secrets.ROVIAN_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew :androidApp:assembleRelease --stacktrace
+          ./gradlew :androidApp:assembleRelease :bootupApp:testReleaseUnitTest :bootupApp:assembleRelease --stacktrace
       - name: Rename APK
-        run: cp androidApp/build/outputs/apk/release/androidApp-release.apk Rovian-Forma.apk
+        run: |
+          cp androidApp/build/outputs/apk/release/androidApp-release.apk Rovian-Forma.apk
+          cp bootupApp/build/outputs/apk/release/bootupApp-release.apk Rovian-BootUp.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Rovian-Forma-APK
           path: Rovian-Forma.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rovian-BootUp-APK
+          path: Rovian-BootUp.apk
 
   windows:
     name: Windows EXE
@@ -180,6 +186,43 @@ jobs:
           git add . && git commit -q -m "Emulator screenshots (API ${{ matrix.api }}) from ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
 
+  bootup-smoke:
+    # BootUp on Android 8.0, the platform it's built for: open its screens, turn the startup on, then restart the
+    # emulator for real and film what happens after Android finishes starting. Screenshots and the film go to the
+    # bootup-preview branch.
+    name: BootUp on Android 8 (real restart)
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Rovian-BootUp-APK
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 26
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash .github/bootup-smoke.sh
+      - name: Publish to a branch
+        if: always()
+        run: |
+          test -d bootup-preview || exit 0
+          mkdir -p /tmp/bp && cp -r bootup-preview/. /tmp/bp/ && cd /tmp/bp
+          git init -q -b bootup-preview
+          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
+          git add . && git commit -q -m "BootUp on Android 8 from ${GITHUB_SHA}" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" bootup-preview
+
   release:
     name: Publish latest build
     if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.android.result == 'success' && needs.windows.result == 'success'
@@ -206,6 +249,7 @@ jobs:
           body: |
             Automatic build from ${{ github.sha }}.
             - **Rovian-Forma.apk**: install on the Samsung Galaxy (allow installs from your browser or file manager).
+            - **Rovian-BootUp.apk**: BootUp, the Rovian startup after your phone starts, plus device care (built for Android 8).
             - **Rovian-Forma-Setup.exe**: Windows installer. **Rovian-Forma-Windows-Portable.zip**: unzip and run "Rovian Forma.exe".
             - **Rovian-UI-preview.zip**: screenshots of every major screen from this build (desktop renderer).
             - **Rovian-Android-preview.zip**: screenshots and crash log from an Android emulator run of this build.
