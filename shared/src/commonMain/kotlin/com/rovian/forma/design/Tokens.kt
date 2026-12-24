@@ -81,19 +81,23 @@ object Motion {
     /** Global intensity: 0 = reduced motion (snap), 1 = full. Set by the store. */
     var intensity: Float = 1f
     var reduced: Boolean = false
+    /** HyperOH's motion profile (set by the store): shorter tweens and firmer springs on weaker phones. */
+    var durationScale: Float = 1f
+    var stiffnessScale: Float = 1f
+    private fun k(stiffness: Float) = stiffness * stiffnessScale
 
-    fun <T> settle(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.58f, stiffness = 300f)
-    fun <T> rise(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.78f, stiffness = 420f)
-    fun <T> land(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.55f, stiffness = 520f)
-    fun <T> round(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.7f, stiffness = 650f)
-    fun <T> snapSpring(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.6f, stiffness = 900f)
-    fun <T> thread(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.75f, stiffness = 117f)
-    fun <T> fade(ms: Int = STANDARD): FiniteAnimationSpec<T> = tween((ms * (if (reduced) 0.4f else 1f)).toInt(), easing = Ease)
-    fun <T> expand(): FiniteAnimationSpec<T> = if (reduced) tween(120) else tween(EXPAND, easing = Ease)
+    fun <T> settle(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.58f, stiffness = k(300f))
+    fun <T> rise(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.78f, stiffness = k(420f))
+    fun <T> land(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.55f, stiffness = k(520f))
+    fun <T> round(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.7f, stiffness = k(650f))
+    fun <T> snapSpring(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.6f, stiffness = k(900f))
+    fun <T> thread(): FiniteAnimationSpec<T> = if (reduced) snap() else spring(dampingRatio = 0.75f, stiffness = k(117f))
+    fun <T> fade(ms: Int = STANDARD): FiniteAnimationSpec<T> = tween((ms * (if (reduced) 0.4f else durationScale)).toInt(), easing = Ease)
+    fun <T> expand(): FiniteAnimationSpec<T> = if (reduced) tween(120) else tween((EXPAND * durationScale).toInt(), easing = Ease)
 
     /** Stagger delay for item [index] (used by the icon material transformation). */
     fun stagger(index: Int, step: Int = 18, max: Int = 360): Int =
-        if (reduced) 0 else (index * step).coerceAtMost(max)
+        if (reduced) 0 else (index * step * durationScale).toInt().coerceAtMost((max * durationScale).toInt())
 }
 
 @Suppress("unused")

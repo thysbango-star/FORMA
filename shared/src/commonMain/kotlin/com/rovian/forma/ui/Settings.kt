@@ -264,8 +264,23 @@ private fun LazyListScope.motionPage(store: FormaStore, nav: FormaNav) {
             SliderRow("Parallax", prefs.wallpaper.parallax, 0f..1f) { v -> store.updatePrefs { it.copy(wallpaper = it.wallpaper.copy(parallax = v)) } }
         }
     }
+    item { SectionTitle("HyperOH") }
     item {
-        Muted("Rovian only animates when something changes. On an idle Home screen nothing moves, so it doesn't drain the battery.", TypeScale.caption, modifier = Modifier.padding(Space.s3))
+        val h = com.rovian.forma.perf.HyperOH
+        val status = when {
+            h.safeMode -> "Standing down after Forma stopped twice. It comes back with the next update."
+            !prefs.hyperOH -> "Off"
+            h.lightened -> "${h.tier.label} phone. Frames are running behind, so effects are lighter for now."
+            else -> "${h.tier.label} phone: ${h.tier.blurb.replaceFirstChar { it.lowercase() }}"
+        }
+        GroupCard {
+            ToggleRow("HyperOH speed engine", status, prefs.hyperOH) { v -> store.updatePrefs { it.copy(hyperOH = v) } }
+        }
+    }
+    item {
+        Muted("Rovian only animates when something changes. On an idle Home screen nothing moves, so it doesn't drain the battery. " +
+            "HyperOH watches how long frames take and lightens decoration when the phone falls behind; it never changes your layout.",
+            TypeScale.caption, modifier = Modifier.padding(Space.s3))
     }
 }
 

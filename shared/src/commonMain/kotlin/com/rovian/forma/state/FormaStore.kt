@@ -98,6 +98,10 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
     fun applyMotion() {
         Motion.reduced = prefs.reduceMotion || platform.systemReducedMotion()
         Motion.intensity = if (Motion.reduced) 0f else prefs.motionIntensity * theme.motion
+        com.rovian.forma.perf.HyperOH.enabled = prefs.hyperOH
+        val hyper = com.rovian.forma.perf.HyperOH.profile
+        Motion.durationScale = hyper.durationScale
+        Motion.stiffnessScale = hyper.stiffnessScale
     }
 
     fun wakeUp() { wake++ }

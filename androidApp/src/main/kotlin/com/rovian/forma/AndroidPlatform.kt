@@ -135,7 +135,8 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     private val _apps = MutableStateFlow<List<AppInfo>>(emptyList())
     override val apps: StateFlow<List<AppInfo>> = _apps
     private val components = HashMap<String, Pair<ComponentName, UserHandle>>()
-    private val iconCache = object : LruCache<String, IconLayers>(64 * 1024 * 1024) {
+    // HyperOH: the cache is sized to the phone's tier, and icons are decoded at the size they're shown at.
+    private val iconCache = object : LruCache<String, IconLayers>(com.rovian.forma.perf.HyperOH.profile.iconCacheMb * 1024 * 1024) {
         override fun sizeOf(key: String, value: IconLayers): Int =
             listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph, value.foregroundGlyph, value.fullBleed).sumOf { it.width * it.height * 4 }
     }
@@ -224,6 +225,19 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
 
     override fun cachedIcon(app: AppInfo): IconLayers? = iconCache.get(app.key)
 
+    /** Edge, in pixels, icon layers are decoded at: HyperOH's tier cap, and never more than the biggest slot (72 dp). */
+    private val iconPx: Int
+        get() = com.rovian.forma.perf.HyperOH.profile.iconPx.coerceAtMost((72 * ctx.resources.displayMetrics.density).toInt().coerceAtLeast(96))
+
+    /** Gives icon memory back when Android is short of it (not merely because Home went behind an app). */
+    fun trimMemory(level: Int) {
+        val keep = HyperOhAndroid.keepShare(level)
+        if (keep < 1f) {
+            iconCache.trimToSize((iconCache.maxSize() * keep).toInt())
+            android.util.Log.i("HyperOH", "trim level $level: icon cache kept at ${(keep * 100).toInt()}%")
+        }
+    }
+
     override fun icon(app: AppInfo): IconLayers? {
         iconCache.get(app.key)?.let { return it }
         val (cn, user) = resolve(app) ?: return null
@@ -232,9 +246,10 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
             val d: Drawable = info?.getIcon(0) ?: pm.getApplicationIcon(cn.packageName)
             val badged = if (user != Process.myUserHandle()) pm.getUserBadgedIcon(d, user) else d
             val layers = if (d is AdaptiveIconDrawable && user == Process.myUserHandle()) {
-                val bg = d.background?.let { render(it, 192) }
-                val fg = d.foreground?.let { render(it, 192) }
-                val mono = if (Build.VERSION.SDK_INT >= 33) d.monochrome?.let { render(it, 192) } else null
+                val px = iconPx
+                val bg = d.background?.let { render(it, px) }
+                val fg = d.foreground?.let { render(it, px) }
+                val mono = if (Build.VERSION.SDK_INT >= 33) d.monochrome?.let { render(it, px) } else null
                 val usableMono = mono?.takeIf { coverage(it.asAndroidBitmap(), inset = true) in 0.04f..0.5f }
                 val glyph = if (usableMono == null) extractGlyph(render(d, 128).asAndroidBitmap()) else null
                 // A foreground that fills most of the safe zone is artwork, not a symbol: never recolour it as one.
@@ -242,10 +257,10 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                     ?.let { knockout(it.asAndroidBitmap())?.asImageBitmap() ?: it }
                 val fgLuma = fg?.let { luma(it.asAndroidBitmap()) } ?: 0.5f
                 android.util.Log.i("FormaIcons", "${cn.packageName}: fgLuma=$fgLuma bg=${bg != null} mono=${usableMono != null} glyph=${glyph != null} fgGlyph=${fgGlyph != null}")
-                IconLayers(full = bg ?: render(d, 160), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg),
+                IconLayers(full = bg ?: render(d, px * 5 / 6), background = bg, foreground = fg, monochrome = usableMono, dominant = dominant(bg ?: fg),
                     glyph = glyph, foregroundGlyph = fgGlyph, foregroundLuma = fgLuma)
             } else {
-                val full = render(badged, 160)
+                val full = render(badged, iconPx * 5 / 6)
                 IconLayers(full = full, dominant = dominant(full), glyph = extractGlyph(render(d, 128).asAndroidBitmap()))
             }
             layers.fullBleed   // rebuild flat icons edge to edge here, off the main thread, not on first draw
@@ -385,7 +400,11 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         val (cn, user) = resolve(app) ?: return
         try {
             when (mode) {
-                LaunchMode.NORMAL -> launcherApps.startMainActivity(cn, user, null, null)
+                LaunchMode.NORMAL -> {
+                    // HyperOH: on Android 8 the app grows out of the icon you tapped.
+                    val px = (64 * ctx.resources.displayMetrics.density).toInt()
+                    launcherApps.startMainActivity(cn, user, HyperOhAndroid.sourceBounds(px), HyperOhAndroid.launchOptions(host as? android.app.Activity, px)?.toBundle())
+                }
                 LaunchMode.SPLIT -> {
                     val i = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(cn)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)

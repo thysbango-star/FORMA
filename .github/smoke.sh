@@ -50,6 +50,44 @@ for i in 1 2 3; do
 done
 adb shell input keyevent KEYCODE_BACK
 sleep 2
+# HyperOH benchmark: rapid sideways swipes through the drawer's categories (there and back), then opening another
+# app and coming back. Measured with gfxinfo. On this emulator (software GPU) it's a report; the targets for real
+# Android 8 phones are in the HyperOH spec. An ANR fails the run.
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route library
+sleep 3
+adb shell dumpsys gfxinfo com.rovian.forma reset > /dev/null
+for i in 1 2 3 4 5; do adb shell input swipe 900 1300 150 1300 160; sleep 0.5; done
+for i in 1 2 3 4 5; do adb shell input swipe 150 1300 900 1300 160; sleep 0.5; done
+adb shell dumpsys gfxinfo com.rovian.forma > $OUT/hyperoh-swipes.txt
+adb shell am start -W -a android.settings.SETTINGS > $OUT/hyperoh-launch.txt
+sleep 2
+adb shell dumpsys gfxinfo com.rovian.forma reset > /dev/null
+adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home >> $OUT/hyperoh-launch.txt
+sleep 3
+adb shell dumpsys gfxinfo com.rovian.forma > $OUT/hyperoh-return.txt
+adb logcat -d -s HyperOH > $OUT/hyperoh-log.txt || true
+python3 - "$OUT" <<'PY' || true
+import re, sys, os
+out = sys.argv[1]
+def stats(name):
+    t = open(os.path.join(out, name), errors="replace").read()
+    g = lambda pat: (re.search(pat, t) or [None, "?"])[1]
+    return {"frames": g(r"Total frames rendered: (\d+)"), "janky": g(r"Janky frames: \d+ \(([\d.]+)%\)"),
+            "p50": g(r"50th percentile: (\d+)ms"), "p90": g(r"90th percentile: (\d+)ms"),
+            "p95": g(r"95th percentile: (\d+)ms"), "p99": g(r"99th percentile: (\d+)ms"),
+            "missed_vsync": g(r"Number Missed Vsync: (\d+)"), "slow_ui": g(r"Number Slow UI thread: (\d+)"),
+            "high_input_latency": g(r"Number High input latency: (\d+)")}
+lines = ["HyperOH emulator report (software GPU: compare runs, not against phone targets)"]
+for label, f in [("Drawer swipes x10", "hyperoh-swipes.txt"), ("Return from another app", "hyperoh-return.txt")]:
+    s = stats(f)
+    lines.append(f"{label}: frames {s['frames']}, janky {s['janky']}%, p50 {s['p50']} ms, p90 {s['p90']} ms, p95 {s['p95']} ms, p99 {s['p99']} ms, "
+                 f"missed vsync {s['missed_vsync']}, slow UI thread {s['slow_ui']}, high input latency {s['high_input_latency']}")
+for l in open(os.path.join(out, "hyperoh-launch.txt"), errors="replace"):
+    if l.startswith(("TotalTime", "WaitTime", "ThisTime")): lines.append("Launch " + l.strip())
+open(os.path.join(out, "hyperoh-report.txt"), "w").write("\n".join(lines) + "\n")
+print("\n".join(lines))
+PY
+if adb logcat -d | grep -q "ANR in com.rovian.forma"; then echo "Forma stopped responding (ANR)"; adb logcat -d | grep -A20 "ANR in com.rovian.forma" > $OUT/anr.txt; exit 1; fi
 # Home in the Liquid Glass looks, then in Graphite (dark), then back to how it was.
 for v in DEFAULT:AUTO CLEAR:LIGHT TINTED:DARK DARK:AUTO; do
   adb shell am start -W -n com.rovian.forma/.MainActivity --es forma_route home --es forma_liquid $v

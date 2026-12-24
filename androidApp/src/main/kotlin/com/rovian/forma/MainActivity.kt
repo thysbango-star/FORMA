@@ -43,10 +43,12 @@ class FormaApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        HyperOhAndroid.start(this)   // before the platform and store: icon sizes and motion follow the tier
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
             // Remember the crash so the next launch offers a recovery screen (and a way back to One UI).
             try { getSharedPreferences("forma-crash", MODE_PRIVATE).edit().putLong("crashedAt", System.currentTimeMillis()).commit() } catch (_: Throwable) {}
+            HyperOhAndroid.noteCrash(this)
             previous?.uncaughtException(t, e)
         }
         platform = AndroidPlatform(this)
@@ -173,7 +175,20 @@ class MainActivity : ComponentActivity(), ActivityHost {
 
     override fun onStart() { super.onStart(); app.platform.setVisible(true); try { app.platform.widgetHost.startListening() } catch (_: Throwable) {} }
     override fun onStop() { super.onStop(); app.platform.setVisible(false); try { app.platform.widgetHost.stopListening() } catch (_: Throwable) {} }
-    override fun onResume() { super.onResume(); app.platform.onResume(); app.store.wakeUp() }
+    override fun onResume() {
+        super.onResume()
+        HyperOhAndroid.attach(this)
+        // HyperOH: on weaker phones, the refresh that follows a return Home waits a beat so closing the app keeps
+        // its frames (0 ms on fast phones).
+        val delay = com.rovian.forma.perf.HyperOH.profile.postResumeDelayMs
+        if (delay <= 0L) { app.platform.onResume(); app.store.wakeUp() }
+        else window.decorView.postDelayed({ if (!isFinishing) { app.platform.onResume(); app.store.wakeUp() } }, delay)
+    }
+    override fun onPause() { HyperOhAndroid.detach(this); super.onPause() }
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean { HyperOhAndroid.noteTouch(ev); return super.dispatchTouchEvent(ev) }
+    override fun onTrimMemory(level: Int) { super.onTrimMemory(level); app.platform.trimMemory(level) }
+    @Suppress("DEPRECATION")
+    override fun onLowMemory() { super.onLowMemory(); app.platform.trimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) }
     override fun onDestroy() { if (app.platform.host === this) app.platform.host = null; super.onDestroy() }
 
     // ---- ActivityHost ---------------------------------------------------------------------

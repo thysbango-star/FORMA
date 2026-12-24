@@ -143,7 +143,10 @@ fun FormaTheme(store: FormaStore, content: @Composable () -> Unit) {
     val glassLevel = store.prefs.glassLevel
     val target = remember(active, glassLevel) { active.palette().let { if (glassLevel == 0f) it else it.copy(glass = it.glass.shifted(glassLevel)) } }
     val p = animatedPalette(target)
-    val fx = effectsFor(store.prefs, store.platform.systemReducedMotion())
+    // HyperOH's frame guard: while frames run over budget, decoration steps back (layout never changes).
+    val fx = effectsFor(store.prefs, store.platform.systemReducedMotion()).let {
+        if (com.rovian.forma.perf.HyperOH.lightened) it.copy(ambientLight = false, parallax = false, spatialIcons = false, shadows = false) else it
+    }
     val iconStyle = IconStyle(
         store.prefs.iconDepth, store.prefs.iconReflection, store.prefs.iconTint?.let { Color(it.toInt()) },
         liquidLook = store.prefs.liquidLook,
