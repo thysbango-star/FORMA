@@ -227,6 +227,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          disable-animations: false   # BootUp plays its short version when animations are off
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/bootup-smoke.sh
       - name: Publish to a branch

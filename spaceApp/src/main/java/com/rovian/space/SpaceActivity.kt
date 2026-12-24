@@ -690,11 +690,12 @@ fun EmojiTab(
         AnimatedVisibility(st.error != null) {
             Text(st.error.orEmpty(), color = S.bad, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp))
         }
+        val drawable = rememberDrawableEmoji()
         LazyVerticalGrid(
             columns = GridCells.Adaptive(52.dp), modifier = Modifier.fillMaxWidth().height(184.dp),
             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
         ) {
-            items(Catalog.emoji, key = { it }) { e ->
+            items(drawable, key = { it }) { e ->
                 val on = e in st.mix
                 val scale by animateFloatAsState(if (on) 1.12f else 1f, spring(dampingRatio = 0.45f, stiffness = 500f), label = "e")
                 Box(
@@ -713,6 +714,30 @@ fun EmojiTab(
             }
         }
         PromptBar(st.description, "Describe an emoji", { st.description = it.take(200) }, canCreate, st.busy, onGo = { create() })
+    }
+}
+
+/**
+ * The emoji this phone can draw: older Android (8 and 9) lacks the newer ones and shows a box instead. Android's
+ * emoji compatibility font (downloaded through Google Play services) fills the gaps when it's there; the grid
+ * grows once it has loaded.
+ */
+@Composable
+fun rememberDrawableEmoji(): List<String> {
+    var version by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        runCatching {
+            androidx.emoji2.text.EmojiCompat.get().registerInitCallback(object : androidx.emoji2.text.EmojiCompat.InitCallback() {
+                override fun onInitialized() { version++ }
+            })
+        }
+    }
+    return remember(version) {
+        val paint = android.graphics.Paint()
+        val compat = runCatching { androidx.emoji2.text.EmojiCompat.get().takeIf { it.loadState == androidx.emoji2.text.EmojiCompat.LOAD_STATE_SUCCEEDED } }.getOrNull()
+        Catalog.emoji.filter { e ->
+            paint.hasGlyph(e) || (compat != null && runCatching { compat.getEmojiMatch(e, Int.MAX_VALUE) == androidx.emoji2.text.EmojiCompat.EMOJI_SUPPORTED }.getOrDefault(false))
+        }
     }
 }
 

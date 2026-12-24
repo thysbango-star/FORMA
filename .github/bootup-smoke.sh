@@ -76,7 +76,7 @@ if [ -f Rovian-The-Space.apk ]; then
   adb shell am start -W -n $SP/.SpaceActivity --es ci_ideas "crown,beach,sunglasses" --es ci_tab IMAGE
   sleep 5; shot space-02-ideas
   adb shell am force-stop $SP
-  adb shell am start -W -n $SP/.SpaceActivity --es ci_tab EMOJI --es ci_mix "🦥,💡"
+  adb shell am start -W -n $SP/.SpaceActivity --es ci_tab EMOJI --es ci_mix "🐢,💡"
   sleep 4; shot space-03-emoji
   adb shell am force-stop $SP
   adb shell am start -W -n $SP/.SpaceActivity --es ci_tab LIBRARY
