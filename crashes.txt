@@ -1,0 +1,78 @@
+12-24 10:51:47.691  6351  6351 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:51:47.696  6351  6351 I AndroidRuntime: Using default boot image
+12-24 10:51:47.696  6351  6351 I AndroidRuntime: Leaving lock profiling enabled
+12-24 10:51:47.697  6351  6351 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 10:51:47.698  6351  6351 I app_process: Using CollectorTypeCC GC.
+12-24 10:51:47.786  6351  6351 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 10:51:47.796  6351  6351 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 10:51:47.796  6351  6351 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 10:51:47.801  6351  6351 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 10:51:47.801  6351  6351 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 10:51:47.804  6351  6351 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 10:51:47.811  6351  6351 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 10:51:47.834  6351  6351 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 10:51:47.834  6351  6351 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 10:51:47.835  6351  6351 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 10:51:47.836  6351  6351 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 10:51:47.833  6351  6351 W main    : type=1400 audit(0.0:70): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 10:51:47.842  6351  6351 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 10:51:47.842  6351  6351 I UiAutomation: Initialized for user 0 on display 0
+12-24 10:51:47.842  6351  6351 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 10:51:47.833  6351  6351 W main    : type=1400 audit(0.0:71): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 10:51:47.845   518  2225 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 10:51:47.845   518  2225 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 10:51:47.833  6351  6351 W main    : type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 10:51:47.852   518  2225 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 10:51:47.853  6351  6366 V UiAutomation: Init UiAutomation@bdc0b92[id=1, displayId=0, flags=0]
+12-24 10:51:47.864   518   534 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 10:51:47.869  1653  6145 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 10:51:47.880   518   518 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 10:51:47.898  1776  2325 I A       : NGA disabled due to not being eligible.
+12-24 10:51:47.900  1653  1760 I AiAiEcho: Predicting[0]: 
+12-24 10:51:47.900  1653  1760 I AiAiEcho: EchoTargets: 
+12-24 10:51:47.900  1653  1760 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 10:51:47.906  1653  1760 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 10:51:47.908   518  2271 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-24 10:51:47.910  1653  6145 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 10:51:47.911  1653  1760 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 10:51:47.912  1653  1760 I AiAiEcho: Predicting[0]: 
+12-24 10:51:47.912  1653  1760 I AiAiEcho: EchoTargets: 
+12-24 10:51:47.912  1653  1760 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 10:51:47.912  1653  1760 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 10:51:47.912  1653  1760 I AiAiEcho: Predicting[0]: 
+12-24 10:51:47.912  1653  1760 I AiAiEcho: EchoTargets: 
+12-24 10:51:47.912  1653  1760 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 10:51:47.913  1653  1760 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 10:51:47.913  1653  1760 I AiAiEcho: Predicting[0]: 
+--
+12-24 10:51:48.898  6351  6351 D AndroidRuntime: Shutting down VM
+12-24 10:51:48.902  1776  2402 I A       : NGA disabled due to not being eligible.
+12-24 10:51:48.902  1653  1760 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 10:51:48.902  1653  1760 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 10:51:48.903   841   841 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 10:51:48.906   518   518 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 10:51:48.930  5664  5731 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 248 [CONTEXT service_id=218 ]
+12-24 10:51:48.942  5664  5731 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 29 uptime_millis: 29 exec_start_elapsed_seconds: 248 [CONTEXT service_id=218 ]
+12-24 10:51:49.837  6371  6371 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 10:51:49.838  6371  6371 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 10:51:50.029     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 10:51:49.852   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 10:51:49.852  6371  6372 I Gralloc4: mapper 4.x is not supported
+12-24 10:51:50.207   518  2257 W ActivityTaskManager: callingPackage for (uid=2000, pid=6375) has no WPC
+12-24 10:51:50.215   518  2257 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.rovian.forma/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 10:51:50.217   841  1432 D KeyguardService: setOccluded(false)
+12-24 10:51:50.218   841  1432 D KeyguardViewMediator: setOccluded(false)
+12-24 10:51:50.220   841   874 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.rovian.forma/com.rovian.forma.MainActivity}
+12-24 10:51:50.224   841   841 D KeyguardViewMediator: handleSetOccluded(false)
+12-24 10:51:50.443  3687  3757 D EGL_emulation: app_time_stats: avg=2880.18ms min=58.86ms max=16531.88ms count=6
+12-24 10:51:51.454     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-24 10:51:51.655  3687  3757 D EGL_emulation: app_time_stats: avg=238.27ms min=107.12ms max=362.06ms count=5
+12-24 10:51:54.253  1102  1102 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=253740, downTime=253740, deviceId=-1, source=0x1002, displayId=0, eventId=-553309208 }
+12-24 10:51:54.474  1102  1102 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=253963, downTime=253740, deviceId=-1, source=0x1002, displayId=0, eventId=-559378430 }
+12-24 10:51:54.486   518  2257 D OomAdjuster: Not killing cached processes
+12-24 10:51:55.216   518   540 E BLASTSyncEngine: WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-24 10:51:55.998   518   610 D ActivityManager: freezing 2120 com.google.android.contacts
+12-24 10:51:56.546  6385  6385 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 10:51:56.546  6385  6385 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 10:51:56.559   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 10:51:56.559  6385  6386 I Gralloc4: mapper 4.x is not supported
