@@ -1,0 +1,15 @@
+Starting: Intent { act=android.settings.SETTINGS }
+Status: ok
+LaunchState: WARM
+Activity: com.android.settings/.homepage.SettingsHomepageActivity
+TotalTime: 1327
+WaitTime: 1330
+Complete
+Starting: Intent { cmp=com.rovian.forma/.MainActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.rovian.forma/.MainActivity
+TotalTime: 222
+WaitTime: 375
+Complete

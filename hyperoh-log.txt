@@ -1,0 +1,3 @@
+--------- beginning of main
+12-24 10:47:54.934  2921  2921 I HyperOH : tier=BALANCED mem=2475MB lowRam=false sdk=34 safeMode=false
+12-24 10:48:14.718  2921  3011 I HyperOH : frames behind: lighter effects
