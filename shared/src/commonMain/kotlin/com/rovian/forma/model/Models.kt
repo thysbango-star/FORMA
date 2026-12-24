@@ -395,6 +395,7 @@ object RovianApps {
         RovianApp("mood", "Mood", "com.rovian.mood", "TV and mood"),
         RovianApp("bootup", "BootUp", "com.rovian.bootup", "Startup and device care", "thysbango-star/FORMA", "Rovian-BootUp.apk"),
         RovianApp("workspace", "Rovian Workspace", "com.rovian.workspace", "Design and documents", "thysbango-star/FORMA", "Rovian-Workspace.apk"),
+        RovianApp("space", "The Space", "com.rovian.space", "Playground", "thysbango-star/FORMA", "Rovian-The-Space.apk"),
     )
     fun byPackage(p: String) = all.firstOrNull { it.packageName == p }
 }

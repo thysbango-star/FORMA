@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 
-include(":shared", ":androidApp", ":desktopApp", ":bootupApp", ":workspaceApp")
+include(":shared", ":androidApp", ":desktopApp", ":bootupApp", ":workspaceApp", ":spaceApp")

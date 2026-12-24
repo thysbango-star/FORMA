@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Space" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/space_canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/space_canvas</item>
+        <item name="android:colorAccent">@color/space_blue</item>
+    </style>
+    <color name="space_canvas">#0A0B12</color>
+    <color name="space_blue">#2621F2</color>
+</resources>

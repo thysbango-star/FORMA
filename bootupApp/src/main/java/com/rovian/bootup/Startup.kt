@@ -51,7 +51,7 @@ class StartupPrefs(ctx: Context) {
     private val p = ctx.getSharedPreferences("bootup", Context.MODE_PRIVATE)
     var state: StartupState
         get() = StartupState.entries.firstOrNull { it.name == p.getString("state", null) } ?: StartupState.OFF
-        set(v) = p.edit().putString("state", v.name).apply()
+        set(v) { p.edit().putString("state", v.name).commit() }   // written at once: a restart may follow
     var unfinished: Int
         get() = p.getInt("unfinished", 0)
         set(v) = p.edit().putInt("unfinished", v).apply()
@@ -207,6 +207,7 @@ object RovianApps {
         Triple("PassGate", "os.rovian.passgate", "thysbango-star/Nude" to "PassGate.apk"),
         Triple("BootUp", "com.rovian.bootup", "thysbango-star/FORMA" to "Rovian-BootUp.apk"),
         Triple("Rovian Workspace", "com.rovian.workspace", "thysbango-star/FORMA" to "Rovian-Workspace.apk"),
+        Triple("The Space", "com.rovian.space", "thysbango-star/FORMA" to "Rovian-The-Space.apk"),
     )
 
     fun installed(ctx: Context): List<App> = known.mapNotNull { (name, pkg, rel) ->

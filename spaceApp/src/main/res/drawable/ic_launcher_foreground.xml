@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Space: three overlapping bubbles, the playground's ideas meeting in one picture. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#7F7BFF" android:fillAlpha="0.95"
+        android:pathData="M44,40m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+    <path android:fillColor="#FF7AB6" android:fillAlpha="0.9"
+        android:pathData="M64,46m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.92"
+        android:pathData="M52,64m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.85"
+        android:pathData="M40,33m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>

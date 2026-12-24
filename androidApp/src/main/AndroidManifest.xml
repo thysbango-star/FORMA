@@ -41,6 +41,7 @@
         <package android:name="com.rovian.mood" />
         <package android:name="com.rovian.bootup" />
         <package android:name="com.rovian.workspace" />
+        <package android:name="com.rovian.space" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>

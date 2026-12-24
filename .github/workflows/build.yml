@@ -45,12 +45,13 @@ jobs:
           ROVIAN_KEY_PASSWORD: ${{ secrets.ROVIAN_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew :androidApp:assembleRelease :bootupApp:testReleaseUnitTest :bootupApp:assembleRelease :workspaceApp:assembleRelease --stacktrace
+          ./gradlew :androidApp:assembleRelease :bootupApp:testReleaseUnitTest :bootupApp:assembleRelease :workspaceApp:assembleRelease :spaceApp:testReleaseUnitTest :spaceApp:assembleRelease --stacktrace
       - name: Rename APK
         run: |
           cp androidApp/build/outputs/apk/release/androidApp-release.apk Rovian-Forma.apk
           cp bootupApp/build/outputs/apk/release/bootupApp-release.apk Rovian-BootUp.apk
           cp workspaceApp/build/outputs/apk/release/workspaceApp-release.apk Rovian-Workspace.apk
+          cp spaceApp/build/outputs/apk/release/spaceApp-release.apk Rovian-The-Space.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Rovian-Forma-APK
@@ -63,6 +64,10 @@ jobs:
         with:
           name: Rovian-Workspace-APK
           path: Rovian-Workspace.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rovian-The-Space-APK
+          path: Rovian-The-Space.apk
 
   windows:
     name: Windows EXE
@@ -195,7 +200,7 @@ jobs:
     # BootUp on Android 8.0, the platform it's built for: open its screens, turn the startup on, then restart the
     # emulator for real and film what happens after Android finishes starting. Screenshots and the film go to the
     # bootup-preview branch.
-    name: BootUp on Android 8 (real restart), and Rovian Workspace
+    name: BootUp on Android 8 (real restart), Rovian Workspace and The Space
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -207,6 +212,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: Rovian-Workspace-APK
+      - uses: actions/download-artifact@v4
+        with:
+          name: Rovian-The-Space-APK
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -259,6 +267,7 @@ jobs:
             - **Rovian-Forma.apk**: install on the Samsung Galaxy (allow installs from your browser or file manager).
             - **Rovian-BootUp.apk**: BootUp, the Rovian startup after your phone starts, plus device care (built for Android 8).
             - **Rovian-Workspace.apk**: Rovian Workspace (documents, designs, slides, photos and video) as an app.
+            - **Rovian-The-Space.apk**: The Space, Rovian's playground: pictures from ideas, styles and people, and new emoji (uses your own Gemini key).
             - **Rovian-Forma-Setup.exe**: Windows installer. **Rovian-Forma-Windows-Portable.zip**: unzip and run "Rovian Forma.exe".
             - **Rovian-UI-preview.zip**: screenshots of every major screen from this build (desktop renderer).
             - **Rovian-Android-preview.zip**: screenshots and crash log from an Android emulator run of this build.

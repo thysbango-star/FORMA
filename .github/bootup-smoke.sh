@@ -10,11 +10,11 @@ adb install -r Rovian-BootUp.apk || exit 1
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
 sleep 6; shot 01-startup-tab
-adb shell am start -W -n $PKG/.MainActivity --es ci_tab OVERVIEW
+adb shell am start -S -W -n $PKG/.MainActivity --es ci_tab OVERVIEW
 sleep 3; shot 02-overview
-adb shell am start -W -n $PKG/.MainActivity --es ci_tab OPTIMISE
+adb shell am start -S -W -n $PKG/.MainActivity --es ci_tab OPTIMISE
 sleep 3; shot 03-optimise
-adb shell am start -W -n $PKG/.MainActivity --es ci_tab STARTUP --ez ci_enable true
+adb shell am start -S -W -n $PKG/.MainActivity --es ci_tab STARTUP --ez ci_enable true
 sleep 3; shot 04-startup-on
 adb logcat -d > $OUT/logcat-before.txt
 
@@ -63,4 +63,29 @@ PY
   grep -E "FATAL EXCEPTION" -A 30 $OUT/workspace-logcat.txt > $OUT/workspace-crashes.txt || true
   if grep -q "Process: $WS" $OUT/workspace-crashes.txt; then echo "Rovian Workspace crashed"; head -60 $OUT/workspace-crashes.txt; exit 1; fi
   echo "Rovian Workspace: no crashes."
+fi
+
+# The Space on Android 8: its three tabs, some ideas chosen, and the Gemini setup. No key here, so nothing is made.
+if [ -f Rovian-The-Space.apk ]; then
+  SP=com.rovian.space
+  adb install -r Rovian-The-Space.apk > $OUT/space-install.txt 2>&1 || cat $OUT/space-install.txt
+  adb logcat -c
+  adb shell am start -W -n $SP/.SpaceActivity
+  sleep 4; shot space-01-image
+  adb shell am force-stop $SP
+  adb shell am start -W -n $SP/.SpaceActivity --es ci_ideas "crown,beach,sunglasses" --es ci_tab IMAGE
+  sleep 5; shot space-02-ideas
+  adb shell am force-stop $SP
+  adb shell am start -W -n $SP/.SpaceActivity --es ci_tab EMOJI --es ci_mix "🦥,💡"
+  sleep 4; shot space-03-emoji
+  adb shell am force-stop $SP
+  adb shell am start -W -n $SP/.SpaceActivity --es ci_tab LIBRARY
+  sleep 3; shot space-04-library
+  adb shell am force-stop $SP
+  adb shell am start -W -n $SP/.SpaceActivity --ez ci_settings true
+  sleep 3; shot space-05-settings
+  adb logcat -d > $OUT/space-logcat.txt
+  grep -E "FATAL EXCEPTION" -A 30 $OUT/space-logcat.txt > $OUT/space-crashes.txt || true
+  if grep -q "Process: $SP" $OUT/space-crashes.txt; then echo "The Space crashed"; head -60 $OUT/space-crashes.txt; exit 1; fi
+  echo "The Space: no crashes."
 fi

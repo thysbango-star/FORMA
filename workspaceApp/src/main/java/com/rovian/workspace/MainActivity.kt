@@ -58,8 +58,8 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val HOST = "rovianwork.base44.app"
         const val HOME = "https://$HOST/"
-        /** The oldest web engine that runs Workspace's code (Chrome 90 era JavaScript). */
-        const val MIN_WEBVIEW = 90
+        /** The oldest web engine that runs Workspace's code (the JavaScript Chrome 87 runs; older engines stop at a syntax error and show only the bare page). */
+        const val MIN_WEBVIEW = 87
     }
 
     private lateinit var web: WebView
