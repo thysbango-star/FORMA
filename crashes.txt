@@ -1,0 +1,789 @@
+12-24 10:49:27.164  5125  5125 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:27.187  5125  5125 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:27.196  5125  5125 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:27.197  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173665, downTime=173665, deviceId=0, source=0x1002 }
+12-24 10:49:27.199  4298  4298 I zygote64: Deoptimizing int s3.m.f(java.util.List) due to JIT inline cache
+12-24 10:49:27.199  4298  4298 I zygote64: Deoptimizing P3.I P3.h.q() due to JIT inline cache
+12-24 10:49:27.199  4298  4298 I zygote64: Deoptimizing A0.l A0.m.R0(A0.l) due to JIT same target
+12-24 10:49:27.199  4298  4298 I zygote64: Deoptimizing java.lang.Object A0.e.invoke(java.lang.Object) due to JIT inline cache
+12-24 10:49:27.200  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173665, downTime=173665, deviceId=0, source=0x1002 }
+12-24 10:49:27.208  4298  4298 I zygote64: Deoptimizing void com.rovian.forma.ui.HomeKt$PageGrid$3.invoke(x.s, Q.l, int) due to JIT inline cache
+12-24 10:49:27.209  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1667.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173678, downTime=173678, deviceId=0, source=0x1002 }
+12-24 10:49:27.227  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1622.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173696, downTime=173696, deviceId=0, source=0x1002 }
+12-24 10:49:27.242  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1587.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173710, downTime=173710, deviceId=0, source=0x1002 }
+12-24 10:49:27.266  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1525.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173735, downTime=173735, deviceId=0, source=0x1002 }
+12-24 10:49:27.303  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1435.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173771, downTime=173771, deviceId=0, source=0x1002 }
+12-24 10:49:27.338  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1347.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173806, downTime=173806, deviceId=0, source=0x1002 }
+12-24 10:49:27.339  4298  4298 I zygote64: Deoptimizing java.lang.Object Q.D.getValue() due to JIT inline cache
+12-24 10:49:27.339  4298  4298 I zygote64: Deoptimizing a0.w a0.n.j(a0.w, a0.i) due to JIT inline cache
+12-24 10:49:27.339  4298  4298 I zygote64: Deoptimizing boolean Q.C.c(Q.D, a0.i) due to JIT inline cache
+12-24 10:49:27.339  4298  4298 I zygote64: Deoptimizing Q.C Q.D.h(Q.C, a0.i, boolean, E3.a) due to JIT inline cache
+12-24 10:49:27.339  4298  4298 I zygote64: Deoptimizing void Q.p.n(n.H, Y.d) due to JIT inline cache
+12-24 10:49:27.339  4298  4298 I zygote64: Deoptimizing void B.H.d(java.lang.Object, int, B.M, Y.d, Q.l, int) due to JIT inline cache
+12-24 10:49:27.347  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1325.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173815, downTime=173815, deviceId=0, source=0x1002 }
+12-24 10:49:27.376  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1250.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173845, downTime=173845, deviceId=0, source=0x1002 }
+12-24 10:49:27.417  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1150.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173885, downTime=173885, deviceId=0, source=0x1002 }
+12-24 10:49:27.452  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1062.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173920, downTime=173920, deviceId=0, source=0x1002 }
+12-24 10:49:27.497  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=950.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173965, downTime=173965, deviceId=0, source=0x1002 }
+12-24 10:49:27.525  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=877.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=173994, downTime=173994, deviceId=0, source=0x1002 }
+12-24 10:49:27.566  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=775.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=174035, downTime=174035, deviceId=0, source=0x1002 }
+12-24 10:49:27.603  5125  5125 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=174072, downTime=174072, deviceId=0, source=0x1002 }
+12-24 10:49:27.645  5125  5125 D AndroidRuntime: Shutting down VM
+12-24 10:49:29.687  1422  2034 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:29.690  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:49:29.692  5139  5139 D         : HostConnection::get() New Host Connection established 0x7b6575a2f780, tid 5139
+12-24 10:49:30.106  4298  4303 I zygote64: Do full code cache collection, code=2MB, data=1433KB
+12-24 10:49:30.109  4298  4303 I zygote64: After code cache collection, code=2MB, data=1179KB
+12-24 10:49:32.934  5157  5157 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:32.954  5157  5157 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:32.963  5157  5157 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-24 10:49:32.964  5157  5157 D AndroidRuntime: Shutting down VM
+12-24 10:49:32.996  4298  4298 I zygote64: Deoptimizing int Q.O.hashCode() due to JIT inline cache
+12-24 10:49:32.998  4298  4298 I zygote64: Deoptimizing c0.p c0.a.b(c0.p, E3.f) due to JIT inline cache
+12-24 10:49:33.004  4298  4303 I zygote64: Compiler allocated 5MB to compile void com.rovian.forma.ui.LibraryKt.AppLibrary(com.rovian.forma.state.FormaStore, com.rovian.forma.ui.FormaNav, Q.l, int)
+12-24 10:49:33.008  4298  4298 I zygote64: Deoptimizing void androidx.compose.foundation.lazy.layout.b.c(int, int, java.util.ArrayList, B.h0, B.I, boolean, int, boolean, int, int) due to JIT inline cache
+12-24 10:49:33.016  4298  4298 I zygote64: Deoptimizing void q.e.k(q.l, long, float, q.i, q.n, E3.c) due to JIT inline cache
+12-24 10:49:35.190  2146  5171 I Vision  : Requesting optional module download of ocr.
+12-24 10:49:35.190  2146  5171 I Vision  : Exceeded maximum feature download tries for ocr
+12-24 10:49:35.190  2146  5171 W Vision  : Request of optional module download of ocr failed.
+12-24 10:49:35.191  2146  5171 I Vision  : Checking for download completion for 191659 -- ocr
+12-24 10:49:37.064  5172  5172 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:37.084  5172  5172 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:37.091  5172  5172 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:37.092  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183559, downTime=183559, deviceId=0, source=0x1002 }
+12-24 10:49:37.093  4298  4298 I zygote64: Deoptimizing A0.l A0.m.R0(A0.l) due to JIT same target
+12-24 10:49:37.093  4298  4298 I zygote64: Deoptimizing P3.k P3.f0.p(P3.f0) due to JIT inline cache
+12-24 10:49:37.094  4298  4298 I zygote64: Deoptimizing java.lang.Object U3.a.d(U3.r, long, E3.e) due to JIT inline cache
+12-24 10:49:37.094  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183559, downTime=183559, deviceId=0, source=0x1002 }
+12-24 10:49:37.097  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=879.5455, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183565, downTime=183565, deviceId=0, source=0x1002 }
+12-24 10:49:37.114  4298  4298 I zygote64: Deoptimizing long t.O0.a(int, long) due to JIT inline cache
+12-24 10:49:37.114  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=818.1818, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183583, downTime=183583, deviceId=0, source=0x1002 }
+12-24 10:49:37.117  4298  4298 I zygote64: Deoptimizing P3.l P3.f0.W(U3.i) due to JIT inline cache
+12-24 10:49:37.130  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=763.63635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183599, downTime=183599, deviceId=0, source=0x1002 }
+12-24 10:49:37.138  4298  4298 I zygote64: Deoptimizing java.lang.Object Q.D.getValue() due to JIT inline cache
+12-24 10:49:37.138  4298  4298 I zygote64: Deoptimizing Q.C Q.D.h(Q.C, a0.i, boolean, E3.a) due to JIT inline cache
+12-24 10:49:37.138  4298  4298 I zygote64: Deoptimizing void Q.p.n(n.H, Y.d) due to JIT inline cache
+12-24 10:49:37.138  4298  4298 I zygote64: Deoptimizing void B.H.d(java.lang.Object, int, B.M, Y.d, Q.l, int) due to JIT inline cache
+12-24 10:49:37.150  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=698.86365, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183618, downTime=183618, deviceId=0, source=0x1002 }
+12-24 10:49:37.174  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=613.63635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183643, downTime=183643, deviceId=0, source=0x1002 }
+12-24 10:49:37.219  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=463.63638, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183687, downTime=183687, deviceId=0, source=0x1002 }
+12-24 10:49:37.246  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=368.18182, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183715, downTime=183715, deviceId=0, source=0x1002 }
+12-24 10:49:37.283  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=242.04547, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183752, downTime=183752, deviceId=0, source=0x1002 }
+12-24 10:49:37.319  5172  5172 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=183787, downTime=183787, deviceId=0, source=0x1002 }
+12-24 10:49:37.320  5172  5172 D AndroidRuntime: Shutting down VM
+12-24 10:49:37.323  4298  4298 I zygote64: Deoptimizing void com.rovian.forma.ui.LibraryKt$AppLibrary$1$1$2$4.invoke(C.C, int, Q.l, int) due to JIT inline cache
+12-24 10:49:39.357  1422  2034 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:39.361  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:49:39.362  5184  5184 D         : HostConnection::get() New Host Connection established 0x739025e2f780, tid 5184
+12-24 10:49:39.544  5187  5187 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:39.564  5187  5187 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:39.574  5187  5187 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:39.575  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186043, downTime=186043, deviceId=0, source=0x1002 }
+12-24 10:49:39.577  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186043, downTime=186043, deviceId=0, source=0x1002 }
+12-24 10:49:39.582  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=876.13635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186050, downTime=186050, deviceId=0, source=0x1002 }
+12-24 10:49:39.608  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=784.0909, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186077, downTime=186077, deviceId=0, source=0x1002 }
+12-24 10:49:39.625  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=729.5455, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186093, downTime=186093, deviceId=0, source=0x1002 }
+12-24 10:49:39.647  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=651.13635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186116, downTime=186116, deviceId=0, source=0x1002 }
+12-24 10:49:39.660  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=610.2273, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186128, downTime=186128, deviceId=0, source=0x1002 }
+12-24 10:49:39.691  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=504.54547, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186159, downTime=186159, deviceId=0, source=0x1002 }
+12-24 10:49:39.725  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=388.63635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186193, downTime=186193, deviceId=0, source=0x1002 }
+12-24 10:49:39.752  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=293.18182, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186221, downTime=186221, deviceId=0, source=0x1002 }
+12-24 10:49:39.787  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=177.27277, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186255, downTime=186255, deviceId=0, source=0x1002 }
+12-24 10:49:39.788  4298  4298 I zygote64: Deoptimizing void com.rovian.forma.ui.LibraryKt$CategoryBar$lambda$58$lambda$57$$inlined$itemsIndexed$default$3.invoke(z.c, int, Q.l, int) due to JIT inline cache
+12-24 10:49:39.827  5187  5187 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=186295, downTime=186295, deviceId=0, source=0x1002 }
+12-24 10:49:39.828  5187  5187 D AndroidRuntime: Shutting down VM
+12-24 10:49:40.143  4298  4303 I zygote64: Do partial code cache collection, code=2MB, data=1325KB
+12-24 10:49:40.147  4298  4303 I zygote64: After code cache collection, code=2MB, data=1300KB
+12-24 10:49:40.147  4298  4303 I zygote64: Increasing code cache capacity to 6MB
+12-24 10:49:41.874  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:41.878  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:49:41.879  5199  5199 D         : HostConnection::get() New Host Connection established 0x7954e0c2f780, tid 5199
+12-24 10:49:42.058  5202  5202 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:42.079  5202  5202 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:42.086  5202  5202 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:42.087  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188555, downTime=188555, deviceId=0, source=0x1002 }
+12-24 10:49:42.090  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188555, downTime=188555, deviceId=0, source=0x1002 }
+12-24 10:49:42.108  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=828.4091, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188576, downTime=188576, deviceId=0, source=0x1002 }
+12-24 10:49:42.127  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=763.63635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188595, downTime=188595, deviceId=0, source=0x1002 }
+12-24 10:49:42.142  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=712.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188610, downTime=188610, deviceId=0, source=0x1002 }
+12-24 10:49:42.143  4298  4298 I zygote64: Deoptimizing void a0.e.n(a0.u) due to JIT inline cache
+12-24 10:49:42.159  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=654.5455, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188627, downTime=188627, deviceId=0, source=0x1002 }
+12-24 10:49:42.177  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=593.1818, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188645, downTime=188645, deviceId=0, source=0x1002 }
+12-24 10:49:42.216  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=460.2273, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188684, downTime=188684, deviceId=0, source=0x1002 }
+12-24 10:49:42.240  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=378.40912, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188708, downTime=188708, deviceId=0, source=0x1002 }
+12-24 10:49:42.275  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=259.09088, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188743, downTime=188743, deviceId=0, source=0x1002 }
+12-24 10:49:42.309  5202  5202 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=188777, downTime=188777, deviceId=0, source=0x1002 }
+12-24 10:49:42.346  5202  5202 D AndroidRuntime: Shutting down VM
+12-24 10:49:44.400  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:44.404  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:49:44.405  5214  5214 D         : HostConnection::get() New Host Connection established 0x746cbe62f780, tid 5214
+12-24 10:49:44.591  5217  5217 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:44.611  5217  5217 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:44.619  5217  5217 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:44.619  5217  5217 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=191087, downTime=191087, deviceId=-1, source=0x101 }
+12-24 10:49:44.621  5217  5217 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=191087, downTime=191087, deviceId=-1, source=0x101 }
+12-24 10:49:29.815  1591  3946 I chatty  : uid=1000(system) Binder:1591_17 identical 1 line
+12-24 10:49:32.980  1591  3946 I ActivityManager: START u0 {flg=0x10000000 cmp=com.rovian.forma/.MainActivity (has extras)} from uid 2000
+12-24 10:49:44.621  1591  1622 D AutofillManagerService: onBackKeyPressed()
+12-24 10:49:44.622  4298  4298 I zygote64: Deoptimizing int s3.m.f(java.util.List) due to JIT inline cache
+12-24 10:49:44.622  5217  5217 D AndroidRuntime: Shutting down VM
+12-24 10:49:45.191  1591  1621 I ActivityManager: Killing 2425:android.process.media/u0a10 (adj 906): empty #17
+12-24 10:49:45.191  1591  1620 E memtrack: Couldn't load memtrack module
+12-24 10:49:45.191  1591  1620 W android.os.Debug: failed to get memory consumption info: -1
+12-24 10:49:45.215  1591  1620 E memtrack: Couldn't load memtrack module
+12-24 10:49:45.215  1591  1620 W android.os.Debug: failed to get memory consumption info: -1
+12-24 10:49:45.217  2146  5228 I Vision  : Requesting optional module download of ocr.
+12-24 10:49:45.221  2146  5228 I Vision  : Checking for download completion for 201690 -- ocr
+12-24 10:49:45.222  2146  5228 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-24 10:49:46.641  1591  3163 I ActivityManager: START u0 {flg=0x10000000 cmp=com.rovian.forma/.MainActivity (has extras)} from uid 2000
+12-24 10:49:46.651  4298  4298 I zygote64: Deoptimizing java.util.List com.rovian.forma.state.FormaStore.suggestions(int) due to JIT inline cache
+12-24 10:49:46.654  4298  4298 I zygote64: Deoptimizing void com.rovian.forma.ui.LibraryKt$CategoryBar$lambda$58$lambda$57$$inlined$itemsIndexed$default$3.invoke(z.c, int, Q.l, int) due to JIT inline cache
+12-24 10:49:46.657  4298  4298 I zygote64: Deoptimizing void com.rovian.forma.ui.LibraryKt.AppGrid(com.rovian.forma.state.FormaStore, com.rovian.forma.ui.FormaNav, java.util.List, int, java.util.List, boolean, E3.c, E3.e, Q.l, int, int) due to JIT inline cache
+12-24 10:49:46.658  4298  4298 I zygote64: Deoptimizing int A.Q.e(int) due to JIT inline cache
+12-24 10:49:46.668  4298  4298 I zygote64: Deoptimizing E3.c y0.w.c() due to JIT inline cache
+12-24 10:49:46.670  4298  4303 I zygote64: Compiler allocated 8MB to compile void G.d0.f(Q0.u, E3.c, c0.p, L0.M, B0.s1, E3.c, v.l, j0.o, boolean, int, int, Q0.k, G.g0, boolean, boolean, E3.f, G.O0, Q.l, int, int)
+12-24 10:49:46.707  4298  4303 I zygote64: Compiler allocated 5MB to compile java.lang.Object A.C.invoke(java.lang.Object, java.lang.Object)
+12-24 10:49:49.740  5239  5239 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:49.761  5239  5239 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:49.768  5239  5239 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:49.769  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196237, downTime=196237, deviceId=0, source=0x1002 }
+12-24 10:49:49.771  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196237, downTime=196237, deviceId=0, source=0x1002 }
+12-24 10:49:49.776  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=862.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196245, downTime=196245, deviceId=0, source=0x1002 }
+12-24 10:49:49.797  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=764.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196266, downTime=196266, deviceId=0, source=0x1002 }
+12-24 10:49:49.812  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=693.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196281, downTime=196281, deviceId=0, source=0x1002 }
+12-24 10:49:49.828  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=623.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196296, downTime=196296, deviceId=0, source=0x1002 }
+12-24 10:49:49.855  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=496.87497, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196323, downTime=196323, deviceId=0, source=0x1002 }
+12-24 10:49:49.894  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=314.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196362, downTime=196362, deviceId=0, source=0x1002 }
+12-24 10:49:49.931  5239  5239 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=196400, downTime=196400, deviceId=0, source=0x1002 }
+12-24 10:49:49.936  5239  5239 D AndroidRuntime: Shutting down VM
+12-24 10:49:50.539  5249  5249 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:50.560  5249  5249 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:50.568  5249  5249 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:50.569  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197037, downTime=197037, deviceId=0, source=0x1002 }
+12-24 10:49:50.570  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197037, downTime=197037, deviceId=0, source=0x1002 }
+12-24 10:49:50.589  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=801.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197058, downTime=197058, deviceId=0, source=0x1002 }
+12-24 10:49:50.608  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=717.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197076, downTime=197076, deviceId=0, source=0x1002 }
+12-24 10:49:50.625  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=632.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197094, downTime=197094, deviceId=0, source=0x1002 }
+12-24 10:49:50.645  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=543.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197113, downTime=197113, deviceId=0, source=0x1002 }
+12-24 10:49:50.660  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=468.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197129, downTime=197129, deviceId=0, source=0x1002 }
+12-24 10:49:50.685  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=356.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197153, downTime=197153, deviceId=0, source=0x1002 }
+12-24 10:49:50.729  5249  5249 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197197, downTime=197197, deviceId=0, source=0x1002 }
+12-24 10:49:50.730  5249  5249 D AndroidRuntime: Shutting down VM
+12-24 10:49:50.934  4298  4303 I zygote64: Compiler allocated 5MB to compile p0.f com.rovian.forma.ui.LibraryKt.icon(com.rovian.forma.model.AppCategory)
+12-24 10:49:51.362  5259  5259 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:51.383  5259  5259 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:51.390  5259  5259 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:51.391  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197859, downTime=197859, deviceId=0, source=0x1002 }
+12-24 10:49:51.393  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197859, downTime=197859, deviceId=0, source=0x1002 }
+12-24 10:49:51.407  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=825.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197875, downTime=197875, deviceId=0, source=0x1002 }
+12-24 10:49:51.425  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=735.9375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197894, downTime=197894, deviceId=0, source=0x1002 }
+12-24 10:49:51.443  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=656.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197911, downTime=197911, deviceId=0, source=0x1002 }
+12-24 10:49:51.461  1418  1418 I boot-pipe: done populating /dev/random
+12-24 10:49:51.464  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=557.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197932, downTime=197932, deviceId=0, source=0x1002 }
+12-24 10:49:51.478  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=487.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197947, downTime=197947, deviceId=0, source=0x1002 }
+12-24 10:49:51.525  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=271.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=197993, downTime=197993, deviceId=0, source=0x1002 }
+12-24 10:49:51.560  5259  5259 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198028, downTime=198028, deviceId=0, source=0x1002 }
+12-24 10:49:51.562  5259  5259 D AndroidRuntime: Shutting down VM
+12-24 10:49:52.163  5269  5269 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:52.183  5269  5269 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:52.191  5269  5269 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:52.192  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198659, downTime=198659, deviceId=0, source=0x1002 }
+12-24 10:49:52.193  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198659, downTime=198659, deviceId=0, source=0x1002 }
+12-24 10:49:52.205  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=829.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198674, downTime=198674, deviceId=0, source=0x1002 }
+12-24 10:49:52.224  4298  4298 I zygote64: Deoptimizing boolean n.E.c(java.lang.Object) due to JIT inline cache
+12-24 10:49:52.226  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=735.9375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198694, downTime=198694, deviceId=0, source=0x1002 }
+12-24 10:49:52.242  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=660.9375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198710, downTime=198710, deviceId=0, source=0x1002 }
+12-24 10:49:52.261  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=567.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198730, downTime=198730, deviceId=0, source=0x1002 }
+12-24 10:49:52.276  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=496.87497, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198745, downTime=198745, deviceId=0, source=0x1002 }
+12-24 10:49:52.305  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=360.9375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198774, downTime=198774, deviceId=0, source=0x1002 }
+12-24 10:49:52.338  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=210.9375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198806, downTime=198806, deviceId=0, source=0x1002 }
+12-24 10:49:52.350  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=154.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198818, downTime=198818, deviceId=0, source=0x1002 }
+12-24 10:49:52.380  5269  5269 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=198849, downTime=198849, deviceId=0, source=0x1002 }
+12-24 10:49:52.403  5269  5269 D AndroidRuntime: Shutting down VM
+12-24 10:49:52.997  5279  5279 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:53.017  5279  5279 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:53.025  5279  5279 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:53.026  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199494, downTime=199494, deviceId=0, source=0x1002 }
+12-24 10:49:53.027  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199494, downTime=199494, deviceId=0, source=0x1002 }
+12-24 10:49:53.040  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=834.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199508, downTime=199508, deviceId=0, source=0x1002 }
+12-24 10:49:53.058  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=750.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199526, downTime=199526, deviceId=0, source=0x1002 }
+12-24 10:49:53.076  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=665.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199544, downTime=199544, deviceId=0, source=0x1002 }
+12-24 10:49:53.097  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=562.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199566, downTime=199566, deviceId=0, source=0x1002 }
+12-24 10:49:53.112  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=492.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199581, downTime=199581, deviceId=0, source=0x1002 }
+12-24 10:49:53.138  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=375.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199606, downTime=199606, deviceId=0, source=0x1002 }
+12-24 10:49:53.168  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=229.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199637, downTime=199637, deviceId=0, source=0x1002 }
+12-24 10:49:53.189  5279  5279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=199657, downTime=199657, deviceId=0, source=0x1002 }
+12-24 10:49:53.197  5279  5279 D AndroidRuntime: Shutting down VM
+12-24 10:49:53.801  5289  5289 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:53.822  5289  5289 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:53.829  5289  5289 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:53.830  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200298, downTime=200298, deviceId=0, source=0x1002 }
+12-24 10:49:53.831  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200298, downTime=200298, deviceId=0, source=0x1002 }
+12-24 10:49:53.839  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=196.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200308, downTime=200308, deviceId=0, source=0x1002 }
+12-24 10:49:53.857  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=281.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200326, downTime=200326, deviceId=0, source=0x1002 }
+12-24 10:49:53.857  4298  4298 I zygote64: Deoptimizing void Z.k.<init>(java.util.Map, E3.c) due to JIT inline cache
+12-24 10:49:53.876  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=365.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200344, downTime=200344, deviceId=0, source=0x1002 }
+12-24 10:49:53.893  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=445.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200361, downTime=200361, deviceId=0, source=0x1002 }
+12-24 10:49:53.912  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=539.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200381, downTime=200381, deviceId=0, source=0x1002 }
+12-24 10:49:53.952  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=721.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200420, downTime=200420, deviceId=0, source=0x1002 }
+12-24 10:49:53.989  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=895.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200457, downTime=200457, deviceId=0, source=0x1002 }
+12-24 10:49:53.999  5289  5289 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=200468, downTime=200468, deviceId=0, source=0x1002 }
+12-24 10:49:54.020  5289  5289 D AndroidRuntime: Shutting down VM
+12-24 10:49:54.612  5299  5299 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:54.632  5299  5299 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:54.639  5299  5299 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:54.640  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201108, downTime=201108, deviceId=0, source=0x1002 }
+12-24 10:49:54.641  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201108, downTime=201108, deviceId=0, source=0x1002 }
+12-24 10:49:54.656  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=229.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201125, downTime=201125, deviceId=0, source=0x1002 }
+12-24 10:49:54.675  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=314.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201143, downTime=201143, deviceId=0, source=0x1002 }
+12-24 10:49:54.693  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=398.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201161, downTime=201161, deviceId=0, source=0x1002 }
+12-24 10:49:54.714  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=501.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201183, downTime=201183, deviceId=0, source=0x1002 }
+12-24 10:49:54.730  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=571.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201198, downTime=201198, deviceId=0, source=0x1002 }
+12-24 10:49:54.753  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=679.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201221, downTime=201221, deviceId=0, source=0x1002 }
+12-24 10:49:54.789  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=848.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201257, downTime=201257, deviceId=0, source=0x1002 }
+12-24 10:49:54.803  5299  5299 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201271, downTime=201271, deviceId=0, source=0x1002 }
+12-24 10:49:54.824  5299  5299 D AndroidRuntime: Shutting down VM
+12-24 10:49:55.224  1591  1620 E memtrack: Couldn't load memtrack module
+12-24 10:49:55.224  1591  1620 W android.os.Debug: failed to get memory consumption info: -1
+12-24 10:49:55.225  2146  5309 I Vision  : Requesting optional module download of ocr.
+12-24 10:49:55.226  2146  5309 I Vision  : Checking for download completion for 211694 -- ocr
+12-24 10:49:55.439  5310  5310 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:55.460  5310  5310 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:55.468  5310  5310 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:55.469  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201936, downTime=201936, deviceId=0, source=0x1002 }
+12-24 10:49:55.471  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201936, downTime=201936, deviceId=0, source=0x1002 }
+12-24 10:49:55.472  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=173.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201941, downTime=201941, deviceId=0, source=0x1002 }
+12-24 10:49:55.491  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=257.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201959, downTime=201959, deviceId=0, source=0x1002 }
+12-24 10:49:55.509  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=342.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=201977, downTime=201977, deviceId=0, source=0x1002 }
+12-24 10:49:55.510  4298  4298 I zygote64: Deoptimizing java.util.List com.rovian.forma.ui.LibraryKt.AppLibrary$appsFor(java.util.Map, com.rovian.forma.ui.DrawerPage) due to JIT inline cache
+12-24 10:49:55.535  4298  4298 I zygote64: Deoptimizing T3.d T3.b.f() due to JIT inline cache
+12-24 10:49:55.540  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=487.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202008, downTime=202008, deviceId=0, source=0x1002 }
+12-24 10:49:55.579  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=675.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202048, downTime=202048, deviceId=0, source=0x1002 }
+12-24 10:49:55.614  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=834.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202082, downTime=202082, deviceId=0, source=0x1002 }
+12-24 10:49:55.654  5310  5310 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202123, downTime=202123, deviceId=0, source=0x1002 }
+12-24 10:49:55.680  5310  5310 D AndroidRuntime: Shutting down VM
+12-24 10:49:56.320  5320  5320 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:56.341  5320  5320 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:56.349  5320  5320 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:56.350  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202817, downTime=202817, deviceId=0, source=0x1002 }
+12-24 10:49:56.351  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202817, downTime=202817, deviceId=0, source=0x1002 }
+12-24 10:49:56.361  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=206.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202829, downTime=202829, deviceId=0, source=0x1002 }
+12-24 10:49:56.379  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=290.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202847, downTime=202847, deviceId=0, source=0x1002 }
+12-24 10:49:56.397  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=375.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202865, downTime=202865, deviceId=0, source=0x1002 }
+12-24 10:49:56.419  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=478.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202887, downTime=202887, deviceId=0, source=0x1002 }
+12-24 10:49:56.432  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=539.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202900, downTime=202900, deviceId=0, source=0x1002 }
+12-24 10:49:56.458  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=660.9375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202926, downTime=202926, deviceId=0, source=0x1002 }
+12-24 10:49:56.485  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=792.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202954, downTime=202954, deviceId=0, source=0x1002 }
+12-24 10:49:56.515  5320  5320 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=202984, downTime=202984, deviceId=0, source=0x1002 }
+12-24 10:49:56.549  5320  5320 D AndroidRuntime: Shutting down VM
+12-24 10:49:57.148  5330  5330 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:57.169  5330  5330 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:57.176  5330  5330 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:57.177  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203645, downTime=203645, deviceId=0, source=0x1002 }
+12-24 10:49:57.178  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203645, downTime=203645, deviceId=0, source=0x1002 }
+12-24 10:49:57.195  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=239.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203664, downTime=203664, deviceId=0, source=0x1002 }
+12-24 10:49:57.214  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=323.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203682, downTime=203682, deviceId=0, source=0x1002 }
+12-24 10:49:57.231  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=407.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203700, downTime=203700, deviceId=0, source=0x1002 }
+12-24 10:49:57.250  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=496.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203719, downTime=203719, deviceId=0, source=0x1002 }
+12-24 10:49:57.266  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=571.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203735, downTime=203735, deviceId=0, source=0x1002 }
+12-24 10:49:57.296  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=707.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203764, downTime=203764, deviceId=0, source=0x1002 }
+12-24 10:49:57.327  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=857.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203796, downTime=203796, deviceId=0, source=0x1002 }
+12-24 10:49:57.366  5330  5330 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=203834, downTime=203834, deviceId=0, source=0x1002 }
+12-24 10:49:57.398  5330  5330 D AndroidRuntime: Shutting down VM
+12-24 10:49:57.974  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:57.975  5344  5348 I OMXClient: Treble IOmx obtained
+12-24 10:49:57.976  1546  1870 I OMXMaster: makeComponentInstance(OMX.google.h264.encoder) in omx@1.0-service process
+12-24 10:49:57.978  5344  5348 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-24 10:49:57.978  5344  5348 I ACodec  : setupAVCEncoderParameters with [profile: Baseline] [level: Level41]
+12-24 10:49:57.978  5344  5348 I ACodec  : [OMX.google.h264.encoder] cannot encode color aspects. Ignoring.
+12-24 10:49:57.978  5344  5348 I ACodec  : [OMX.google.h264.encoder] cannot encode HDR static metadata. Ignoring.
+12-24 10:49:57.978  5344  5348 I ACodec  : setupVideoEncoder succeeded
+12-24 10:49:57.978  5344  5348 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-24 10:49:57.978  1546  1870 E OMXNodeInstance: getConfig(0xeca21440:google.h264.encoder, ConfigLatency(0x6f800005)) ERROR: Undefined(0x80001001)
+12-24 10:49:57.979  1546  1870 E OMXNodeInstance: getConfig(0xeca21440:google.h264.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-24 10:49:57.979  1546  1870 D GraphicBufferSource: setting dataspace: 0x104, acquired=0
+12-24 10:49:57.979  1546  1870 D GraphicBufferSource: requesting color aspects (R:2(Limited), P:1(BT709_5), M:1(BT709_5), T:3(SMPTE170M))
+12-24 10:49:57.980  1388  1388 W /system/bin/hw/android.hidl.allocator@1.0-service: ashmem_create_region(12) returning hidl_memory(0x76120682c2f0, 12)
+12-24 10:49:57.980  1388  1388 W /system/bin/hw/android.hidl.allocator@1.0-service: ashmem_create_region(12) returning hidl_memory(0x76120682c2f0, 12)
+12-24 10:49:57.981  1388  1388 W /system/bin/hw/android.hidl.allocator@1.0-service: ashmem_create_region(1944000) returning hidl_memory(0x76120682c2f0, 1944000)
+12-24 10:49:57.981  1388  1388 W /system/bin/hw/android.hidl.allocator@1.0-service: ashmem_create_region(1944000) returning hidl_memory(0x76120682c2f0, 1944000)
+12-24 10:49:57.981  1422  1427 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=2000 => granted (56 us)
+12-24 10:49:57.985  1422  1427 E         : HpInterface: Wrong interface type.
+12-24 10:49:57.977  1422  1422 W Binder:1422_2: type=1400 audit(0.0:36): avc: denied { call } for scontext=u:r:surfaceflinger:s0 tcontext=u:r:mediacodec:s0 tclass=binder permissive=0
+12-24 10:49:58.000  1546  5351 D SoftAVCEnc: Params width 1080 height 2400 level 50 colorFormat 0
+12-24 10:49:58.001  1422  1422 E FrameEvents: Source mDeltas not empty.
+12-24 10:49:58.001  1422  1422 E FrameEvents: Source mDeltas not empty.
+12-24 10:49:58.002  1546  1867 W GraphicBufferSource: releasing an unpopulated slot: 0
+12-24 10:49:58.002  1546  1867 W GraphicBufferSource: releasing an unpopulated slot: 1
+12-24 10:49:58.002  1546  1867 W GraphicBufferSource: releasing an unpopulated slot: 2
+12-24 10:49:58.002  1546  1867 W GraphicBufferSource: releasing an unpopulated slot: 3
+12-24 10:49:58.002  1546  1867 W GraphicBufferSource: releasing an unpopulated slot: 4
+12-24 10:49:58.002  1546  1867 W GraphicBufferSource: releasing an unpopulated slot: 5
+12-24 10:49:58.002  1546  1867 W GraphicBufferSource: releasing an unpopulated slot: 6
+--
+12-24 10:49:59.022  5360  5360 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:49:59.042  5360  5360 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:49:59.049  5360  5360 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:49:59.050  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205518, downTime=205518, deviceId=0, source=0x1002 }
+12-24 10:49:59.052  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205518, downTime=205518, deviceId=0, source=0x1002 }
+12-24 10:49:59.065  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=870.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205534, downTime=205534, deviceId=0, source=0x1002 }
+12-24 10:49:59.088  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=828.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205556, downTime=205556, deviceId=0, source=0x1002 }
+12-24 10:49:59.103  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=798.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205572, downTime=205572, deviceId=0, source=0x1002 }
+12-24 10:49:59.120  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=768.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205588, downTime=205588, deviceId=0, source=0x1002 }
+12-24 10:49:59.124  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.177  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-24 10:49:59.178  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.183  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=648.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205652, downTime=205652, deviceId=0, source=0x1002 }
+12-24 10:49:59.198  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.230  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.251  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:49:59.252  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.253  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=517.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205722, downTime=205722, deviceId=0, source=0x1002 }
+12-24 10:49:59.270  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.278  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.296  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.320  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:49:59.323  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.326  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=382.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205794, downTime=205794, deviceId=0, source=0x1002 }
+12-24 10:49:59.338  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.361  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.368  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.397  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:49:59.398  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.399  5360  5360 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=243.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=205868, downTime=205868, deviceId=0, source=0x1002 }
+12-24 10:49:59.430  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.446  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.470  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+--
+12-24 10:49:59.547  5360  5360 D AndroidRuntime: Shutting down VM
+12-24 10:49:59.560  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:49:59.578  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.588  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.610  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:49:59.611  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.630  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.654  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.680  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:49:59.686  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.688  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.701  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.756  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:49:59.763  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.765  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.771  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.826  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-24 10:49:59.826  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.847  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.867  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.892  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:49:59.894  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.906  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:49:59.935  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.960  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:49:59.961  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:49:59.972  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:00.000  1591  1620 E memtrack: Couldn't load memtrack module
+12-24 10:50:00.000  1591  1620 W android.os.Debug: failed to get memory consumption info: -1
+12-24 10:50:00.003  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.030  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+--
+12-24 10:50:00.349  5386  5386 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:50:00.375  5386  5386 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:50:00.383  5386  5386 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:50:00.384  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206851, downTime=206851, deviceId=0, source=0x1002 }
+12-24 10:50:00.385  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206851, downTime=206851, deviceId=0, source=0x1002 }
+12-24 10:50:00.403  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=860.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206872, downTime=206872, deviceId=0, source=0x1002 }
+12-24 10:50:00.422  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=826.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206890, downTime=206890, deviceId=0, source=0x1002 }
+12-24 10:50:00.438  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.441  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=791.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206909, downTime=206909, deviceId=0, source=0x1002 }
+12-24 10:50:00.457  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=761.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206925, downTime=206925, deviceId=0, source=0x1002 }
+12-24 10:50:00.470  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.500  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:00.501  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.503  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=675.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206971, downTime=206971, deviceId=0, source=0x1002 }
+12-24 10:50:00.509  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:00.541  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.563  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:00.563  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.566  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=555.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=207035, downTime=207035, deviceId=0, source=0x1002 }
+12-24 10:50:00.594  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:00.599  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.641  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:00.642  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.644  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=408.75003, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=207113, downTime=207113, deviceId=0, source=0x1002 }
+12-24 10:50:00.652  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:00.680  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.702  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:00.703  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.706  5386  5386 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=292.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=207175, downTime=207175, deviceId=0, source=0x1002 }
+12-24 10:50:00.727  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:00.740  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.770  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:00.771  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+--
+12-24 10:50:00.909  5386  5386 D AndroidRuntime: Shutting down VM
+12-24 10:50:00.918  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.941  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:00.945  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.968  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:00.987  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:00.987  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.017  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.041  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:01.042  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.057  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.083  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.106  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-24 10:50:01.138  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.148  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.164  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.165  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:01.173  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.193  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.212  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.232  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:01.244  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.260  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.275  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.305  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:01.321  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.346  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.363  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.385  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:01.391  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.413  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+--
+12-24 10:50:01.722  5414  5414 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:50:01.743  5414  5414 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:50:01.750  5414  5414 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:50:01.751  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208219, downTime=208219, deviceId=0, source=0x1002 }
+12-24 10:50:01.752  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208219, downTime=208219, deviceId=0, source=0x1002 }
+12-24 10:50:01.771  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=862.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208239, downTime=208239, deviceId=0, source=0x1002 }
+12-24 10:50:01.789  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=826.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208258, downTime=208258, deviceId=0, source=0x1002 }
+12-24 10:50:01.805  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.806  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=796.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208274, downTime=208274, deviceId=0, source=0x1002 }
+12-24 10:50:01.822  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=766.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208290, downTime=208290, deviceId=0, source=0x1002 }
+12-24 10:50:01.833  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.852  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:01.854  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.857  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=701.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208325, downTime=208325, deviceId=0, source=0x1002 }
+12-24 10:50:01.862  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.887  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.896  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.922  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:01.924  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.925  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=573.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208393, downTime=208393, deviceId=0, source=0x1002 }
+12-24 10:50:01.950  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:01.966  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.989  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:01.990  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:01.993  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=446.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208461, downTime=208461, deviceId=0, source=0x1002 }
+12-24 10:50:02.007  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.027  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.050  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:02.053  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.055  5414  5414 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=330.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=208523, downTime=208523, deviceId=0, source=0x1002 }
+12-24 10:50:02.058  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.073  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.097  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+--
+12-24 10:50:02.262  5414  5414 D AndroidRuntime: Shutting down VM
+12-24 10:50:02.275  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.292  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.302  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.325  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:02.328  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.340  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.366  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.403  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:02.418  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.422  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.452  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.476  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:02.485  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.489  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.520  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.544  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:02.562  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.562  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.583  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.612  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:02.619  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.619  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.620  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.673  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-24 10:50:02.689  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.703  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:02.714  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.739  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:02.740  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:02.762  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+--
+12-24 10:50:03.076  5442  5442 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:50:03.096  5442  5442 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:50:03.103  5442  5442 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:50:03.104  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209572, downTime=209572, deviceId=0, source=0x1002 }
+12-24 10:50:03.105  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209572, downTime=209572, deviceId=0, source=0x1002 }
+12-24 10:50:03.121  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=181.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209589, downTime=209589, deviceId=0, source=0x1002 }
+12-24 10:50:03.143  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=217.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209608, downTime=209608, deviceId=0, source=0x1002 }
+12-24 10:50:03.156  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=247.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209624, downTime=209624, deviceId=0, source=0x1002 }
+12-24 10:50:03.167  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.180  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=292.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209648, downTime=209648, deviceId=0, source=0x1002 }
+12-24 10:50:03.191  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.221  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:03.222  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.224  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=375.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209692, downTime=209692, deviceId=0, source=0x1002 }
+12-24 10:50:03.235  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.267  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.285  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:03.286  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.294  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=508.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209763, downTime=209763, deviceId=0, source=0x1002 }
+12-24 10:50:03.303  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.325  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.355  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:03.356  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.357  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=626.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209826, downTime=209826, deviceId=0, source=0x1002 }
+12-24 10:50:03.363  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.389  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.419  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:03.421  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.424  5442  5442 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=750.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209892, downTime=209892, deviceId=0, source=0x1002 }
+12-24 10:50:03.431  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.434  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.465  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.497  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+--
+12-24 10:50:03.633  5442  5442 D AndroidRuntime: Shutting down VM
+12-24 10:50:03.642  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.698  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-24 10:50:03.713  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.719  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.748  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.770  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:03.772  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.783  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.805  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.827  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:03.832  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.862  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.868  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.896  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:03.906  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.909  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:03.938  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.964  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:03.971  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:03.993  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:04.001  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.031  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:04.032  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.040  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:04.077  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.098  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:04.107  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.115  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:04.134  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.162  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+--
+12-24 10:50:04.440  5468  5468 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:50:04.460  5468  5468 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:50:04.468  5468  5468 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:50:04.469  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=210937, downTime=210937, deviceId=0, source=0x1002 }
+12-24 10:50:04.470  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=210937, downTime=210937, deviceId=0, source=0x1002 }
+12-24 10:50:04.488  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=187.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=210957, downTime=210957, deviceId=0, source=0x1002 }
+12-24 10:50:04.506  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=221.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=210975, downTime=210975, deviceId=0, source=0x1002 }
+12-24 10:50:04.524  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=253.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=210992, downTime=210992, deviceId=0, source=0x1002 }
+12-24 10:50:04.527  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.539  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=283.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=211008, downTime=211008, deviceId=0, source=0x1002 }
+12-24 10:50:04.563  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.585  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:04.589  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.591  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=378.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=211059, downTime=211059, deviceId=0, source=0x1002 }
+12-24 10:50:04.595  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:04.595  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.648  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:04.649  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.652  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=493.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=211120, downTime=211120, deviceId=0, source=0x1002 }
+12-24 10:50:04.657  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.664  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:04.686  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.718  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:04.719  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.720  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=620.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=211188, downTime=211188, deviceId=0, source=0x1002 }
+12-24 10:50:04.741  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:04.754  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.781  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:04.782  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.784  5468  5468 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=740.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=211252, downTime=211252, deviceId=0, source=0x1002 }
+12-24 10:50:04.812  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:04.818  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:04.849  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+--
+12-24 10:50:04.980  5468  5468 D AndroidRuntime: Shutting down VM
+12-24 10:50:04.995  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.009  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:05.025  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.048  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:05.062  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.062  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:05.088  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.116  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:05.132  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.150  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:05.168  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.189  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:05.193  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.199  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:05.209  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.231  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.233  2146  5488 I Vision  : Requesting optional module download of ocr.
+12-24 10:50:05.234  2146  5488 I Vision  : Checking for download completion for 221702 -- ocr
+12-24 10:50:05.258  3544  3553 I zygote64: Do full code cache collection, code=97KB, data=56KB
+12-24 10:50:05.258  3544  3553 I zygote64: After code cache collection, code=46KB, data=17KB
+12-24 10:50:05.265  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.270  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:05.271  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.306  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:05.316  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.348  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:05.349  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.357  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:05.387  1773  2718 W GLSUser : [AppCertManager] Failed to get security token.
+12-24 10:50:05.387  1773  2718 W GLSUser : java.io.IOException: Invalid scope
+--
+12-24 10:50:05.790  5499  5499 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:50:05.812  5499  5499 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:50:05.819  5499  5499 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:50:05.820  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212288, downTime=212288, deviceId=0, source=0x1002 }
+12-24 10:50:05.821  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212288, downTime=212288, deviceId=0, source=0x1002 }
+12-24 10:50:05.839  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=185.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212307, downTime=212307, deviceId=0, source=0x1002 }
+12-24 10:50:05.856  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=217.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212324, downTime=212324, deviceId=0, source=0x1002 }
+12-24 10:50:05.873  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.876  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=256.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212345, downTime=212345, deviceId=0, source=0x1002 }
+12-24 10:50:05.892  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=285.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212360, downTime=212360, deviceId=0, source=0x1002 }
+12-24 10:50:05.913  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.935  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:05.941  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:05.942  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=380.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212411, downTime=212411, deviceId=0, source=0x1002 }
+12-24 10:50:05.947  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:05.953  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.002  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:06.004  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.006  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=500.625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212475, downTime=212475, deviceId=0, source=0x1002 }
+12-24 10:50:06.016  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.016  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.068  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-24 10:50:06.071  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.073  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=624.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212541, downTime=212541, deviceId=0, source=0x1002 }
+12-24 10:50:06.083  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.107  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.129  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:06.131  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.134  5499  5499 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=738.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=212602, downTime=212602, deviceId=0, source=0x1002 }
+12-24 10:50:06.140  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.166  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.181  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.208  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+--
+12-24 10:50:06.351  5499  5499 D AndroidRuntime: Shutting down VM
+12-24 10:50:06.372  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.398  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.421  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:06.422  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.435  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.469  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.494  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:06.495  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.509  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.542  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.564  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:06.565  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.583  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.604  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.638  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-24 10:50:06.687  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.689  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.716  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.717  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 10:50:06.718  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.740  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.761  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.785  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:06.787  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.807  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.831  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.860  1422  1422 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-24 10:50:06.860  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+12-24 10:50:06.867  1422  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:50:06.910  1422  1422 D EGL_emulation: eglMakeCurrent: 0x7388f9c47280: ver 3 0 (tinfo 0x7388f9c2e840)
+--
+12-24 10:50:57.374  5768  5768 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:50:57.394  5768  5768 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:50:57.402  5768  5768 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:50:57.402  5768  5768 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_SLEEP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=263871, downTime=263871, deviceId=-1, source=0x101 }
+12-24 10:50:57.403  5768  5768 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_SLEEP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=263871, downTime=263871, deviceId=-1, source=0x101 }
+12-24 10:50:57.403  1591  2446 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-24 10:50:57.403  1591  2446 I PowerManagerService: Going to sleep due to sleep button (uid 1000)...
+12-24 10:50:57.404  1591  1643 I PowerManagerService: Sleeping (uid 1000)...
+12-24 10:50:57.410  4298  4320 D EGL_emulation: eglMakeCurrent: 0x71b3eb83ab20: ver 3 0 (tinfo 0x71b3daad73e0)
+12-24 10:50:57.410  5768  5768 D AndroidRuntime: Shutting down VM
+12-24 10:50:57.415  1591  1643 D         : HostConnection::get() New Host Connection established 0x71b3f55cee80, tid 1643
+12-24 10:50:57.416  1591  1643 D EGL_emulation: eglCreateContext: 0x71b3cadad980: maj 3 min 0 rcv 3
+12-24 10:50:57.417  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:50:57.418  1591  1643 D EGL_emulation: eglMakeCurrent: 0x71b3cadad980: ver 3 0 (tinfo 0x71b3d29d5200)
+12-24 10:50:57.438  1591  1643 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-24 10:50:57.438  1591  1643 E EGL_emulation: tid 1643: eglQueryContext(1873): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-24 10:50:57.439  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:50:57.452  1591  1643 D EGL_emulation: eglMakeCurrent: 0x71b3cadad980: ver 3 0 (tinfo 0x71b3d29d5200)
+12-24 10:50:57.457  1591  1643 D EGL_emulation: eglMakeCurrent: 0x71b3cadad980: ver 3 0 (tinfo 0x71b3d29d5200)
+12-24 10:50:57.598  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:50:57.605  1591  1643 D EGL_emulation: eglMakeCurrent: 0x71b3cadad980: ver 3 0 (tinfo 0x71b3d29d5200)
+12-24 10:50:57.633  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:50:57.655  1591  1643 D EGL_emulation: eglMakeCurrent: 0x71b3cadad980: ver 3 0 (tinfo 0x71b3d29d5200)
+12-24 10:50:58.193  1591  1643 I DisplayPowerController: Blocking screen off
+12-24 10:50:58.155  1591  1643 I chatty  : uid=1000(system) PowerManagerSer identical 11 lines
+12-24 10:50:58.204  1591  1643 D EGL_emulation: eglMakeCurrent: 0x71b3cadad980: ver 3 0 (tinfo 0x71b3d29d5200)
+12-24 10:50:58.223  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:50:58.225  1591  1641 D         : HostConnection::get() New Host Connection established 0x71b3db69b300, tid 1641
+12-24 10:50:58.225  1591  1643 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-24 10:50:58.226  1591  1643 E libEGL  : call to OpenGL ES API with no current context (logged once per thread)
+12-24 10:50:58.246  1591  1643 I DisplayPowerController: Unblocked screen off after 53 ms
+12-24 10:50:58.247  1591  1641 I DisplayManagerService: Display device changed state: "Built-in Screen", OFF
+12-24 10:50:58.249  1591  1696 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-24 10:50:58.249  1591  1718 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-24 10:50:58.254  1422  1422 D SurfaceFlinger: Set power mode=0, type=0 flinger=0x7388f9c5e000
+12-24 10:50:58.260  1591  2446 W AlarmManager: Window length 1152921504606846975ms suspiciously long; limiting to 1 hour
+12-24 10:50:58.279  1591  1599 D         : HostConnection::get() New Host Connection established 0x71b3dd06f940, tid 1599
+12-24 10:50:59.508  5780  5780 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:50:59.528  5780  5780 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:50:59.536  5780  5780 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 10:50:59.536  5780  5780 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=266005, downTime=266005, deviceId=-1, source=0x101 }
+12-24 10:50:59.537  1591  3703 I PowerManagerService: Waking up from sleep (uid 1000)...
+12-24 10:50:59.538  1591  1643 I DisplayPowerController: Blocking screen on until initial contents have been drawn.
+12-24 10:50:59.540  1591  1696 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-24 10:50:59.540  5780  5780 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=266005, downTime=266005, deviceId=-1, source=0x101 }
+12-24 10:50:59.541  1591  1621 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.auth.setup.devicesignals.LockScreenReceiver
+12-24 10:50:59.541  1591  1621 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.trustagent.UserPresentBroadcastReceiver
+12-24 10:50:59.541  1591  1621 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 10:50:59.542  1422  1422 D SurfaceFlinger: Set power mode=2, type=0 flinger=0x7388f9c5e000
+12-24 10:50:59.543  1591  1718 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-24 10:50:59.543  5780  5780 D AndroidRuntime: Shutting down VM
+12-24 10:50:59.544  1591  1641 I DisplayManagerService: Display device changed state: "Built-in Screen", ON
+12-24 10:50:59.545  1591  1696 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-24 10:50:59.545  1591  1718 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-24 10:50:59.549  4298  4320 D EGL_emulation: eglMakeCurrent: 0x71b3eb83ab20: ver 3 0 (tinfo 0x71b3daad73e0)
+12-24 10:50:59.611  1787  2127 D EGL_emulation: eglMakeCurrent: 0x71b3de912fe0: ver 3 0 (tinfo 0x71b3de8fbf20)
+12-24 10:50:59.630  1591  1643 I DisplayPowerController: Unblocked screen on after 91 ms
+12-24 10:51:01.211  1591  2066 D WificondControl: Scan result ready event
+12-24 10:51:02.589  1422  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 10:51:02.593  1395  1395 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-24 10:51:02.594  5801  5801 D         : HostConnection::get() New Host Connection established 0x7fbab062f780, tid 5801
+12-24 10:51:02.693  1591  1624 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-24 10:51:03.084  5805  5805 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 10:51:03.104  5805  5805 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 10:51:03.112  5805  5805 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-24 10:51:03.112  1591  2066 W WindowManager: Permission Denial: dismissKeyguard from pid=5805, uid=2000 requires android.permission.CONTROL_KEYGUARD
+12-24 10:51:03.112  5805  5805 D AndroidRuntime: Shutting down VM
+12-24 10:51:03.115  5805  5813 W app_process: Thread attaching while runtime is shutting down: Binder:5805_1
+12-24 10:51:04.576  1591  1621 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-24 10:51:04.576  1591  1621 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver

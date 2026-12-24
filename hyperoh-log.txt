@@ -1,0 +1,4 @@
+--------- beginning of main
+--------- beginning of system
+12-24 10:47:00.185  4298  4298 I HyperOH : tier=LEGACY mem=1999MB lowRam=false sdk=26 safeMode=false
+12-24 10:47:18.084  4298  4319 I HyperOH : frames behind: lighter effects

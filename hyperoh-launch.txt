@@ -1,0 +1,15 @@
+Starting: Intent { act=android.settings.SETTINGS }
+Status: ok
+Activity: com.android.settings/.Settings
+ThisTime: 756
+TotalTime: 756
+WaitTime: 764
+Complete
+Starting: Intent { cmp=com.rovian.forma/.MainActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.rovian.forma/.MainActivity
+ThisTime: 158
+TotalTime: 158
+WaitTime: 161
+Complete

@@ -1,0 +1,3 @@
+Performing Streamed Install
+adb: failed to install /tmp/RovianDefender.apk: Failure [INSTALL_FAILED_OLDER_SDK: Failed parse during installPackageLI: /data/app/vmdl630660479.tmp/base.apk (at Binary XML file line #7): Requires newer sdk version #29 (current version is #26)]
+
