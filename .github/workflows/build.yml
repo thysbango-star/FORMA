@@ -40,13 +40,17 @@ jobs:
           ROVIAN_KEY_PASSWORD: ${{ secrets.ROVIAN_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          # Forma's UI was removed (26 December 2026): its Android side is still compiled here, but not published.
           ./gradlew :androidApp:assembleRelease :bootupApp:testReleaseUnitTest :bootupApp:assembleRelease :workspaceApp:assembleRelease :spaceApp:testReleaseUnitTest :spaceApp:assembleRelease --stacktrace
       - name: Rename APK
         run: |
+          cp androidApp/build/outputs/apk/release/androidApp-release.apk Rovian-Forma.apk
           cp bootupApp/build/outputs/apk/release/bootupApp-release.apk Rovian-BootUp.apk
           cp workspaceApp/build/outputs/apk/release/workspaceApp-release.apk Rovian-Workspace.apk
           cp spaceApp/build/outputs/apk/release/spaceApp-release.apk Rovian-The-Space.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rovian-Forma-APK
+          path: Rovian-Forma.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Rovian-BootUp-APK
@@ -115,8 +119,7 @@ jobs:
           path: out
           merge-multiple: true
       - name: Replace only what this build made
-        # Assets this build didn't make stay as they are (Rovian-Forma.apk and the Windows downloads are the last
-        # builds with Forma's UI, from 24 December 2026).
+        # Assets this build didn't make stay as they are (the Windows downloads are from the old UI, 24 December 2026).
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -130,10 +133,10 @@ jobs:
           prerelease: true
           make_latest: true
           body: |
-            Automatic build from ${{ github.sha }} (BootUp, Rovian Workspace and The Space).
-            - **Rovian-Forma.apk**: the last Forma with its UI (24 December 2026). Forma's UI has since been removed; a new one is to come.
+            Automatic build from ${{ github.sha }} (Forma, BootUp, Rovian Workspace and The Space).
+            - **Rovian-Forma.apk**: Forma, the Rovian launcher, with its new UI (26 December 2026): Home with the date card, the app library and its Rovian tab (gets Rovian apps from their releases), Control Centre and Search.
             - **Rovian-BootUp.apk**: BootUp, the Rovian startup after your phone starts, plus device care (built for Android 8).
             - **Rovian-Workspace.apk**: Rovian Workspace (documents, designs, slides, photos and video) as an app.
-            - **Rovian-The-Space.apk**: The Space, Rovian's playground: pictures from ideas, styles and people, and new emoji (uses your own Gemini key).
-            - **Rovian-Forma-Setup.exe**, **Rovian-Forma-Windows-Portable.zip**, **Rovian-UI-preview.zip**, **Rovian-Android-preview.zip**: from the last build with Forma's UI (24 December 2026).
+            - **Rovian-The-Space.apk**: The Space, Rovian's playground: pictures from ideas, styles and people, and new emoji (uses the Gemini key saved in Nebula, or your own).
+            - **Rovian-Forma-Setup.exe**, **Rovian-Forma-Windows-Portable.zip**, **Rovian-UI-preview.zip**, **Rovian-Android-preview.zip**: from the old UI (24 December 2026). The new UI is Android only for now.
           files: out/*
