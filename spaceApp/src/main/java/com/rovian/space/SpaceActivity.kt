@@ -848,6 +848,11 @@ fun SettingsSheet(prefs: SpacePrefs, reduced: Boolean, onClose: () -> Unit) {
                     "Google may charge for pictures, depending on your plan with them.",
                 color = S.muted, lineHeight = 21.sp,
             )
+            if (prefs.fromNebula) {
+                Spacer(Modifier.height(12.dp))
+                Text("Using the Gemini key saved in Nebula. Paste one below only if The Space should use a different key.",
+                    color = S.muted, lineHeight = 21.sp, fontSize = 14.sp)
+            }
             Spacer(Modifier.height(16.dp))
             Text("Your key", fontWeight = FontWeight.Medium, fontSize = 14.sp)
             Spacer(Modifier.height(6.dp))
@@ -866,7 +871,7 @@ fun SettingsSheet(prefs: SpacePrefs, reduced: Boolean, onClose: () -> Unit) {
             Field(model, SpacePrefs.DEFAULT_MODEL) { model = it }
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                if (prefs.hasKey) Pill("Remove key") { prefs.key = ""; key = ""; onClose() }
+                if (prefs.key.isNotEmpty()) Pill("Remove key") { prefs.key = ""; key = ""; onClose() }
                 Pill("Save", primary = true, enabled = key.trim().length >= 20) {
                     prefs.key = key; prefs.model = model.ifBlank { SpacePrefs.DEFAULT_MODEL }; onClose()
                 }
