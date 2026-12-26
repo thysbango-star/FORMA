@@ -5,6 +5,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Saving to Pictures on Android 8 and 9 (newer Android needs no permission for this). -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <!-- The Gemini key saved in Nebula, shared by Rovian apps signed with the same key (Nebula defines it). -->
+    <uses-permission android:name="com.rovian.permission.AI_KEYS" />
+    <queries>
+        <provider android:authorities="com.nebula.assistant.keys" />
+    </queries>
 
     <application
         android:allowBackup="false"
