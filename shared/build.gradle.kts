@@ -51,3 +51,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+// A test that hangs fails after a while instead of holding CI for hours, and each test shows in the log.
+tasks.withType<Test>().configureEach {
+    timeout.set(java.time.Duration.ofMinutes(12))
+    testLogging { events("started", "passed", "failed"); showStandardStreams = true }
+}

@@ -78,6 +78,7 @@ class UiShots {
     )
 
     private fun shot(name: String, s: ShotSetup) {
+        println("UiShots: $name")
         val platform = StandIn(s.tablet)
         val store = FormaStore(platform, CoroutineScope(SupervisorJob() + Dispatchers.Default)) { 1_798_300_000_000L }
         store.updatePrefs { it.copy(onboarded = s.onboarded, look = if (s.dark) Look.DARK else Look.LIGHT, rovianWallpaper = s.rovianWallpaper) }
