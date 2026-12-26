@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("com.android.library")
@@ -54,6 +56,6 @@ android {
 
 // A test that hangs fails after a while instead of holding CI for hours, and each test shows in the log.
 tasks.withType<Test>().configureEach {
-    timeout.set(java.time.Duration.ofMinutes(12))
+    timeout.set(Duration.ofMinutes(12))
     testLogging { events("started", "passed", "failed"); showStandardStreams = true }
 }
