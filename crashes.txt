@@ -1,0 +1,78 @@
+12-26 13:04:27.625  6084  6084 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:27.628  6084  6084 I AndroidRuntime: Using default boot image
+12-26 13:04:27.628  6084  6084 I AndroidRuntime: Leaving lock profiling enabled
+12-26 13:04:27.629  6084  6084 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 13:04:27.630  6084  6084 I app_process: Using CollectorTypeCC GC.
+12-26 13:04:27.683  6084  6084 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 13:04:27.691  6084  6084 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 13:04:27.691  6084  6084 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-26 13:04:27.695  6084  6084 W app_process: Unexpected CPU variant for x86: x86_64.
+12-26 13:04:27.695  6084  6084 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 13:04:27.697  6084  6084 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-26 13:04:27.699  6084  6084 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-26 13:04:27.710  6084  6084 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-26 13:04:27.710  6084  6084 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-26 13:04:27.710  6084  6084 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-26 13:04:27.711  6084  6084 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 13:04:27.706  6084  6084 W main    : type=1400 audit(0.0:68): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 13:04:27.706  6084  6084 W main    : type=1400 audit(0.0:69): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 13:04:27.706  6084  6084 W main    : type=1400 audit(0.0:70): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 13:04:27.721  6084  6084 D UiAutomationConnection: Created on user UserHandle{0}
+12-26 13:04:27.721  6084  6084 I UiAutomation: Initialized for user 0 on display 0
+12-26 13:04:27.721  6084  6084 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-26 13:04:27.722   520  1736 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-26 13:04:27.722   520  1736 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-26 13:04:27.723   520  1736 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 13:04:27.724  1580  2312 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 13:04:27.724   520   520 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-26 13:04:27.724  1580  1747 I AiAiEcho: Predicting[0]: 
+12-26 13:04:27.724  1580  1747 I AiAiEcho: EchoTargets: 
+12-26 13:04:27.724  1580  1747 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 13:04:27.724  1580  1747 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 13:04:27.725  1580  1747 I AiAiEcho: Predicting[0]: 
+12-26 13:04:27.725  1580  1747 I AiAiEcho: EchoTargets: 
+12-26 13:04:27.725  1580  1747 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 13:04:27.725  1580  1747 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 13:04:27.726  1580  1747 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 13:04:27.728  1763  2058 I A       : NGA disabled due to not being eligible.
+12-26 13:04:27.728  1580  1747 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 13:04:27.729  6084  6099 V UiAutomation: Init UiAutomation@b58745b[id=1, displayId=0, flags=0]
+12-26 13:04:27.730   520  1709 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 13:04:27.730  1580  2312 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 13:04:27.731  1580  1747 I AiAiEcho: Predicting[0]: 
+12-26 13:04:27.731  1580  1747 I AiAiEcho: EchoTargets: 
+12-26 13:04:27.731  1580  1747 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 13:04:27.731  1580  1747 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 13:04:27.731   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+--
+12-26 13:04:28.822  6084  6084 D AndroidRuntime: Shutting down VM
+12-26 13:04:28.831  3334  3402 D EGL_emulation: app_time_stats: avg=1268.52ms min=117.75ms max=2419.29ms count=2
+12-26 13:04:28.879  5292  5831 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 210 [CONTEXT service_id=218 ]
+12-26 13:04:28.887  5292  5829 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 29 uptime_millis: 29 exec_start_elapsed_seconds: 210 [CONTEXT service_id=218 ]
+12-26 13:04:29.777  6106  6106 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 13:04:29.777  6106  6106 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 13:04:29.991     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 13:04:29.791   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 13:04:29.792  6106  6107 I Gralloc4: mapper 4.x is not supported
+12-26 13:04:30.054  1092  1092 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=237.0, y[0]=96.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=211382, downTime=211382, deviceId=-1, source=0x1002, displayId=0, eventId=-1021839165 }
+12-26 13:04:30.062  1092  1092 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=237.0, y[0]=96.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=211382, downTime=211382, deviceId=-1, source=0x1002, displayId=0, eventId=-289913496 }
+12-26 13:04:30.077  3334  3334 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-26 13:04:30.077  3334  3334 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-26 13:04:30.079   520   945 D CoreBackPreview: Window{9a0783a u0 Pop-Up Window}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@30dde06, mPriority=0, mIsAnimationCallback=false}
+12-26 13:04:30.160  3334  3402 D EGL_emulation: app_time_stats: avg=1328.36ms min=1328.36ms max=1328.36ms count=1
+12-26 13:04:30.357   520   945 I ImeTracker: com.rovian.forma:86f7b6cd: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 13:04:30.357   520   945 I ImeTracker: com.rovian.forma:86f7b6cd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 13:04:30.364  1521  1521 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 13:04:30.368  1521  1521 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 13:04:30.368  1521  1521 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.rovian.forma fieldId=0 fieldName=null extras=null}, false)
+12-26 13:04:30.368  1521  1521 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 13:04:30.368  1521  1521 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 13:04:30.378  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in eco
+12-26 13:04:30.378  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in eco
+12-26 13:04:30.379  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in een
+12-26 13:04:30.379  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in een
+12-26 13:04:30.379  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in ebn
+12-26 13:04:30.380  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in ebn
+12-26 13:04:30.380  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in csi
+12-26 13:04:30.380  1521  1521 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in csi
+12-26 13:04:30.380  1521  1521 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:800
