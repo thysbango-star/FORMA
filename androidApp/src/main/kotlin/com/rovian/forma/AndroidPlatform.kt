@@ -1098,6 +1098,12 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
 
     override val liveBlur: Boolean get() = Build.VERSION.SDK_INT >= 31
 
+    override suspend fun systemWallpaper(): ImageBitmap? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { GlassAndroid.readWallpaper(ctx)?.asImageBitmap() }
+    override fun systemWallpaperColor(): Long? = GlassAndroid.wallpaperColor(ctx)
+    override suspend fun captureScreen(scale: Int): ImageBitmap? =
+        (host as? android.app.Activity)?.window?.let { GlassAndroid.capture(it, scale)?.asImageBitmap() }
+
     override val tablet: Boolean get() = ctx.resources.configuration.smallestScreenWidthDp >= 600
 
     // ---------------------------------------------------------------- apps from GitHub (Soreno comes with Forma)

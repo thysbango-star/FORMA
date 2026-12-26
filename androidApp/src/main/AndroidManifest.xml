@@ -8,6 +8,9 @@
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Glass frosts the wallpaper you already have. Android 8.1 to 12 file reading it under storage; Forma reads
+         only the wallpaper, and asks first. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Soreno, Rovian's app store, comes with Forma: Forma downloads it from GitHub and asks Android to install it. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />

@@ -171,6 +171,17 @@ interface FormaPlatform {
      */
     val liveBlur: Boolean get() = true
 
+    // Glass (com.rovian.forma.glass): what the glass engine needs from the phone.
+    /**
+     * The phone's own wallpaper as a picture, when Android lets Forma read it, off the main thread. Null for a live
+     * wallpaper, or without permission (Android 8.1 to 12 file the wallpaper under storage); glass then tints.
+     */
+    suspend fun systemWallpaper(): ImageBitmap? = null
+    /** The wallpaper's main colour as ARGB (Android 8.1 and later), for glass that can't read the picture. */
+    fun systemWallpaperColor(): Long? = null
+    /** What's on screen right now, at 1/[scale] size, for glass that opens over Home to frost. Null where it can't. */
+    suspend fun captureScreen(scale: Int): ImageBitmap? = null
+
     /** A tablet (smallest screen side 600 dp or more), or a computer: more room, so wider layouts. */
     val tablet: Boolean get() = false
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- The glass lab: CI opens it with adb in each mode and reads the frame times it logs. Benchmark builds only. -->
+        <activity
+            android:name=".GlassLabActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Rovian"
+            android:screenOrientation="portrait" />
+    </application>
+</manifest>
