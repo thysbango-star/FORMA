@@ -1,0 +1,432 @@
+12-26 13:04:31.354  4906  4906 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:31.378  4906  4906 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:31.390  4906  4906 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:31.392  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222414, downTime=222414, deviceId=0, source=0x1002 }
+12-26 13:04:31.394  4519  4519 I zygote64: Deoptimizing P3.I P3.h.q() due to JIT inline cache
+12-26 13:04:31.394  4519  4519 I zygote64: Deoptimizing A0.l A0.m.R0(A0.l) due to JIT same target
+12-26 13:04:31.395  4519  4519 I zygote64: Deoptimizing java.lang.Object A0.e.invoke(java.lang.Object) due to JIT inline cache
+12-26 13:04:31.396  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222414, downTime=222414, deviceId=0, source=0x1002 }
+12-26 13:04:31.399  4519  4519 I zygote64: Deoptimizing void com.rovian.forma.ui.HomeKt$PageGrid$3.invoke(x.s, Q.l, int) due to JIT inline cache
+12-26 13:04:31.401  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1672.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222425, downTime=222425, deviceId=0, source=0x1002 }
+12-26 13:04:31.420  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1625.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222444, downTime=222444, deviceId=0, source=0x1002 }
+12-26 13:04:31.437  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1582.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222461, downTime=222461, deviceId=0, source=0x1002 }
+12-26 13:04:31.455  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1537.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222479, downTime=222479, deviceId=0, source=0x1002 }
+12-26 13:04:31.492  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1445.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222516, downTime=222516, deviceId=0, source=0x1002 }
+12-26 13:04:31.530  4519  4519 I zygote64: Deoptimizing java.lang.Object Q.D.getValue() due to JIT inline cache
+12-26 13:04:31.530  4519  4519 I zygote64: Deoptimizing a0.w a0.n.j(a0.w, a0.i) due to JIT inline cache
+12-26 13:04:31.530  4519  4519 I zygote64: Deoptimizing boolean Q.C.c(Q.D, a0.i) due to JIT inline cache
+12-26 13:04:31.530  4519  4519 I zygote64: Deoptimizing Q.C Q.D.h(Q.C, a0.i, boolean, E3.a) due to JIT inline cache
+12-26 13:04:31.530  4519  4519 I zygote64: Deoptimizing void Q.p.n(n.H, Y.d) due to JIT inline cache
+12-26 13:04:31.531  4519  4519 I zygote64: Deoptimizing void B.H.d(java.lang.Object, int, B.M, Y.d, Q.l, int) due to JIT inline cache
+12-26 13:04:31.532  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1345.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222556, downTime=222556, deviceId=0, source=0x1002 }
+12-26 13:04:31.542  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1317.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222567, downTime=222567, deviceId=0, source=0x1002 }
+12-26 13:04:31.567  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1257.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222591, downTime=222591, deviceId=0, source=0x1002 }
+12-26 13:04:31.598  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1180.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222622, downTime=222622, deviceId=0, source=0x1002 }
+12-26 13:04:31.631  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1097.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222655, downTime=222655, deviceId=0, source=0x1002 }
+12-26 13:04:31.666  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1010.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222690, downTime=222690, deviceId=0, source=0x1002 }
+12-26 13:04:31.709  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=902.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222733, downTime=222733, deviceId=0, source=0x1002 }
+12-26 13:04:31.742  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=820.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222766, downTime=222766, deviceId=0, source=0x1002 }
+12-26 13:04:31.777  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=732.5, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222801, downTime=222801, deviceId=0, source=0x1002 }
+12-26 13:04:31.819  4906  4906 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=222844, downTime=222844, deviceId=0, source=0x1002 }
+12-26 13:04:31.821  4906  4906 D AndroidRuntime: Shutting down VM
+12-26 13:04:32.644  2154  4916 I Vision  : Requesting optional module download of ocr.
+12-26 13:04:32.644  2154  4916 I Vision  : Checking for download completion for 233668 -- ocr
+12-26 13:04:33.871  1400  2051 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 13:04:33.874  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:04:33.876  4919  4919 D         : HostConnection::get() New Host Connection established 0x702dc5e2f780, tid 4919
+12-26 13:04:34.013  4519  4524 I zygote64: Do full code cache collection, code=2MB, data=1433KB
+12-26 13:04:34.013  4519  4524 I zygote64: After code cache collection, code=2MB, data=1169KB
+12-26 13:04:37.111  4937  4937 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:37.131  4937  4937 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:37.140  4937  4937 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-26 13:04:37.141  4937  4937 D AndroidRuntime: Shutting down VM
+12-26 13:04:37.142  4937  4945 W app_process: Thread attaching while runtime is shutting down: Binder:4937_1
+12-26 13:04:37.142  4937  4945 I AndroidRuntime: NOTE: attach of thread 'Binder:4937_1' failed
+12-26 13:04:37.168  4519  4519 I zygote64: Deoptimizing int Q.O.hashCode() due to JIT inline cache
+12-26 13:04:37.174  4519  4519 I zygote64: Deoptimizing java.lang.Object B.A.invoke(java.lang.Object, java.lang.Object) due to JIT inline cache
+12-26 13:04:37.178  4519  4524 I zygote64: Compiler allocated 5MB to compile void com.rovian.forma.ui.LibraryKt.AppLibrary(com.rovian.forma.state.FormaStore, com.rovian.forma.ui.FormaNav, Q.l, int)
+12-26 13:04:37.186  4519  4519 I zygote64: Deoptimizing void androidx.compose.foundation.lazy.layout.b.c(int, int, java.util.ArrayList, B.h0, B.I, boolean, int, boolean, int, int) due to JIT inline cache
+12-26 13:04:37.194  4519  4519 I zygote64: Deoptimizing void q.e.k(q.l, long, float, q.i, q.n, E3.c) due to JIT inline cache
+12-26 13:04:37.219  4519  4519 I zygote64: Deoptimizing Q.C Q.D.h(Q.C, a0.i, boolean, E3.a) due to JIT inline cache
+12-26 13:04:38.266  2277  3008 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-26 13:04:38.266  2277  2277 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-26 13:04:38.268  2277  2277 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-26 13:04:38.271  2277  2277 I Dialer  : VvmTaskReceiver - task received
+12-26 13:04:38.271  2277  2277 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-26 13:04:38.271  2277  2277 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-26 13:04:38.271  2277  2277 I Dialer  : RetryPolicy - retry #3 for com.android.voicemail.impl.ActivationTask@69faf19 queued, executing in 5000
+12-26 13:04:38.271  2277  2277 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@69faf19 added
+12-26 13:04:38.271  2277  2277 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-26 13:04:38.271  2277  2277 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-26 13:04:38.278  2277  2282 I zygote64: Do partial code cache collection, code=27KB, data=18KB
+12-26 13:04:38.278  2277  2282 I zygote64: After code cache collection, code=24KB, data=17KB
+12-26 13:04:38.278  2277  2282 I zygote64: Increasing code cache capacity to 128KB
+12-26 13:04:41.237  4950  4950 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:41.258  4950  4950 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:41.267  4950  4950 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:41.268  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232292, downTime=232292, deviceId=0, source=0x1002 }
+12-26 13:04:41.269  4519  4519 I zygote64: Deoptimizing P3.I P3.h.q() due to JIT inline cache
+12-26 13:04:41.269  4519  4519 I zygote64: Deoptimizing A0.l A0.m.R0(A0.l) due to JIT same target
+12-26 13:04:41.270  4519  4519 I zygote64: Deoptimizing P3.k P3.f0.p(P3.f0) due to JIT inline cache
+12-26 13:04:41.272  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232292, downTime=232292, deviceId=0, source=0x1002 }
+12-26 13:04:41.276  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=869.3182, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232301, downTime=232301, deviceId=0, source=0x1002 }
+12-26 13:04:41.287  4519  4519 I zygote64: Deoptimizing long t.O0.a(int, long) due to JIT inline cache
+12-26 13:04:41.290  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=825.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232314, downTime=232314, deviceId=0, source=0x1002 }
+12-26 13:04:41.292  4519  4519 I zygote64: Deoptimizing P3.l P3.f0.W(U3.i) due to JIT inline cache
+12-26 13:04:41.304  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=777.2727, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232328, downTime=232328, deviceId=0, source=0x1002 }
+12-26 13:04:41.310  4519  4519 I zygote64: Deoptimizing java.lang.Object Q.D.getValue() due to JIT inline cache
+12-26 13:04:41.311  4519  4519 I zygote64: Deoptimizing Q.C Q.D.h(Q.C, a0.i, boolean, E3.a) due to JIT inline cache
+12-26 13:04:41.312  4519  4519 I zygote64: Deoptimizing void Q.p.n(n.H, Y.d) due to JIT inline cache
+12-26 13:04:41.312  4519  4519 I zygote64: Deoptimizing void B.H.d(java.lang.Object, int, B.M, Y.d, Q.l, int) due to JIT inline cache
+12-26 13:04:41.321  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=719.3182, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232345, downTime=232345, deviceId=0, source=0x1002 }
+12-26 13:04:41.354  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=606.8182, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232378, downTime=232378, deviceId=0, source=0x1002 }
+12-26 13:04:41.388  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=490.9091, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232412, downTime=232412, deviceId=0, source=0x1002 }
+12-26 13:04:41.423  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=368.18182, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232448, downTime=232448, deviceId=0, source=0x1002 }
+12-26 13:04:41.455  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=262.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232479, downTime=232479, deviceId=0, source=0x1002 }
+12-26 13:04:41.473  4519  4519 I zygote64: Deoptimizing void com.rovian.forma.ui.LibraryKt.AppLibrary(com.rovian.forma.state.FormaStore, com.rovian.forma.ui.FormaNav, Q.l, int) due to JIT inline cache
+12-26 13:04:41.477  4519  4519 I zygote64: Deoptimizing java.util.List com.rovian.forma.state.FormaStore.suggestions(int) due to JIT inline cache
+12-26 13:04:41.479  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=177.27277, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232504, downTime=232504, deviceId=0, source=0x1002 }
+12-26 13:04:41.496  4950  4950 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=232520, downTime=232520, deviceId=0, source=0x1002 }
+12-26 13:04:41.518  4519  4524 I zygote64: Compiler allocated 5MB to compile java.lang.Object C.A.invoke(java.lang.Object, java.lang.Object)
+12-26 13:04:41.536  4950  4950 D AndroidRuntime: Shutting down VM
+12-26 13:04:41.575  4519  4524 I zygote64: Compiler allocated 5MB to compile java.lang.Object A.C.invoke(java.lang.Object, java.lang.Object)
+12-26 13:04:42.648  2154  4960 I Vision  : Requesting optional module download of ocr.
+12-26 13:04:42.648  2154  4960 I Vision  : Checking for download completion for 243672 -- ocr
+12-26 13:04:43.272  2277  3008 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@69faf19
+12-26 13:04:43.273  2277  3008 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, [e2f7d48dd2b5ca523e7313cf4ba0f6ea830b6281], UserHandle{0} already migrated
+12-26 13:04:43.286  2277  3008 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-26 13:04:43.286  2277  3008 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-26 13:04:43.294  2277  3008 I Dialer  : TelephonyMangerCompat.setVisualVoicemailSmsFilterSettings - using TelephonyManager
+12-26 13:04:43.296  2277  3008 I Dialer  : TelephonyMangerCompat.sendVisualVoicemailSms - using TelephonyManager
+12-26 13:04:43.588  1400  2051 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 13:04:43.591  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:04:43.593  4963  4963 D         : HostConnection::get() New Host Connection established 0x72e86482f780, tid 4963
+12-26 13:04:43.761  4966  4966 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:43.782  4966  4966 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:43.791  4966  4966 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:43.792  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234816, downTime=234816, deviceId=0, source=0x1002 }
+12-26 13:04:43.794  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234816, downTime=234816, deviceId=0, source=0x1002 }
+12-26 13:04:43.797  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=879.5455, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234822, downTime=234822, deviceId=0, source=0x1002 }
+12-26 13:04:43.816  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=818.1818, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234840, downTime=234840, deviceId=0, source=0x1002 }
+12-26 13:04:43.832  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=760.2273, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234857, downTime=234857, deviceId=0, source=0x1002 }
+12-26 13:04:43.834  4519  4519 I zygote64: Deoptimizing void a0.e.n(a0.u) due to JIT inline cache
+12-26 13:04:43.849  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=705.6818, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234873, downTime=234873, deviceId=0, source=0x1002 }
+12-26 13:04:43.866  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=644.3182, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234891, downTime=234891, deviceId=0, source=0x1002 }
+12-26 13:04:43.875  4519  4524 I zygote64: Do partial code cache collection, code=2MB, data=1343KB
+12-26 13:04:43.876  4519  4524 I zygote64: After code cache collection, code=2MB, data=1301KB
+12-26 13:04:43.876  4519  4524 I zygote64: Increasing code cache capacity to 6MB
+12-26 13:04:43.892  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=559.09094, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234916, downTime=234916, deviceId=0, source=0x1002 }
+12-26 13:04:43.919  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=467.04547, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234943, downTime=234943, deviceId=0, source=0x1002 }
+12-26 13:04:43.953  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=351.13635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234977, downTime=234977, deviceId=0, source=0x1002 }
+12-26 13:04:43.972  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=286.36365, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=234996, downTime=234996, deviceId=0, source=0x1002 }
+12-26 13:04:44.015  4519  4519 I zygote64: Deoptimizing void com.rovian.forma.ui.LibraryKt$CategoryBar$lambda$53$lambda$52$$inlined$itemsIndexed$default$3.invoke(z.c, int, Q.l, int) due to JIT inline cache
+12-26 13:04:44.024  4966  4966 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=235049, downTime=235049, deviceId=0, source=0x1002 }
+12-26 13:04:44.036  4519  4524 I zygote64: Compiler allocated 5MB to compile void com.rovian.forma.ui.LibraryKt.AppLibrary(com.rovian.forma.state.FormaStore, com.rovian.forma.ui.FormaNav, Q.l, int)
+12-26 13:04:44.057  4966  4966 D AndroidRuntime: Shutting down VM
+12-26 13:04:44.401  4519  4524 I zygote64: Do full code cache collection, code=2MB, data=1341KB
+12-26 13:04:44.401  4519  4524 I zygote64: After code cache collection, code=1812KB, data=930KB
+12-26 13:04:46.131  1400  2036 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 13:04:46.136  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:04:46.137  4978  4978 D         : HostConnection::get() New Host Connection established 0x76124962f780, tid 4978
+12-26 13:04:46.305  4981  4981 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:46.326  4981  4981 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:46.334  4981  4981 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:46.335  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237359, downTime=237359, deviceId=0, source=0x1002 }
+12-26 13:04:46.337  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237359, downTime=237359, deviceId=0, source=0x1002 }
+12-26 13:04:46.340  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=879.5455, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237365, downTime=237365, deviceId=0, source=0x1002 }
+12-26 13:04:46.358  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=821.59094, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237382, downTime=237382, deviceId=0, source=0x1002 }
+12-26 13:04:46.375  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=763.63635, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237399, downTime=237399, deviceId=0, source=0x1002 }
+12-26 13:04:46.393  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=702.2727, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237417, downTime=237417, deviceId=0, source=0x1002 }
+12-26 13:04:46.411  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=640.90906, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237435, downTime=237435, deviceId=0, source=0x1002 }
+12-26 13:04:46.450  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=507.95456, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237474, downTime=237474, deviceId=0, source=0x1002 }
+12-26 13:04:46.509  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=306.81818, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237533, downTime=237533, deviceId=0, source=0x1002 }
+12-26 13:04:46.532  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=228.40912, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237556, downTime=237556, deviceId=0, source=0x1002 }
+12-26 13:04:46.542  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=190.90912, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237567, downTime=237567, deviceId=0, source=0x1002 }
+12-26 13:04:46.580  4981  4981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=237604, downTime=237604, deviceId=0, source=0x1002 }
+12-26 13:04:46.611  4981  4981 D AndroidRuntime: Shutting down VM
+12-26 13:04:47.006  4519  4519 I zygote64: Deoptimizing P3.l P3.f0.W(U3.i) due to JIT inline cache
+12-26 13:04:48.649  1400  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 13:04:48.653  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:04:48.654  4993  4993 D         : HostConnection::get() New Host Connection established 0x7b3982c2f780, tid 4993
+12-26 13:04:48.821  4996  4996 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:48.844  4996  4996 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:48.852  4996  4996 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:48.853  4996  4996 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239877, downTime=239877, deviceId=-1, source=0x101 }
+12-26 13:04:48.856  4996  4996 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239877, downTime=239877, deviceId=-1, source=0x101 }
+12-26 13:04:33.997  1648  4192 I chatty  : uid=1000(system) Binder:1648_1A identical 1 line
+12-26 13:04:37.159  1648  4192 I ActivityManager: START u0 {flg=0x10000000 cmp=com.rovian.forma/.MainActivity (has extras)} from uid 2000
+12-26 13:04:48.856  1648  1666 D AutofillManagerService: onBackKeyPressed()
+12-26 13:04:48.857  4996  4996 D AndroidRuntime: Shutting down VM
+12-26 13:04:49.390  4519  4519 I zygote64: Deoptimizing java.lang.Object V.c.get(java.lang.Object) due to JIT inline cache
+12-26 13:04:50.895  1648  1659 I ActivityManager: START u0 {flg=0x10000000 cmp=com.rovian.forma/.MainActivity (has extras)} from uid 2000
+12-26 13:04:50.913  4519  4519 I zygote64: Deoptimizing void androidx.compose.animation.b.a(q.i0, E3.c, c0.p, p.M, p.N, E3.e, Y.d, Q.l, int) due to JIT inline cache
+12-26 13:04:50.914  4519  4519 I zygote64: Deoptimizing void com.rovian.forma.ui.LibraryKt$CategoryBar$lambda$53$lambda$52$$inlined$itemsIndexed$default$3.invoke(z.c, int, Q.l, int) due to JIT inline cache
+12-26 13:04:50.916  4519  4519 I zygote64: Deoptimizing void B.h0.<init>(J3.e, B.H) due to JIT inline cache
+12-26 13:04:50.923  4519  4519 I zygote64: Deoptimizing long A0.m0.O(long) due to JIT inline cache
+12-26 13:04:50.964  4519  4524 I zygote64: Compiler allocated 5MB to compile void com.rovian.forma.ui.HomeKt.HomeScreen(com.rovian.forma.state.FormaStore, com.rovian.forma.ui.FormaNav, com.rovian.forma.ui.WallpaperImages, Q.l, int)
+12-26 13:04:52.650  2154  4852 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-26 13:04:52.650  2154  4852 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-26 13:04:52.651  2154  5010 I Vision  : Requesting optional module download of ocr.
+12-26 13:04:52.652  2154  5010 I Vision  : Checking for download completion for 253676 -- ocr
+12-26 13:04:52.652  2154  4852 I ChmraDebugLogger: [52] null
+12-26 13:04:52.652  2154  4852 W ChimeraConfigService: Retry attempt was throttled.
+12-26 13:04:52.653  1648  1664 E memtrack: Couldn't load memtrack module
+12-26 13:04:52.653  1648  1664 W android.os.Debug: failed to get memory consumption info: -1
+12-26 13:04:53.257  2609  2609 E WorkerRegistryImpl: getWorker() is called after WorkerRegistry disposal.
+12-26 13:04:53.257  2609  2609 E WorkerRegistryImpl: getWorker() is called after WorkerRegistry disposal.
+12-26 13:04:53.981  5015  5015 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:54.002  5015  5015 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:54.010  5015  5015 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:54.011  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245034, downTime=245034, deviceId=0, source=0x1002 }
+12-26 13:04:54.013  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245034, downTime=245034, deviceId=0, source=0x1002 }
+12-26 13:04:54.018  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=862.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245042, downTime=245042, deviceId=0, source=0x1002 }
+12-26 13:04:54.036  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=773.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245061, downTime=245061, deviceId=0, source=0x1002 }
+12-26 13:04:54.040  4519  4519 I zygote64: Deoptimizing P3.l P3.f0.W(U3.i) due to JIT inline cache
+12-26 13:04:54.040  4519  4519 I zygote64: Deoptimizing java.util.ArrayList P3.e0.f(java.lang.Throwable) due to JIT same target
+12-26 13:04:54.054  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=693.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245078, downTime=245078, deviceId=0, source=0x1002 }
+12-26 13:04:54.071  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=614.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245095, downTime=245095, deviceId=0, source=0x1002 }
+12-26 13:04:54.089  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=529.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245113, downTime=245113, deviceId=0, source=0x1002 }
+12-26 13:04:54.116  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=398.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245141, downTime=245141, deviceId=0, source=0x1002 }
+12-26 13:04:54.153  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=229.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245177, downTime=245177, deviceId=0, source=0x1002 }
+12-26 13:04:54.183  5015  5015 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245207, downTime=245207, deviceId=0, source=0x1002 }
+12-26 13:04:54.216  5015  5015 D AndroidRuntime: Shutting down VM
+12-26 13:04:54.799  5025  5025 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:54.819  5025  5025 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:54.828  5025  5025 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:54.829  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245852, downTime=245852, deviceId=0, source=0x1002 }
+12-26 13:04:54.831  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245852, downTime=245852, deviceId=0, source=0x1002 }
+12-26 13:04:54.850  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=796.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245874, downTime=245874, deviceId=0, source=0x1002 }
+12-26 13:04:54.870  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=703.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245894, downTime=245894, deviceId=0, source=0x1002 }
+12-26 13:04:54.893  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=595.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245917, downTime=245917, deviceId=0, source=0x1002 }
+12-26 13:04:54.906  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=534.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245930, downTime=245930, deviceId=0, source=0x1002 }
+12-26 13:04:54.923  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=454.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245947, downTime=245947, deviceId=0, source=0x1002 }
+12-26 13:04:54.948  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=332.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=245973, downTime=245973, deviceId=0, source=0x1002 }
+12-26 13:04:54.976  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=206.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246000, downTime=246000, deviceId=0, source=0x1002 }
+12-26 13:04:55.002  5025  5025 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246026, downTime=246026, deviceId=0, source=0x1002 }
+12-26 13:04:55.012  5025  5025 D AndroidRuntime: Shutting down VM
+12-26 13:04:55.618  5035  5035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:55.639  5035  5035 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:55.648  5035  5035 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:55.649  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246672, downTime=246672, deviceId=0, source=0x1002 }
+12-26 13:04:55.654  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246672, downTime=246672, deviceId=0, source=0x1002 }
+12-26 13:04:55.664  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=825.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246688, downTime=246688, deviceId=0, source=0x1002 }
+12-26 13:04:55.684  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=731.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246708, downTime=246708, deviceId=0, source=0x1002 }
+12-26 13:04:55.701  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=651.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246725, downTime=246725, deviceId=0, source=0x1002 }
+12-26 13:04:55.721  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=557.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246745, downTime=246745, deviceId=0, source=0x1002 }
+12-26 13:04:55.741  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=464.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246765, downTime=246765, deviceId=0, source=0x1002 }
+12-26 13:04:55.758  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=384.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246782, downTime=246782, deviceId=0, source=0x1002 }
+12-26 13:04:55.787  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=248.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246811, downTime=246811, deviceId=0, source=0x1002 }
+12-26 13:04:55.809  5035  5035 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=246834, downTime=246834, deviceId=0, source=0x1002 }
+12-26 13:04:55.811  5035  5035 D AndroidRuntime: Shutting down VM
+12-26 13:04:56.412  5045  5045 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:56.432  5045  5045 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:56.440  5045  5045 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:56.441  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247464, downTime=247464, deviceId=0, source=0x1002 }
+12-26 13:04:56.444  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247464, downTime=247464, deviceId=0, source=0x1002 }
+12-26 13:04:56.461  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=801.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247485, downTime=247485, deviceId=0, source=0x1002 }
+12-26 13:04:56.481  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=707.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247505, downTime=247505, deviceId=0, source=0x1002 }
+12-26 13:04:56.497  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=628.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247522, downTime=247522, deviceId=0, source=0x1002 }
+12-26 13:04:56.523  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=510.9375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247547, downTime=247547, deviceId=0, source=0x1002 }
+12-26 13:04:56.534  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=459.37503, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247558, downTime=247558, deviceId=0, source=0x1002 }
+12-26 13:04:56.558  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=346.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247582, downTime=247582, deviceId=0, source=0x1002 }
+12-26 13:04:56.589  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=196.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247614, downTime=247614, deviceId=0, source=0x1002 }
+12-26 13:04:56.611  5045  5045 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=247635, downTime=247635, deviceId=0, source=0x1002 }
+12-26 13:04:56.624  5045  5045 D AndroidRuntime: Shutting down VM
+12-26 13:04:57.224  5055  5055 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:57.244  5055  5055 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:57.253  5055  5055 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:57.254  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248278, downTime=248278, deviceId=0, source=0x1002 }
+12-26 13:04:57.257  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248278, downTime=248278, deviceId=0, source=0x1002 }
+12-26 13:04:57.275  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=801.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248299, downTime=248299, deviceId=0, source=0x1002 }
+12-26 13:04:57.295  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=707.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248319, downTime=248319, deviceId=0, source=0x1002 }
+12-26 13:04:57.312  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=628.125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248336, downTime=248336, deviceId=0, source=0x1002 }
+12-26 13:04:57.329  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=548.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248353, downTime=248353, deviceId=0, source=0x1002 }
+12-26 13:04:57.357  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=412.50003, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248382, downTime=248382, deviceId=0, source=0x1002 }
+12-26 13:04:57.373  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=342.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248397, downTime=248397, deviceId=0, source=0x1002 }
+12-26 13:04:57.396  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=234.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248420, downTime=248420, deviceId=0, source=0x1002 }
+12-26 13:04:57.430  5055  5055 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=248454, downTime=248454, deviceId=0, source=0x1002 }
+12-26 13:04:57.465  5055  5055 D AndroidRuntime: Shutting down VM
+12-26 13:04:57.616  1648  1664 E memtrack: Couldn't load memtrack module
+12-26 13:04:57.616  1648  1664 W android.os.Debug: failed to get memory consumption info: -1
+12-26 13:04:58.059  5065  5065 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:58.081  5065  5065 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:58.090  5065  5065 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:58.091  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249115, downTime=249115, deviceId=0, source=0x1002 }
+12-26 13:04:58.094  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249115, downTime=249115, deviceId=0, source=0x1002 }
+12-26 13:04:58.107  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=225.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249131, downTime=249131, deviceId=0, source=0x1002 }
+12-26 13:04:58.125  4519  4519 I zygote64: Deoptimizing void Z.k.<init>(java.util.Map, E3.c) due to JIT inline cache
+12-26 13:04:58.128  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=323.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249152, downTime=249152, deviceId=0, source=0x1002 }
+12-26 13:04:58.147  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=412.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249171, downTime=249171, deviceId=0, source=0x1002 }
+12-26 13:04:58.162  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=482.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249186, downTime=249186, deviceId=0, source=0x1002 }
+12-26 13:04:58.182  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=576.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249206, downTime=249206, deviceId=0, source=0x1002 }
+12-26 13:04:58.201  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=670.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249226, downTime=249226, deviceId=0, source=0x1002 }
+12-26 13:04:58.230  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=801.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249254, downTime=249254, deviceId=0, source=0x1002 }
+12-26 13:04:58.264  5065  5065 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249288, downTime=249288, deviceId=0, source=0x1002 }
+12-26 13:04:58.292  5065  5065 D AndroidRuntime: Shutting down VM
+12-26 13:04:58.890  5075  5075 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:58.910  5075  5075 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:58.918  5075  5075 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:58.921  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249943, downTime=249943, deviceId=0, source=0x1002 }
+12-26 13:04:58.924  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249943, downTime=249943, deviceId=0, source=0x1002 }
+12-26 13:04:58.939  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=243.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249963, downTime=249963, deviceId=0, source=0x1002 }
+12-26 13:04:58.958  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=332.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=249982, downTime=249982, deviceId=0, source=0x1002 }
+12-26 13:04:58.976  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=417.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250000, downTime=250000, deviceId=0, source=0x1002 }
+12-26 13:04:58.993  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=501.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250018, downTime=250018, deviceId=0, source=0x1002 }
+12-26 13:04:59.014  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=595.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250038, downTime=250038, deviceId=0, source=0x1002 }
+12-26 13:04:59.032  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=679.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250056, downTime=250056, deviceId=0, source=0x1002 }
+12-26 13:04:59.063  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=825.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250087, downTime=250087, deviceId=0, source=0x1002 }
+12-26 13:04:59.086  5075  5075 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250110, downTime=250110, deviceId=0, source=0x1002 }
+12-26 13:04:59.112  5075  5075 D AndroidRuntime: Shutting down VM
+12-26 13:04:59.704  5085  5085 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:04:59.727  5085  5085 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:04:59.734  5085  5085 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:04:59.737  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250759, downTime=250759, deviceId=0, source=0x1002 }
+12-26 13:04:59.739  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250759, downTime=250759, deviceId=0, source=0x1002 }
+12-26 13:04:59.753  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=239.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250778, downTime=250778, deviceId=0, source=0x1002 }
+12-26 13:04:59.773  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=332.8125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250798, downTime=250798, deviceId=0, source=0x1002 }
+12-26 13:04:59.795  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=431.25, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250819, downTime=250819, deviceId=0, source=0x1002 }
+12-26 13:04:59.810  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=501.5625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250834, downTime=250834, deviceId=0, source=0x1002 }
+12-26 13:04:59.830  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=595.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250854, downTime=250854, deviceId=0, source=0x1002 }
+12-26 13:04:59.849  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=684.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250873, downTime=250873, deviceId=0, source=0x1002 }
+12-26 13:04:59.880  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=829.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250904, downTime=250904, deviceId=0, source=0x1002 }
+12-26 13:04:59.919  5085  5085 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=250944, downTime=250944, deviceId=0, source=0x1002 }
+12-26 13:04:59.921  5085  5085 D AndroidRuntime: Shutting down VM
+12-26 13:05:00.525  5095  5095 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:05:00.545  5095  5095 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:05:00.553  5095  5095 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:05:00.556  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251577, downTime=251577, deviceId=0, source=0x1002 }
+12-26 13:05:00.557  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251577, downTime=251577, deviceId=0, source=0x1002 }
+12-26 13:05:00.567  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=220.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251592, downTime=251592, deviceId=0, source=0x1002 }
+12-26 13:05:00.586  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=304.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251610, downTime=251610, deviceId=0, source=0x1002 }
+12-26 13:05:00.604  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=389.0625, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251628, downTime=251628, deviceId=0, source=0x1002 }
+12-26 13:05:00.606  4519  4519 I zygote64: Deoptimizing c0.p androidx.compose.foundation.layout.a.j(c0.p, float, float) due to JIT inline cache
+12-26 13:05:00.628  4519  4519 I zygote64: Deoptimizing T3.d T3.b.f() due to JIT inline cache
+12-26 13:05:00.632  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=520.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251656, downTime=251656, deviceId=0, source=0x1002 }
+12-26 13:05:00.641  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=562.5, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251665, downTime=251665, deviceId=0, source=0x1002 }
+12-26 13:05:00.670  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=698.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251694, downTime=251694, deviceId=0, source=0x1002 }
+12-26 13:05:00.699  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=834.375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251723, downTime=251723, deviceId=0, source=0x1002 }
+12-26 13:05:00.712  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=895.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251736, downTime=251736, deviceId=0, source=0x1002 }
+12-26 13:05:00.727  4519  4524 I zygote64: Compiler allocated 5MB to compile p0.f com.rovian.forma.ui.LibraryKt.icon(com.rovian.forma.model.AppCategory)
+12-26 13:05:00.739  5095  5095 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=251764, downTime=251764, deviceId=0, source=0x1002 }
+12-26 13:05:00.776  5095  5095 D AndroidRuntime: Shutting down VM
+12-26 13:05:01.373  5105  5105 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:05:01.394  5105  5105 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:05:01.402  5105  5105 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:05:01.403  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252427, downTime=252427, deviceId=0, source=0x1002 }
+12-26 13:05:01.405  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252427, downTime=252427, deviceId=0, source=0x1002 }
+12-26 13:05:01.417  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=220.3125, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252442, downTime=252442, deviceId=0, source=0x1002 }
+12-26 13:05:01.436  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=304.6875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252460, downTime=252460, deviceId=0, source=0x1002 }
+12-26 13:05:01.455  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=393.75, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252479, downTime=252479, deviceId=0, source=0x1002 }
+12-26 13:05:01.472  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=473.4375, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252496, downTime=252496, deviceId=0, source=0x1002 }
+12-26 13:05:01.493  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=571.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252517, downTime=252517, deviceId=0, source=0x1002 }
+12-26 13:05:01.508  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=642.1875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252532, downTime=252532, deviceId=0, source=0x1002 }
+12-26 13:05:01.541  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=796.875, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252565, downTime=252565, deviceId=0, source=0x1002 }
+12-26 13:05:01.580  5105  5105 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1300.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=252604, downTime=252604, deviceId=0, source=0x1002 }
+12-26 13:05:01.605  5105  5105 D AndroidRuntime: Shutting down VM
+12-26 13:05:02.144  1648  3352 I ActivityManager: START u0 {act=android.settings.SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings} from uid 2000
+12-26 13:05:02.161  5123  5123 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:05:02.167  1648  4192 I ActivityManager: Start proc 5123:com.android.settings/1000 for activity com.android.settings/.Settings
+12-26 13:05:02.202  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:02.249  4519  4524 I zygote64: Compiler allocated 8MB to compile void G.d0.f(Q0.u, E3.c, c0.p, L0.M, B0.s1, E3.c, v.l, j0.o, boolean, int, int, Q0.k, G.g0, boolean, boolean, E3.f, G.O0, Q.l, int, int)
+12-26 13:05:02.254  4519  4542 D EGL_emulation: eglMakeCurrent: 0x7757dcfeed80: ver 3 0 (tinfo 0x7757d06d0500)
+12-26 13:05:02.282  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:02.305  5123  5123 W TileUtils: Found com.android.settings.backup.BackupSettingsActivity for intent Intent { act=com.android.settings.action.SETTINGS pkg=com.android.settings } missing metadata com.android.settings.category
+12-26 13:05:02.315  1816  2137 D         : HostConnection::get() New Host Connection established 0x7757c07fc560, tid 2137
+12-26 13:05:02.323  1816  2227 D         : HostConnection::get() New Host Connection established 0x7757d3246f60, tid 2227
+12-26 13:05:02.332  5123  5123 D ConditionManager: conditions loading asychronously
+12-26 13:05:02.335  5123  5143 D ConditionManager: loading conditions from xml
+12-26 13:05:02.362  5123  5123 D DashboardSummary: adapter created
+12-26 13:05:02.413  5123  5146 I SuggestionParser: Use your voice requires unavailable account type com.google
+12-26 13:05:02.428  5123  5146 W Bundle  : Key com.android.settings.dismiss expected String but value was a java.lang.Integer.  The default value <null> was returned.
+12-26 13:05:02.437  5123  5146 W Bundle  : Attempt to cast generated internal exception:
+12-26 13:05:02.437  5123  5146 W Bundle  : java.lang.ClassCastException: java.lang.Integer cannot be cast to java.lang.String
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at android.os.BaseBundle.getString(BaseBundle.java:1089)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at com.android.settingslib.SuggestionParser.getDismissControl(SuggestionParser.java:362)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at com.android.settingslib.SuggestionParser.isDismissed(SuggestionParser.java:315)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at com.android.settingslib.SuggestionParser.filterSuggestions(SuggestionParser.java:172)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at com.android.settingslib.SuggestionParser.readSuggestions(SuggestionParser.java:189)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at com.android.settingslib.SuggestionParser.getSuggestions(SuggestionParser.java:137)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at com.android.settings.dashboard.DashboardSummary$SuggestionLoader.doInBackground(DashboardSummary.java:245)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at com.android.settings.dashboard.DashboardSummary$SuggestionLoader.doInBackground(DashboardSummary.java:240)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:245)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-26 13:05:02.437  5123  5146 W Bundle  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+--
+12-26 13:05:51.362  5323  5323 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:05:51.382  5323  5323 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:05:51.389  5323  5323 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:05:51.389  5323  5323 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_SLEEP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=302413, downTime=302413, deviceId=-1, source=0x101 }
+12-26 13:05:51.390  5323  5323 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_SLEEP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=302413, downTime=302413, deviceId=-1, source=0x101 }
+12-26 13:05:51.390  1648  4472 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+12-26 13:05:51.390  1648  4472 I PowerManagerService: Going to sleep due to sleep button (uid 1000)...
+12-26 13:05:51.391  1648  1675 I PowerManagerService: Sleeping (uid 1000)...
+12-26 13:05:51.392  5323  5323 D AndroidRuntime: Shutting down VM
+12-26 13:05:51.400  4519  4542 D EGL_emulation: eglMakeCurrent: 0x7757dcfeed80: ver 3 0 (tinfo 0x7757d06d0500)
+12-26 13:05:51.404  1648  1675 D         : HostConnection::get() New Host Connection established 0x7757dcfcee80, tid 1675
+12-26 13:05:51.406  1648  1675 D EGL_emulation: eglCreateContext: 0x7757bb14b840: maj 3 min 0 rcv 3
+12-26 13:05:51.406  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:51.408  1648  1675 D EGL_emulation: eglMakeCurrent: 0x7757bb14b840: ver 3 0 (tinfo 0x7757c2f6e400)
+12-26 13:05:51.427  1648  1675 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-26 13:05:51.427  1648  1675 E EGL_emulation: tid 1675: eglQueryContext(1873): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-26 13:05:51.428  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:51.437  1648  1675 D EGL_emulation: eglMakeCurrent: 0x7757bb14b840: ver 3 0 (tinfo 0x7757c2f6e400)
+12-26 13:05:51.442  1648  1675 D EGL_emulation: eglMakeCurrent: 0x7757bb14b840: ver 3 0 (tinfo 0x7757c2f6e400)
+12-26 13:05:51.585  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:51.593  1648  1675 D EGL_emulation: eglMakeCurrent: 0x7757bb14b840: ver 3 0 (tinfo 0x7757c2f6e400)
+12-26 13:05:51.648  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:51.651  1648  1675 D EGL_emulation: eglMakeCurrent: 0x7757bb14b840: ver 3 0 (tinfo 0x7757c2f6e400)
+12-26 13:05:52.153  1648  1675 I DisplayPowerController: Blocking screen off
+12-26 13:05:52.125  1648  1675 I chatty  : uid=1000(system) PowerManagerSer identical 11 lines
+12-26 13:05:52.154  1648  1675 D EGL_emulation: eglMakeCurrent: 0x7757bb14b840: ver 3 0 (tinfo 0x7757c2f6e400)
+12-26 13:05:52.169  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:52.170  1648  1673 D         : HostConnection::get() New Host Connection established 0x7757c4b88d80, tid 1673
+12-26 13:05:52.177  1648  1675 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-26 13:05:52.181  1648  1675 E libEGL  : call to OpenGL ES API with no current context (logged once per thread)
+12-26 13:05:52.182  1648  1675 I DisplayPowerController: Unblocked screen off after 29 ms
+12-26 13:05:52.187  1816  2093 D EGL_emulation: eglMakeCurrent: 0x7757c5a2bea0: ver 3 0 (tinfo 0x7757c5aa3ce0)
+12-26 13:05:52.189  1648  1673 I DisplayManagerService: Display device changed state: "Built-in Screen", OFF
+12-26 13:05:52.189  1400  1400 D SurfaceFlinger: Set power mode=0, type=0 flinger=0x776c4f45e000
+12-26 13:05:52.191  1648  1709 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-26 13:05:52.191  1648  1731 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-26 13:05:52.220  1648  4192 W AlarmManager: Window length 1152921504606846975ms suspiciously long; limiting to 1 hour
+12-26 13:05:52.223  1648  1656 D         : HostConnection::get() New Host Connection established 0x7757bf6a6e80, tid 1656
+12-26 13:05:52.705  2154  5192 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+--
+12-26 13:05:53.482  5335  5335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:05:53.502  5335  5335 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:05:53.509  5335  5335 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 13:05:53.510  5335  5335 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=304534, downTime=304534, deviceId=-1, source=0x101 }
+12-26 13:05:53.511  1648  4472 I PowerManagerService: Waking up from sleep (uid 1000)...
+12-26 13:05:53.513  1648  1665 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.auth.setup.devicesignals.LockScreenReceiver
+12-26 13:05:53.513  1648  1665 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.trustagent.UserPresentBroadcastReceiver
+12-26 13:05:53.513  1648  1665 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-26 13:05:53.515  1648  1675 I DisplayPowerController: Blocking screen on until initial contents have been drawn.
+12-26 13:05:53.515  5335  5335 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=304534, downTime=304534, deviceId=-1, source=0x101 }
+12-26 13:05:53.520  1648  1709 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-26 13:05:53.520  5335  5335 D AndroidRuntime: Shutting down VM
+12-26 13:05:53.530  1648  1731 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-26 13:05:53.532  1648  1673 I DisplayManagerService: Display device changed state: "Built-in Screen", ON
+12-26 13:05:53.532  1400  1400 D SurfaceFlinger: Set power mode=2, type=0 flinger=0x776c4f45e000
+12-26 13:05:53.536  1648  1709 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-26 13:05:53.536  1648  1731 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-26 13:05:53.544  4519  4542 D EGL_emulation: eglMakeCurrent: 0x7757dcfeed80: ver 3 0 (tinfo 0x7757d06d0500)
+12-26 13:05:53.557  2154  5348 I Vision  : Requesting optional module download of ocr.
+12-26 13:05:53.558  2154  5348 I Vision  : Checking for download completion for 314581 -- ocr
+12-26 13:05:53.558  1816  2093 D EGL_emulation: eglMakeCurrent: 0x7757c5a2bea0: ver 3 0 (tinfo 0x7757c5aa3ce0)
+12-26 13:05:53.637  1648  1675 I DisplayPowerController: Unblocked screen on after 123 ms
+12-26 13:05:53.602  1816  2093 D EGL_emulation: eglMakeCurrent: 0x7757c5a2bea0: ver 3 0 (tinfo 0x7757c5aa3ce0)
+12-26 13:05:55.156  1648  2602 D WificondControl: Scan result ready event
+12-26 13:05:56.614  1400  1424 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 13:05:56.618  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 13:05:56.619  5354  5354 D         : HostConnection::get() New Host Connection established 0x7f13aaa2f780, tid 5354
+12-26 13:05:57.085  5357  5357 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 13:05:57.106  5357  5357 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 13:05:57.114  5357  5357 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-26 13:05:57.114  1648  2602 W WindowManager: Permission Denial: dismissKeyguard from pid=5357, uid=2000 requires android.permission.CONTROL_KEYGUARD
+12-26 13:05:57.114  5357  5357 D AndroidRuntime: Shutting down VM
+12-26 13:05:57.116  5357  5365 W app_process: Thread attaching while runtime is shutting down: Binder:5357_1
+12-26 13:05:57.116  5357  5365 I AndroidRuntime: NOTE: attach of thread 'Binder:5357_1' failed
+12-26 13:05:58.590  1648  1665 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-26 13:05:58.590  1648  1665 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver

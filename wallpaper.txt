@@ -1,0 +1,13 @@
+System wallpaper state:
+ User 0: id=3
+  mWidth=2400 mHeight=2400
+  mCropHint=Rect(0, 0 - 2400, 2400)
+  mPadding=Rect(0, 0 - 0, 0)
+  mName=
+  mWallpaperComponent=ComponentInfo{com.android.systemui/com.android.systemui.ImageWallpaper}
+  Wallpaper connection com.android.server.wallpaper.WallpaperManagerService$WallpaperConnection@89ccf99:
+    mToken=android.os.Binder@40c4b0c
+    mService=android.service.wallpaper.IWallpaperService$Stub$Proxy@17d6210
+    mEngine=android.service.wallpaper.IWallpaperEngine$Stub$Proxy@ea3d109
+    mLastDiedTime=-302317
+Lock wallpaper state:

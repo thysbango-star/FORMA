@@ -1,0 +1,9 @@
+HyperOH emulator report (software GPU: compare runs, not against phone targets)
+Drawer swipes x10: frames 204, janky 95.59%, p50 48 ms, p90 65 ms, p95 69 ms, p99 77 ms, missed vsync 104, slow UI thread 104, high input latency 4
+Return from another app: frames 2, janky 100.00%, p50 121 ms, p90 121 ms, p95 121 ms, p99 121 ms, missed vsync 2, slow UI thread 2, high input latency 0
+Launch ThisTime: 826
+Launch TotalTime: 826
+Launch WaitTime: 845
+Launch ThisTime: 296
+Launch TotalTime: 296
+Launch WaitTime: 299
