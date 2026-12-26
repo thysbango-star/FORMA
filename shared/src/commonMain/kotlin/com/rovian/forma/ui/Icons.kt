@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -54,9 +55,14 @@ fun AppIcon(app: AppInfo, size: Dp, modifier: Modifier = Modifier) {
         modifier.size(size).clip(shape).background(theme.surface).border(0.5.dp, theme.hairline, shape),
         contentAlignment = Alignment.Center,
     ) {
-        val image = layers?.full
-        if (image != null) {
-            Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, filterQuality = FilterQuality.Medium)
+        val l = layers
+        if (l != null && (l.background != null || l.foreground != null)) {
+            // An adaptive icon: both layers span a 108 dp canvas of which a launcher shows the inner 72 dp.
+            val zoom = Modifier.fillMaxSize().graphicsLayer { scaleX = 1.5f; scaleY = 1.5f }
+            l.background?.let { Image(it, null, zoom, contentScale = ContentScale.FillBounds, filterQuality = FilterQuality.Medium) }
+            l.foreground?.let { Image(it, null, zoom, contentScale = ContentScale.FillBounds, filterQuality = FilterQuality.Medium) }
+        } else if (l != null) {
+            Image(l.full, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, filterQuality = FilterQuality.Medium)
         } else {
             Text(app.label.take(1).uppercase(), color = theme.ink2, fontSize = (size.value * 0.4f).sp, fontWeight = FontWeight.SemiBold)
         }

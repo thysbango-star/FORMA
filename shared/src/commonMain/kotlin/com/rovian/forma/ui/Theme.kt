@@ -4,7 +4,9 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -58,5 +60,9 @@ fun Panel(
 ) {
     val theme = LocalRovian.current
     val backdrop = if (overlay) Glass.overlay ?: Glass.wallpaper else Glass.wallpaper
-    GlassSurface(modifier, shape, theme.glassStyle(), backdrop, content = content)
+    GlassSurface(modifier, shape, theme.glassStyle(), backdrop) {
+        // Dark mode makes everything dark: the frost is deepened, so glass over a light wallpaper still reads dark.
+        if (theme.dark) Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.42f), shape))
+        content()
+    }
 }

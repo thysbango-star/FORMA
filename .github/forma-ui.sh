@@ -40,17 +40,25 @@ PY
 
 adb shell cmd package set-home-activity "$PKG/.MainActivity" || true
 adb logcat -c
-adb shell screenrecord --time-limit 170 /sdcard/forma-ui.mp4 &
+adb shell screenrecord --time-limit 179 /sdcard/forma-ui.mp4 &
 REC=$!
 sleep 1
 adb shell am start -W -n "$PKG/.MainActivity"
 shot 01-wallpaper-setup 6
 tap_text "Continue"
 shot 02-home 4
-adb shell input swipe $((W/2)) $((H*80/100)) $((W/2)) $((H*20/100)) 280
+adb shell input swipe $((W/2)) $((H*72/100)) $((W/2)) $((H*20/100)) 420
 shot 03-library 3
 tap_text "Rovian"
 shot 04-library-rovian 3
+# The installer: Get the first Rovian app that isn't installed, from its GitHub release.
+tap_text "Get"
+shot 04b-getting 3
+shot 04c-getting-later 12
+adb shell dumpsys window windows 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r' > "$OUT/focus-after-get.txt" || true
+adb shell input keyevent 4
+sleep 2
+adb shell dumpsys window windows 2>/dev/null | grep -q "mCurrentFocus.*$PKG" || adb shell am start -n "$PKG/.MainActivity" >/dev/null
 adb shell input keyevent 4
 shot 05-back-home 2
 adb shell input swipe $((W/2)) $((H*15/100)) $((W/2)) $((H*70/100)) 280

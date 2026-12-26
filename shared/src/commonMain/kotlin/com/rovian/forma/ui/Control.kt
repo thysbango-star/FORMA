@@ -168,7 +168,7 @@ private fun Shortcut(store: FormaStore, id: String, label: String, modifier: Mod
         Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (app != null) AppIcon(app, 38.dp) else RovianLetterTile(label.removePrefix("Ask "), 38.dp)
             Spacer(Modifier.width(10.dp))
-            Text(label, style = Type.heading.copy(color = theme.ink), maxLines = 1)
+            Text(label, style = Type.body.copy(color = theme.ink, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
 }

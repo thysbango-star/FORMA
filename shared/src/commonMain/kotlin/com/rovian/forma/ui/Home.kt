@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -107,6 +108,8 @@ fun HomeScreen(
     store: FormaStore,
     onSearch: () -> Unit,
     onRovian: (String) -> Unit,
+    onApps: () -> Unit = onSearch,
+    onWallpaper: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val layout = store.layout
@@ -116,13 +119,14 @@ fun HomeScreen(
     val pager = rememberPagerState { pages.size }
     val tablet = store.platform.tablet
     Column(modifier.fillMaxSize()) {
+        if (tablet && store.prefs.menuBar) MenuBar(onApps, onWallpaper, onSearch, Modifier.padding(horizontal = 24.dp).padding(top = 10.dp))
         HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth()) { i ->
             PageView(store, pages[i], byKey, layout.columns, layout.rows, tablet, onRovian)
         }
         if (pages.size > 1) PageDots(pages.size, pager.currentPage, Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp))
         SearchPill(onSearch, Modifier.align(Alignment.CenterHorizontally))
         Spacer(Modifier.height(12.dp))
-        Dock(layout.dock.mapNotNull { byKey[it] }, store, Modifier.padding(horizontal = if (tablet) 120.dp else 14.dp))
+        Dock(layout.dock.mapNotNull { byKey[it] }, store, tablet, Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 14.dp))
         Spacer(Modifier.height(10.dp))
     }
 }
@@ -134,11 +138,17 @@ private fun PageView(
 ) {
     val hasDate = page.items.any { it is HomeItem.Widget && it.kind == WidgetKind.DATE }
     val side = if (tablet) 48.dp else 20.dp
-    if (hasDate) {
+    val rest = page.items.filterNot { it is HomeItem.Widget && it.kind == WidgetKind.DATE }.sortedWith(compareBy({ it.y }, { it.x }))
+    if (hasDate && tablet) {
+        Row(Modifier.fillMaxSize().padding(horizontal = side).padding(top = 16.dp)) {
+            DateCard(store, onRovian, Modifier.width(320.dp))
+            Spacer(Modifier.width(32.dp))
+            Box(Modifier.weight(1f)) { FlowGrid(store, rest, byKey, columns) }
+        }
+    } else if (hasDate) {
         Column(Modifier.fillMaxSize().padding(horizontal = side).padding(top = 12.dp)) {
             DateCard(store, onRovian, Modifier.fillMaxWidth())
             Spacer(Modifier.height(22.dp))
-            val rest = page.items.filterNot { it is HomeItem.Widget && it.kind == WidgetKind.DATE }.sortedWith(compareBy({ it.y }, { it.x }))
             FlowGrid(store, rest, byKey, columns)
         }
     } else {
@@ -208,7 +218,7 @@ private fun HomeCell(store: FormaStore, item: HomeItem, byKey: Map<String, AppIn
             Spacer(Modifier.height(6.dp))
             Text(
                 app?.label ?: folder!!.name,
-                style = Type.label.copy(color = onWall.ink, shadow = Shadow(onWall.shadow, Offset(0f, 1f), 4f), textAlign = TextAlign.Center),
+                style = Type.label.copy(color = onWall.ink, fontWeight = FontWeight.SemiBold, shadow = Shadow(onWall.shadow, Offset(0f, 1f), 6f), textAlign = TextAlign.Center),
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -268,7 +278,7 @@ private fun AskNebula(store: FormaStore, onRovian: (String) -> Unit) {
 private fun SearchPill(onClick: () -> Unit, modifier: Modifier) {
     val theme = LocalRovian.current
     Panel(modifier.height(38.dp).clip(RoundedCornerShape(19.dp)).clickable(onClickLabel = "Search", onClick = onClick), RoundedCornerShape(19.dp)) {
-        Row(Modifier.fillMaxSize().padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxHeight().padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.Search, null, tint = theme.ink, modifier = Modifier.size(17.dp))
             Spacer(Modifier.width(6.dp))
             Text("Search", style = Type.small.copy(color = theme.ink, fontWeight = FontWeight.SemiBold))
@@ -277,15 +287,53 @@ private fun SearchPill(onClick: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun Dock(apps: List<AppInfo>, store: FormaStore, modifier: Modifier) {
+private fun Dock(apps: List<AppInfo>, store: FormaStore, tablet: Boolean, modifier: Modifier) {
     if (apps.isEmpty()) return
-    Panel(modifier.fillMaxWidth().height(86.dp), RoundedCornerShape(34.dp)) {
-        Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+    Panel((if (tablet) modifier else modifier.fillMaxWidth()).height(86.dp), RoundedCornerShape(34.dp)) {
+        Row(
+            (if (tablet) Modifier.fillMaxHeight() else Modifier.fillMaxSize()).padding(horizontal = if (tablet) 14.dp else 10.dp),
+            horizontalArrangement = if (tablet) Arrangement.spacedBy(16.dp) else Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
+        ) {
             apps.take(5).forEach { a ->
                 Box(Modifier.clip(RoundedCornerShape(18.dp)).clickable(onClickLabel = a.label) { store.launch(a) }) { AppIcon(a, 60.dp) }
             }
         }
     }
+}
+
+/** Tablets: a slim glass bar along the top, like a computer's menu bar. */
+@Composable
+private fun MenuBar(onApps: () -> Unit, onWallpaper: () -> Unit, onSearch: () -> Unit, modifier: Modifier) {
+    val theme = LocalRovian.current
+    Panel(modifier.fillMaxWidth().height(44.dp), RoundedCornerShape(22.dp)) {
+        Row(Modifier.fillMaxSize().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            RovianLetterTile("Forma", 28.dp)
+            Spacer(Modifier.width(10.dp))
+            Text("Forma", style = Type.small.copy(color = theme.ink, fontWeight = FontWeight.Bold))
+            Spacer(Modifier.width(18.dp))
+            MenuWord("Apps", onApps)
+            MenuWord("Wallpaper", onWallpaper)
+            Spacer(Modifier.weight(1f))
+            Row(
+                Modifier.height(32.dp).clip(RoundedCornerShape(16.dp)).background(theme.ink.copy(alpha = if (theme.dark) 0.10f else 0.06f))
+                    .clickable(onClickLabel = "Search", onClick = onSearch).padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Search, null, tint = theme.ink2, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Search", style = Type.small.copy(color = theme.ink2))
+            }
+        }
+    }
+}
+
+@Composable
+private fun MenuWord(word: String, onClick: () -> Unit) {
+    val theme = LocalRovian.current
+    Text(
+        word, style = Type.small.copy(color = theme.ink, fontWeight = FontWeight.Medium),
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClickLabel = word, onClick = onClick).padding(horizontal = 10.dp, vertical = 6.dp),
+    )
 }
 
 @Composable

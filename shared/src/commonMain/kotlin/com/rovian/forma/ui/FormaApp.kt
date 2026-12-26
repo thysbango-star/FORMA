@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -126,9 +127,10 @@ fun FormaApp(store: FormaStore, ui: FormaUi) {
     LaunchedEffect(apps) { store.ensureLayout(apps) }
 
     val onWall = when {
+        dark && !prefs.rovianWallpaper -> OnWallpaper(Color.White, Color(0x99000000))
         prefs.rovianWallpaper -> if (dark) OnWallpaper(Color.White, Color(0x66000000)) else OnWallpaper(Color(0xFF141312), Color(0x33FFFFFF))
         Glass.wallpaperColor != Color.Unspecified && Ok.luminance(Glass.wallpaperColor) > 0.55 -> OnWallpaper(Color(0xFF141312), Color(0x40FFFFFF))
-        else -> OnWallpaper(Color.White, Color(0x73000000))
+        else -> OnWallpaper(Color.White, Color(0x99000000))
     }
     LaunchedEffect(onWall.ink, ui.overlay, dark) {
         // Status bar icons: dark over a light wallpaper, and over the library they follow the theme.
@@ -158,6 +160,8 @@ fun FormaApp(store: FormaStore, ui: FormaUi) {
                     }
                 }
                 if (prefs.rovianWallpaper) RovianWallpaper(dark, drift = false)
+                // Dark mode dims the phone's own wallpaper (it is never replaced), so everything on it is dark too.
+                else if (dark) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.38f)))
                 if (!prefs.onboarded || ui.setup) {
                     WallpaperSetup(store, dark) { ui.setup = false }
                 } else {
@@ -192,46 +196,55 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
         val v = ui.velocity
         if (target != Overlay.NONE) capture()
         if (target != Overlay.LIBRARY) focus.clearFocusSafely()
+        val moved = drag.last
         coroutineScope {
-            launch { lib.animateTo(if (target == Overlay.LIBRARY) 1f else 0f, Motion.fling(reduce), if (target == Overlay.LIBRARY || drag.mode == Overlay.LIBRARY) v else 0f) }
-            launch { ctl.animateTo(if (target == Overlay.CONTROL) 1f else 0f, Motion.fling(reduce), if (target == Overlay.CONTROL || drag.mode == Overlay.CONTROL) v else 0f) }
+            launch { lib.animateTo(if (target == Overlay.LIBRARY) 1f else 0f, Motion.fling(reduce), if (target == Overlay.LIBRARY || moved == Overlay.LIBRARY) v else 0f) }
+            launch { ctl.animateTo(if (target == Overlay.CONTROL) 1f else 0f, Motion.fling(reduce), if (target == Overlay.CONTROL || moved == Overlay.CONTROL) v else 0f) }
         }
-        drag.mode = Overlay.NONE
+        drag.last = Overlay.NONE
         if (target == Overlay.NONE) Glass.closeOverlay()
     }
 
     fun settleLibrary(pxPerSecond: Float) {
         val pv = -pxPerSecond / h
         val open = drag.lib + pv * 0.22f > 0.5f
+        drag.last = Overlay.LIBRARY; drag.mode = Overlay.NONE
         ui.open(if (open) Overlay.LIBRARY else Overlay.NONE, pv)
     }
     fun settleControl(pxPerSecond: Float) {
         val pv = pxPerSecond / ctlTravel
         val open = drag.ctl + pv * 0.22f > 0.5f
+        drag.last = Overlay.CONTROL; drag.mode = Overlay.NONE
         ui.open(if (open) Overlay.CONTROL else Overlay.NONE, pv)
+    }
+    // A drag begins with its first movement: where things are is read then, so nothing is lost to a slow frame.
+    fun begin(mode: Overlay) {
+        if (drag.mode == mode) return
+        drag.mode = mode; drag.lib = lib.value; drag.ctl = ctl.value
+        capture()
     }
     fun moveLibrary(dy: Float) { drag.lib = (drag.lib - dy / h).coerceIn(0f, 1f); scope.launch { lib.snapTo(drag.lib) } }
     fun moveControl(dy: Float) { drag.ctl = (drag.ctl + dy / ctlTravel).coerceIn(0f, 1f); scope.launch { ctl.snapTo(drag.ctl) } }
 
     val homeDrag = rememberDraggableState { dy ->
-        if (drag.mode == Overlay.NONE) drag.mode = if (dy < 0) Overlay.LIBRARY else Overlay.CONTROL
+        if (drag.mode == Overlay.NONE) begin(if (dy < 0) Overlay.LIBRARY else Overlay.CONTROL)
         if (drag.mode == Overlay.LIBRARY) moveLibrary(dy) else moveControl(dy)
     }
-    val libraryDrag = rememberDraggableState { dy -> drag.mode = Overlay.LIBRARY; moveLibrary(dy) }
-    val controlDrag = rememberDraggableState { dy -> drag.mode = Overlay.CONTROL; moveControl(dy) }
+    val libraryDrag = rememberDraggableState { dy -> begin(Overlay.LIBRARY); moveLibrary(dy) }
+    val controlDrag = rememberDraggableState { dy -> begin(Overlay.CONTROL); moveControl(dy) }
 
     // Pulling the app grid down from its top closes the library; pushing back up reopens it.
     val nested = remember(h) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (source == NestedScrollSource.UserInput && available.y < 0f && drag.lib < 1f && ui.overlay == Overlay.LIBRARY) {
-                    drag.mode = Overlay.LIBRARY; moveLibrary(available.y); return Offset(0f, available.y)
+                if (source == NestedScrollSource.UserInput && available.y < 0f && drag.mode == Overlay.LIBRARY && drag.lib < 1f) {
+                    moveLibrary(available.y); return Offset(0f, available.y)
                 }
                 return Offset.Zero
             }
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
                 if (source == NestedScrollSource.UserInput && available.y > 0f && ui.overlay == Overlay.LIBRARY) {
-                    if (drag.mode != Overlay.LIBRARY) { drag.mode = Overlay.LIBRARY; drag.lib = lib.value }
+                    begin(Overlay.LIBRARY)
                     moveLibrary(available.y); return Offset(0f, available.y)
                 }
                 return Offset.Zero
@@ -243,7 +256,10 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
         }
     }
 
-    val showLibrary by remember { derivedStateOf { lib.value > 0.001f } }
+    var warm by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(1200); warm = true }
+    val libraryVisible by remember { derivedStateOf { lib.value > 0.001f } }
+    val showLibrary = warm || libraryVisible
     val showControl by remember { derivedStateOf { ctl.value > 0.001f } }
     var homeMenu by remember { mutableStateOf(false) }
 
@@ -252,6 +268,8 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
             store,
             onSearch = { ui.tab = LibraryTab.ALL; ui.focusSearch++; drag.lib = lib.value; ui.open(Overlay.LIBRARY) },
             onRovian = { id -> if (!store.openRovian(id)) { ui.tab = LibraryTab.ROVIAN; ui.open(Overlay.LIBRARY) } },
+            onApps = { ui.tab = LibraryTab.ALL; drag.lib = lib.value; ui.open(Overlay.LIBRARY) },
+            onWallpaper = { ui.setup = true },
             modifier = Modifier.fillMaxSize()
                 .graphicsLayer {
                     val p = max(lib.value, ctl.value * 0.6f)
@@ -261,7 +279,6 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
                 }
                 .draggable(
                     homeDrag, Orientation.Vertical, enabled = ui.overlay == Overlay.NONE,
-                    onDragStarted = { drag.mode = Overlay.NONE; drag.lib = lib.value; drag.ctl = ctl.value; capture() },
                     onDragStopped = { v -> when (drag.mode) { Overlay.LIBRARY -> settleLibrary(v); Overlay.CONTROL -> settleControl(v); Overlay.NONE -> Unit } },
                 )
                 .combinedClickable(
@@ -278,18 +295,32 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
         }
 
         if (showLibrary) {
+            val tablet = platform.tablet
+            if (tablet) Box(
+                Modifier.fillMaxSize().graphicsLayer { alpha = lib.value }.background(Color.Black.copy(alpha = 0.18f))
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Close the App library") { ui.open(Overlay.NONE) },
+            )
             Panel(
-                Modifier.fillMaxSize().offset { IntOffset(0, ((1f - lib.value) * h).roundToInt()) },
-                RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp),
+                if (tablet) Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(top = 72.dp)
+                    .widthIn(max = 720.dp).fillMaxWidth(0.82f).fillMaxHeight(0.78f)
+                    .graphicsLayer {
+                        val p = lib.value
+                        alpha = p.coerceIn(0f, 1f)
+                        val sc = 0.94f + 0.06f * p
+                        scaleX = sc; scaleY = sc
+                        translationY = (1f - p) * 48.dp.toPx()
+                    }
+                else Modifier.fillMaxSize().offset { IntOffset(0, ((1f - lib.value) * h).roundToInt()) }
+                    .graphicsLayer { alpha = if (lib.value > 0.001f) 1f else 0f },
+                if (tablet) RoundedCornerShape(36.dp) else RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp),
                 overlay = true,
             ) {
-                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                Box(Modifier.fillMaxSize().then(if (tablet) Modifier.padding(top = 4.dp) else Modifier.windowInsetsPadding(WindowInsets.safeDrawing))) {
                     LibrarySheet(
                         store, ui.tab, { ui.tab = it }, ui.focusSearch, nested,
                         onLaunched = { ui.open(Overlay.NONE) },
                         modifier = Modifier.draggable(
                             libraryDrag, Orientation.Vertical,
-                            onDragStarted = { drag.mode = Overlay.LIBRARY; drag.lib = lib.value },
                             onDragStopped = { v -> settleLibrary(v) },
                         ),
                     )
@@ -298,10 +329,7 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
         }
 
         if (showControl) {
-            Box(
-                Modifier.fillMaxSize().graphicsLayer { alpha = ctl.value }.background(Color.Black.copy(alpha = 0.28f))
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Close the Control Centre") { ui.open(Overlay.NONE) },
-            )
+            Veil(Modifier.graphicsLayer { alpha = ctl.value }) { ui.open(Overlay.NONE) }
             val tablet = platform.tablet
             Box(
                 Modifier.fillMaxWidth()
@@ -317,7 +345,6 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
                     }
                     .draggable(
                         controlDrag, Orientation.Vertical,
-                        onDragStarted = { drag.mode = Overlay.CONTROL; drag.ctl = ctl.value },
                         onDragStopped = { v -> settleControl(v) },
                     ),
                 contentAlignment = if (tablet) Alignment.TopEnd else Alignment.TopCenter,
@@ -332,8 +359,23 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
     }
 }
 
+/** Behind the Control Centre: Home frosted (from the capture taken as it opened), washed calm, tap to close. */
+@Composable
+private fun Veil(modifier: Modifier, onClose: () -> Unit) {
+    val theme = LocalRovian.current
+    Box(
+        modifier.fillMaxSize()
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Close the Control Centre", onClick = onClose),
+    ) {
+        if (Glass.overlay != null) Panel(Modifier.fillMaxSize(), androidx.compose.ui.graphics.RectangleShape, overlay = true)
+        Box(Modifier.fillMaxSize().background(theme.background.copy(alpha = if (Glass.overlay != null) 0.30f else 0.78f)))
+    }
+}
+
 private class DragState {
+    /** What the current drag is moving (NONE between drags), and what the last one moved, for its fling. */
     var mode = Overlay.NONE
+    var last = Overlay.NONE
     var lib = 0f
     var ctl = 0f
 }
@@ -408,11 +450,14 @@ private fun Choice(label: String, selected: Boolean, modifier: Modifier, onPick:
     ) {
         picture()
         Box(
-            Modifier.align(Alignment.BottomCenter).padding(12.dp).height(40.dp).clip(RoundedCornerShape(20.dp))
-                .background(if (selected) Color(0xFF141312) else Color.White.copy(alpha = 0.92f)).padding(horizontal = 14.dp),
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp).height(40.dp).clip(RoundedCornerShape(20.dp))
+                .background(if (selected) Color(0xFF141312) else Color.White.copy(alpha = 0.92f)).padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(label, style = Type.small.copy(color = if (selected) Color.White else Color(0xFF141312), fontWeight = FontWeight.SemiBold), maxLines = 1)
+            Text(
+                label, style = Type.small.copy(color = if (selected) Color.White else Color(0xFF141312), fontWeight = FontWeight.SemiBold),
+                maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
         }
     }
 }
