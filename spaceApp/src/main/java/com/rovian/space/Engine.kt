@@ -12,8 +12,11 @@ import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** The person's own settings. The key stays in this app's private storage (backups are off for this app). */
-class SpacePrefs(ctx: Context) {
+/**
+ * The person's own settings. A key typed here stays in this app's private storage (backups are off for this app);
+ * without one, The Space uses the Gemini key saved in Nebula, which every Rovian app shares.
+ */
+class SpacePrefs(private val ctx: Context) {
     private val sp = ctx.getSharedPreferences("space", Context.MODE_PRIVATE)
     var key: String
         get() = sp.getString("gemini_key", "").orEmpty()
@@ -21,7 +24,11 @@ class SpacePrefs(ctx: Context) {
     var model: String
         get() = sp.getString("model", DEFAULT_MODEL).orEmpty().ifBlank { DEFAULT_MODEL }
         set(v) = sp.edit().putString("model", v.trim()).apply()
-    val hasKey get() = key.length >= 20
+    /** The key a picture is made with: this app's own if one was typed here, else Nebula's. */
+    val activeKey: String get() = key.ifEmpty { NebulaKeys.gemini(ctx).orEmpty() }
+    /** It's using the key saved in Nebula. */
+    val fromNebula: Boolean get() = key.isEmpty() && activeKey.isNotEmpty()
+    val hasKey get() = activeKey.length >= 20
 
     companion object {
         /** Google's image model for the Gemini API. Settings can name another. */
@@ -39,7 +46,7 @@ class SpaceProblem(message: String) : Exception(message)
 class Engine(private val prefs: SpacePrefs) {
 
     suspend fun make(prompt: String, images: List<Bitmap> = emptyList()): Bitmap = withContext(Dispatchers.IO) {
-        if (!prefs.hasKey) throw SpaceProblem("Add your Gemini key in Settings first.")
+        if (!prefs.hasKey) throw SpaceProblem("Add your Gemini key in Nebula, or in Settings here.")
         val parts = JSONArray().put(JSONObject().put("text", prompt))
         images.forEach { bmp ->
             parts.put(JSONObject().put("inline_data", JSONObject().put("mime_type", "image/jpeg").put("data", jpegBase64(bmp))))
@@ -54,7 +61,7 @@ class Engine(private val prefs: SpacePrefs) {
             readTimeout = 120_000
             doOutput = true
             setRequestProperty("Content-Type", "application/json")
-            setRequestProperty("x-goog-api-key", prefs.key)
+            setRequestProperty("x-goog-api-key", prefs.activeKey)
         }
         try {
             conn.outputStream.use { it.write(body.toString().toByteArray()) }
