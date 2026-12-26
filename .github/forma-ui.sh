@@ -78,6 +78,7 @@ sleep 3
 kill -INT "$REC" 2>/dev/null; wait "$REC" 2>/dev/null || true
 sleep 2
 adb pull /sdcard/forma-ui.mp4 "$OUT/forma-ui.mp4" || true
-adb logcat -d -s AndroidRuntime:E RovianGlass:I HyperOH:I > "$OUT/logcat.txt" || true
+adb logcat -d -s AndroidRuntime:E RovianGlass:I HyperOH:I System.out:I > "$OUT/logcat.txt" || true
+grep "FormaUI" "$OUT/logcat.txt" | head -80 || true
 echo "---- crashes"
 grep -A 30 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -60 || true
