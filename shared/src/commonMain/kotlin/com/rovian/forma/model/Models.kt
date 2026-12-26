@@ -368,6 +368,8 @@ data class RovianApp(
     /** Where its Android releases are, if it has any yet ("owner/repo" on GitHub). */
     val repo: String? = null,
     val asset: String? = null,
+    /** The oldest Android it runs on (API level): Nebula and the Nude family need Android 10 (29). */
+    val minSdk: Int = 26,
 )
 
 /** Where an installed app came from, as Android records it. */
@@ -389,12 +391,12 @@ data class InstalledRovianApp(
 object RovianApps {
     /** Every Rovian Android app, by package. Forma itself isn't listed: it is the hub. */
     val all = listOf(
-        RovianApp("nebula", "Nebula", "com.nebula.assistant", "Assistant", "thysbango-star/nebula", "Nebula.apk"),
+        RovianApp("nebula", "Nebula", "com.nebula.assistant", "Assistant", "thysbango-star/nebula", "Nebula.apk", minSdk = 29),
         RovianApp("soreno", "Soreno", "com.rovian.soreno", "App store", "thysbango-star/Soreno", "Soreno.apk"),
-        RovianApp("defender", "Rovian Defender", "os.rovian.defender", "Security", "thysbango-star/Nude", "RovianDefender.apk"),
-        RovianApp("nude", "Nude Browser", "os.nude.browser", "Browser", "thysbango-star/Nude", "Nude-Android.apk"),
-        RovianApp("passgate", "PassGate", "os.rovian.passgate", "Passwords", "thysbango-star/Nude", "PassGate.apk"),
-        RovianApp("companion", "Nude Companion", "os.nude.companion", "Browser companion", "thysbango-star/Nude", "NudeCompanion.apk"),
+        RovianApp("defender", "Rovian Defender", "os.rovian.defender", "Security", "thysbango-star/Nude", "RovianDefender.apk", minSdk = 29),
+        RovianApp("nude", "Nude Browser", "os.nude.browser", "Browser", "thysbango-star/Nude", "Nude-Android.apk", minSdk = 29),
+        RovianApp("passgate", "PassGate", "os.rovian.passgate", "Passwords", "thysbango-star/Nude", "PassGate.apk", minSdk = 29),
+        RovianApp("companion", "Nude Companion", "os.nude.companion", "Browser companion", "thysbango-star/Nude", "NudeCompanion.apk", minSdk = 29),
         RovianApp("wave", "Wave", "app.wave.android", "Music"),
         RovianApp("capture", "Capture", "com.rovian.capture", "Photos"),
         RovianApp("mood", "Mood", "com.rovian.mood", "TV and mood"),

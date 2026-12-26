@@ -201,7 +201,6 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
 
     LaunchedEffect(ui.settle) {
         val target = ui.overlay
-        trace("settle -> $target v=${ui.velocity}")
         val v = ui.velocity
         if (target != Overlay.NONE) capture()
         if (target != Overlay.LIBRARY) focus.clearFocusSafely()
@@ -217,14 +216,12 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
     fun settleLibrary(pxPerSecond: Float) {
         val pv = -pxPerSecond / h
         val open = drag.lib + pv * 0.22f > 0.35f
-        trace("settle library v=$pxPerSecond at=${drag.lib} open=$open")
         drag.last = Overlay.LIBRARY; drag.mode = Overlay.NONE
         ui.open(if (open) Overlay.LIBRARY else Overlay.NONE, pv)
     }
     fun settleControl(pxPerSecond: Float) {
         val pv = pxPerSecond / ctlTravel
         val open = drag.ctl + pv * 0.22f > 0.5f
-        trace("settle control v=$pxPerSecond at=${drag.ctl} open=$open")
         drag.last = Overlay.CONTROL; drag.mode = Overlay.NONE
         ui.open(if (open) Overlay.CONTROL else Overlay.NONE, pv)
     }
@@ -232,10 +229,9 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
     fun begin(mode: Overlay) {
         if (drag.mode == mode) return
         drag.mode = mode; drag.lib = lib.value; drag.ctl = ctl.value
-        trace("begin $mode lib=${lib.value} ctl=${ctl.value}")
         capture()
     }
-    fun moveLibrary(dy: Float) { drag.lib = (drag.lib - dy / h).coerceIn(0f, 1f); trace("move library dy=$dy at=${drag.lib}"); scope.launch { lib.snapTo(drag.lib) } }
+    fun moveLibrary(dy: Float) { drag.lib = (drag.lib - dy / h).coerceIn(0f, 1f); scope.launch { lib.snapTo(drag.lib) } }
     fun moveControl(dy: Float) { drag.ctl = (drag.ctl + dy / ctlTravel).coerceIn(0f, 1f); scope.launch { ctl.snapTo(drag.ctl) } }
 
     val homeMove by rememberUpdatedState<(Float) -> Unit> { dy ->
@@ -413,9 +409,6 @@ private fun Modifier.verticalSwipe(enabled: Boolean, onMove: (Float) -> Unit, on
             onEnd(if (lifted) tracker.calculateVelocity().y else 0f)
         }
     }
-
-/** Gesture trace for the CI walk-through (System.out shows in logcat as I/System.out). */
-internal fun trace(line: String) = println("FormaUI: $line")
 
 private class DragState {
     /** What the current drag is moving (NONE between drags), and what the last one moved, for its fling. */

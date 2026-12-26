@@ -88,7 +88,12 @@ object GitHubInstaller {
         }
         @Suppress("DEPRECATION")
         val info = ctx.packageManager.getPackageArchiveInfo(part.path, 0)
-        if (info?.packageName != app.packageName) {
+        if (info == null) {
+            part.delete()
+            report(GetState(GetStep.FAILED, error = "This version of Android can't open ${app.name}. It may need a newer one."))
+            return@withContext false
+        }
+        if (info.packageName != app.packageName) {
             part.delete()
             report(GetState(GetStep.FAILED, error = "That file isn't ${app.name}, so Forma threw it away."))
             return@withContext false

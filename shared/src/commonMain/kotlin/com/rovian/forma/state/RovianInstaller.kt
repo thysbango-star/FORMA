@@ -19,8 +19,17 @@ class RovianInstaller(private val platform: FormaPlatform, private val scope: Co
 
     fun state(app: RovianApp): GetState = states[app.id] ?: GetState()
 
-    /** It has releases Forma can install, and this device can install apps. */
-    fun canGet(app: RovianApp): Boolean = app.repo != null && app.asset != null && platform.canInstallApps
+    /** This Android is new enough for it (always true off Android). */
+    fun supported(app: RovianApp): Boolean = platform.androidSdk == 0 || platform.androidSdk >= app.minSdk
+
+    /** It has releases Forma can install, this device can install apps, and its Android is new enough. */
+    fun canGet(app: RovianApp): Boolean = app.repo != null && app.asset != null && platform.canInstallApps && supported(app)
+
+    /** Android's version name for an API level, for "Needs Android 10". */
+    fun androidName(sdk: Int): String = when (sdk) {
+        26 -> "8"; 27 -> "8.1"; 28 -> "9"; 29 -> "10"; 30 -> "11"; 31 -> "12"; 32 -> "12L"; 33 -> "13"; 34 -> "14"; 35 -> "15"
+        else -> "$sdk"
+    }
 
     /** Downloads, checks and installs [app]. From [GetStep.ALLOW] or [GetStep.READY] it goes straight to installing. */
     fun get(app: RovianApp) {

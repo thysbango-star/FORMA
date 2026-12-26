@@ -222,19 +222,21 @@ private fun RovianList(store: FormaStore, apps: List<AppInfo>, nested: NestedScr
     val rows = remember(apps) {
         RovianApps.all.mapNotNull { r ->
             val have = apps.firstOrNull { it.packageName == r.packageName }
-            if (have != null || installer.canGet(r)) r to have else null
+            val tooOld = r.repo != null && !installer.supported(r)
+            if (have != null || installer.canGet(r) || tooOld) r to have else null
         }
     }
     LazyColumn(Modifier.fillMaxSize().nestedScroll(nested), contentPadding = PaddingValues(bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items(rows, key = { it.first.id }) { (r, have) ->
             LaunchedEffect(have != null) { if (have != null) installer.clear(r) }
-            RovianRow(r, have, installer.state(r), onOpen = { have?.let { store.launch(it); onLaunched() } }, onGet = { installer.get(r) })
+            val needs = if (have == null && !installer.supported(r)) "Needs Android ${installer.androidName(r.minSdk)}" else null
+            RovianRow(r, have, installer.state(r), needs, onOpen = { have?.let { store.launch(it); onLaunched() } }, onGet = { installer.get(r) })
         }
     }
 }
 
 @Composable
-private fun RovianRow(app: RovianApp, have: AppInfo?, state: GetState, onOpen: () -> Unit, onGet: () -> Unit) {
+private fun RovianRow(app: RovianApp, have: AppInfo?, state: GetState, needs: String?, onOpen: () -> Unit, onGet: () -> Unit) {
     val theme = LocalRovian.current
     val shape = RoundedCornerShape(24.dp)
     Row(
@@ -247,10 +249,11 @@ private fun RovianRow(app: RovianApp, have: AppInfo?, state: GetState, onOpen: (
             Text(app.name, style = Type.heading.copy(color = theme.ink), maxLines = 1, overflow = TextOverflow.Ellipsis)
             val failed = have == null && state.step == GetStep.FAILED
             Text(
-                if (failed) state.error ?: "That didn't work" else app.role,
+                if (failed) state.error ?: "That didn't work" else needs ?: app.role,
                 style = Type.small.copy(color = if (failed) Color(0xFFD93A2B) else theme.ink2), maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
+        if (needs != null) return@Row
         Spacer(Modifier.width(10.dp))
         val reduce = LocalReduceMotion.current
         val action = when {

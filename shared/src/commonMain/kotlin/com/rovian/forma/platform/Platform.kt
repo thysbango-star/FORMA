@@ -188,6 +188,9 @@ interface FormaPlatform {
     /** Whether this device can install apps that Forma downloads (Android). */
     val canInstallApps: Boolean get() = false
 
+    /** Android's API level (26 is Android 8.0); 0 off Android. */
+    val androidSdk: Int get() = 0
+
     /** Whether the current network is Wi-Fi or another unmetered one, so a large download costs no data. */
     val unmeteredNetwork: Boolean get() = false
 

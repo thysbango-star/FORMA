@@ -1105,6 +1105,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
         (host as? android.app.Activity)?.window?.let { GlassAndroid.capture(it, scale)?.asImageBitmap() }
 
     override val tablet: Boolean get() = ctx.resources.configuration.smallestScreenWidthDp >= 600
+    override val androidSdk: Int get() = Build.VERSION.SDK_INT
 
     // ---------------------------------------------------------------- apps from GitHub (Soreno comes with Forma)
 
