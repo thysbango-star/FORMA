@@ -256,10 +256,10 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
         }
     }
 
-    var warm by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { kotlinx.coroutines.delay(1200); warm = true }
-    val libraryVisible by remember { derivedStateOf { lib.value > 0.001f } }
-    val showLibrary = warm || libraryVisible
+    // Composed only while it shows: a hidden library would keep a search field that a keyboard or D-pad could
+    // focus (the on-screen keyboard then opens over Home). Swipes start on their first movement, so the first
+    // frame's work can't swallow one.
+    val showLibrary by remember { derivedStateOf { lib.value > 0.001f } }
     val showControl by remember { derivedStateOf { ctl.value > 0.001f } }
     var homeMenu by remember { mutableStateOf(false) }
 
@@ -310,8 +310,7 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
                         scaleX = sc; scaleY = sc
                         translationY = (1f - p) * 48.dp.toPx()
                     }
-                else Modifier.fillMaxSize().offset { IntOffset(0, ((1f - lib.value) * h).roundToInt()) }
-                    .graphicsLayer { alpha = if (lib.value > 0.001f) 1f else 0f },
+                else Modifier.fillMaxSize().offset { IntOffset(0, ((1f - lib.value) * h).roundToInt()) },
                 if (tablet) RoundedCornerShape(36.dp) else RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp),
                 overlay = true,
             ) {
@@ -368,7 +367,7 @@ private fun Veil(modifier: Modifier, onClose: () -> Unit) {
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Close the Control Centre", onClick = onClose),
     ) {
         if (Glass.overlay != null) Panel(Modifier.fillMaxSize(), androidx.compose.ui.graphics.RectangleShape, overlay = true)
-        Box(Modifier.fillMaxSize().background(theme.background.copy(alpha = if (Glass.overlay != null) 0.30f else 0.78f)))
+        Box(Modifier.fillMaxSize().background(theme.background.copy(alpha = if (Glass.overlay != null) 0.30f else 0.88f)))
     }
 }
 
