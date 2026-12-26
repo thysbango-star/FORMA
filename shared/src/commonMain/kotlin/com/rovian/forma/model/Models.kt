@@ -210,7 +210,6 @@ data class Prefs(
     val onboarded: Boolean = false,
     val themeId: String = "warm-white",
     val previousThemeId: String? = null,
-    val customThemes: List<com.rovian.forma.design.ThemeSpec> = emptyList(),
     val look: Look = Look.NATIVE,
     val iconAppearance: IconAppearance? = null,      // null = follow theme
     val iconOverrides: Map<String, IconAppearance> = emptyMap(),

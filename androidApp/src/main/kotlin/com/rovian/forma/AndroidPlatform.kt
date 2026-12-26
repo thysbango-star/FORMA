@@ -138,7 +138,7 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
     // HyperOH: the cache is sized to the phone's tier, and icons are decoded at the size they're shown at.
     private val iconCache = object : LruCache<String, IconLayers>(com.rovian.forma.perf.HyperOH.profile.iconCacheMb * 1024 * 1024) {
         override fun sizeOf(key: String, value: IconLayers): Int =
-            listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph, value.foregroundGlyph, value.fullBleed).sumOf { it.width * it.height * 4 }
+            listOfNotNull(value.full, value.background, value.foreground, value.monochrome, value.glyph, value.foregroundGlyph).sumOf { it.width * it.height * 4 }
     }
 
     init {
@@ -263,7 +263,6 @@ class AndroidPlatform(private val ctx: Context) : FormaPlatform {
                 val full = render(badged, iconPx * 5 / 6)
                 IconLayers(full = full, dominant = dominant(full), glyph = extractGlyph(render(d, 128).asAndroidBitmap()))
             }
-            layers.fullBleed   // rebuild flat icons edge to edge here, off the main thread, not on first draw
             iconCache.put(app.key, layers); layers
         } catch (_: Throwable) { null }
     }

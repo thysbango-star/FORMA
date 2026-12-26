@@ -3,10 +3,6 @@ package com.rovian.forma.state
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.rovian.forma.design.BuiltInThemes
-import com.rovian.forma.design.Motion
-import com.rovian.forma.design.ThemeSpec
-import com.rovian.forma.design.resolve
 import com.rovian.forma.model.Look
 import com.rovian.forma.model.AppInfo
 import com.rovian.forma.model.AppPair
@@ -95,60 +91,16 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
         persist()
     }
 
+    /** Applies the settings that live outside the UI (HyperOH). Forma's UI was removed on 26 December 2026. */
     fun applyMotion() {
-        Motion.reduced = prefs.reduceMotion || platform.systemReducedMotion()
-        Motion.intensity = if (Motion.reduced) 0f else prefs.motionIntensity * theme.motion
         com.rovian.forma.perf.HyperOH.enabled = prefs.hyperOH
-        val hyper = com.rovian.forma.perf.HyperOH.profile
-        Motion.durationScale = hyper.durationScale
-        Motion.stiffnessScale = hyper.stiffnessScale
     }
 
     fun wakeUp() { wake++ }
 
-    // ---- Themes -------------------------------------------------------------------------
-
-    val allThemes: List<ThemeSpec> get() = BuiltInThemes.all + prefs.customThemes
-    val theme: ThemeSpec get() = allThemes.firstOrNull { it.id == prefs.themeId } ?: BuiltInThemes.WarmWhite
-
-    /** Whether the phone (or Windows) is in dark mode; set by the UI, used by Follow the phone. */
-    var systemDark by mutableStateOf(false)
-
-    /** The theme as it is shown: the chosen theme in the person's Look (Spatial Glass light and dark). */
-    val activeTheme: ThemeSpec get() = theme.resolve(prefs.look, systemDark)
-
-    fun setLook(look: Look) {
-        if (look == prefs.look) return
-        updatePrefs { it.copy(look = look) }
-        publishTheme()
-    }
-
-    fun applyTheme(id: String) {
-        if (id == prefs.themeId) return
-        updatePrefs { it.copy(previousThemeId = it.themeId, themeId = id) }
-        publishTheme()
-    }
-
-    fun revertTheme() { prefs.previousThemeId?.let { applyTheme(it) } }
-    fun restoreDefaultTheme() = applyTheme(BuiltInThemes.WarmWhite.id)
-
-    fun saveCustomTheme(spec: ThemeSpec): ThemeSpec {
-        val s = if (BuiltInThemes.all.any { it.id == spec.id } || spec.id.isBlank()) spec.copy(id = "custom-" + newId(), basedOn = spec.id) else spec
-        updatePrefs { p -> p.copy(customThemes = p.customThemes.filterNot { it.id == s.id } + s) }
-        return s
-    }
-
-    fun deleteCustomTheme(id: String) {
-        updatePrefs { p -> p.copy(customThemes = p.customThemes.filterNot { it.id == id }, themeId = if (p.themeId == id) "rovian" else p.themeId) }
-    }
-
-    fun publishTheme() {
-        try { platform.publishTheme(FormaJson.encodeToString(ThemeSpec.serializer(), activeTheme)) } catch (_: Throwable) {}
-    }
-
     // ---- Icons --------------------------------------------------------------------------
 
-    val globalAppearance: IconAppearance get() = prefs.iconAppearance ?: theme.iconAppearance
+    val globalAppearance: IconAppearance get() = prefs.iconAppearance ?: IconAppearance.ORIGINAL
     fun appearanceFor(appKey: String): IconAppearance = prefs.iconOverrides[appKey] ?: globalAppearance
 
     fun setOverride(appKey: String, a: IconAppearance?) = updatePrefs {
@@ -247,7 +199,7 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
             profiles = profiles + com.rovian.forma.model.Profile(newId(), "My Home before Rovian Spatial", layout, prefs.themeId, prefs.iconAppearance, prefs.wallpaper, prefs.showLabels)
         }
         prefs = prefs.copy(
-            designVersion = 3, previousThemeId = prefs.themeId, themeId = BuiltInThemes.WarmWhite.id, iconAppearance = null,
+            designVersion = 3, previousThemeId = prefs.themeId, themeId = "warm-white", iconAppearance = null,
             island = false, nebulaEnabled = false, showLabels = false, iconSize = 1f,
             wallpaper = prefs.wallpaper.copy(kind = com.rovian.forma.model.WallpaperKind.THEME),
         )

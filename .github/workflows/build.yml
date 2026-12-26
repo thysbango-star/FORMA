@@ -24,11 +24,6 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - name: Design token check (no new colour literals outside the design system)
-        run: |
-          n=$(grep -rn "Color(0x" shared/src/commonMain/kotlin --include=*.kt | grep -v "/design/" | wc -l)
-          echo "Colour literals outside shared/design: $n (limit 29, lower it as screens move to tokens)"
-          test "$n" -le 29
       - name: Signing key
         # The Rovian release key lives only in secrets; without them the APK gets the build's throwaway key.
         env:
@@ -45,17 +40,13 @@ jobs:
           ROVIAN_KEY_PASSWORD: ${{ secrets.ROVIAN_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
+          # Forma's UI was removed (26 December 2026): its Android side is still compiled here, but not published.
           ./gradlew :androidApp:assembleRelease :bootupApp:testReleaseUnitTest :bootupApp:assembleRelease :workspaceApp:assembleRelease :spaceApp:testReleaseUnitTest :spaceApp:assembleRelease --stacktrace
       - name: Rename APK
         run: |
-          cp androidApp/build/outputs/apk/release/androidApp-release.apk Rovian-Forma.apk
           cp bootupApp/build/outputs/apk/release/bootupApp-release.apk Rovian-BootUp.apk
           cp workspaceApp/build/outputs/apk/release/workspaceApp-release.apk Rovian-Workspace.apk
           cp spaceApp/build/outputs/apk/release/spaceApp-release.apk Rovian-The-Space.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Rovian-Forma-APK
-          path: Rovian-Forma.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Rovian-BootUp-APK
@@ -68,135 +59,6 @@ jobs:
         with:
           name: Rovian-The-Space-APK
           path: Rovian-The-Space.apk
-
-  windows:
-    name: Windows EXE
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Build portable app
-        run: ./gradlew :desktopApp:createDistributable --stacktrace
-      - name: Zip portable app
-        shell: pwsh
-        run: Compress-Archive -Path "desktopApp/build/compose/binaries/main/app/*" -DestinationPath Rovian-Forma-Windows-Portable.zip
-      - name: Build installer
-        continue-on-error: true
-        run: ./gradlew :desktopApp:packageExe --stacktrace
-      - name: Collect installer
-        shell: pwsh
-        run: |
-          $exe = Get-ChildItem -Recurse desktopApp/build/compose/binaries/main/exe -Filter *.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if ($exe) { Copy-Item $exe.FullName Rovian-Forma-Setup.exe }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Rovian-Forma-Windows
-          path: |
-            Rovian-Forma-Windows-Portable.zip
-            Rovian-Forma-Setup.exe
-          if-no-files-found: warn
-
-  preview:
-    name: UI preview screenshots
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Run screenshot tour
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb fonts-inter >/dev/null || sudo apt-get install -y -qq xvfb >/dev/null
-          chmod +x gradlew
-          FORMA_TOUR=$PWD/tour timeout 1300 xvfb-run -a -s "-screen 0 1280x1024x24" ./gradlew :desktopApp:run --stacktrace || true
-          ls -la tour || true
-          cd tour && zip -q -r ../Rovian-UI-preview.zip . || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Rovian-UI-preview
-          path: Rovian-UI-preview.zip
-          if-no-files-found: warn
-      - name: Publish the screenshots to the ui-preview branch
-        # Like the films, so the screens of every build can be looked at in the repository itself.
-        if: always()
-        run: |
-          test -d tour || exit 0
-          mkdir -p /tmp/preview && cp -r tour/. /tmp/preview/ && cd /tmp/preview
-          git init -q -b ui-preview
-          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
-          git add . && git commit -q -m "Screenshots from ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ui-preview
-      - name: Spatial Glass contrast check
-        run: |
-          test -f tour/contrast.txt || { echo "contrast report missing"; ls tour; exit 1; }
-          cat tour/contrast.txt
-          if grep -q FAIL tour/contrast.txt; then echo "A glass material is below its contrast floor"; exit 1; fi
-
-  android-smoke:
-    name: Android emulator smoke test (API ${{ matrix.api }}, ${{ matrix.profile }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        # Android 14, Android 8.0 (the oldest version Forma supports), and a tablet on Android 14.
-        api: [ 34, 26 ]
-        profile: [ pixel_6 ]
-        include:
-          - api: 34
-            profile: pixel_tablet
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Build x86_64 APK
-        run: |
-          chmod +x gradlew
-          ./gradlew :androidApp:assembleRelease -Pabi=x86_64
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Run on emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          GH_TOKEN: ${{ github.token }}   # GitHub's API limits unsigned requests; EXO's test downloads three apps
-        with:
-          api-level: ${{ matrix.api }}
-          target: google_apis
-          arch: x86_64
-          profile: ${{ matrix.profile }}
-          disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash .github/smoke.sh
-      - uses: actions/upload-artifact@v4
-        if: always() && matrix.api == 34 && matrix.profile == 'pixel_6'
-        with:
-          name: Rovian-Android-preview
-          path: Rovian-Android-preview.zip
-          if-no-files-found: warn
-      - name: Publish the emulator screenshots to a branch
-        # android-preview for Android 14, android-preview-26 for Android 8.0.
-        if: always()
-        env:
-          BRANCH: ${{ matrix.profile == 'pixel_tablet' && 'android-preview-tablet' || (matrix.api == 34 && 'android-preview' || format('android-preview-{0}', matrix.api)) }}
-        run: |
-          test -d android-preview || exit 0
-          mkdir -p /tmp/apreview && cp -r android-preview/. /tmp/apreview/ && cd /tmp/apreview
-          git init -q -b "$BRANCH"
-          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
-          git add . && git commit -q -m "Emulator screenshots (API ${{ matrix.api }}) from ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
 
   bootup-smoke:
     # BootUp on Android 8.0, the platform it's built for: open its screens, turn the startup on, then restart the
@@ -244,20 +106,22 @@ jobs:
 
   release:
     name: Publish latest build
-    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.android.result == 'success' && needs.windows.result == 'success'
-    needs: [ android, windows, preview, android-smoke ]
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.android.result == 'success'
+    needs: [ android, bootup-smoke ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
-      - name: Remove old assets
+      - name: Replace only what this build made
+        # Assets this build didn't make stay as they are (Rovian-Forma.apk and the Windows downloads are the last
+        # builds with Forma's UI, from 24 December 2026).
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for id in $(gh api repos/${{ github.repository }}/releases/tags/latest --jq '.assets[].id' 2>/dev/null); do
-            gh api -X DELETE repos/${{ github.repository }}/releases/assets/$id || true
+          gh api repos/${{ github.repository }}/releases/tags/latest --jq '.assets[] | "\(.id) \(.name)"' 2>/dev/null | while read -r id name; do
+            if [ -e "out/$name" ]; then gh api -X DELETE repos/${{ github.repository }}/releases/assets/$id || true; fi
           done
       - uses: softprops/action-gh-release@v2
         with:
@@ -266,12 +130,10 @@ jobs:
           prerelease: true
           make_latest: true
           body: |
-            Automatic build from ${{ github.sha }}.
-            - **Rovian-Forma.apk**: install on the Samsung Galaxy (allow installs from your browser or file manager).
+            Automatic build from ${{ github.sha }} (BootUp, Rovian Workspace and The Space).
+            - **Rovian-Forma.apk**: the last Forma with its UI (24 December 2026). Forma's UI has since been removed; a new one is to come.
             - **Rovian-BootUp.apk**: BootUp, the Rovian startup after your phone starts, plus device care (built for Android 8).
             - **Rovian-Workspace.apk**: Rovian Workspace (documents, designs, slides, photos and video) as an app.
             - **Rovian-The-Space.apk**: The Space, Rovian's playground: pictures from ideas, styles and people, and new emoji (uses your own Gemini key).
-            - **Rovian-Forma-Setup.exe**: Windows installer. **Rovian-Forma-Windows-Portable.zip**: unzip and run "Rovian Forma.exe".
-            - **Rovian-UI-preview.zip**: screenshots of every major screen from this build (desktop renderer).
-            - **Rovian-Android-preview.zip**: screenshots and crash log from an Android emulator run of this build.
+            - **Rovian-Forma-Setup.exe**, **Rovian-Forma-Windows-Portable.zip**, **Rovian-UI-preview.zip**, **Rovian-Android-preview.zip**: from the last build with Forma's UI (24 December 2026).
           files: out/*
