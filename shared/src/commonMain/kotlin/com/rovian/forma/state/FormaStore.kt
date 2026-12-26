@@ -98,6 +98,21 @@ class FormaStore(val platform: FormaPlatform, private val scope: CoroutineScope,
 
     fun wakeUp() { wake++ }
 
+    /** Rovian apps from their GitHub releases: the App library's Rovian tab gets and installs them. */
+    val installer = RovianInstaller(platform, scope)
+
+    /** The installed copy of a Rovian app, if there is one. */
+    fun installedRovian(id: String): AppInfo? {
+        val app = com.rovian.forma.model.RovianApps.all.firstOrNull { it.id == id } ?: return null
+        return platform.apps.value.firstOrNull { it.packageName == app.packageName }
+    }
+
+    /** Opens a Rovian app; false when it isn't installed yet. */
+    fun openRovian(id: String): Boolean {
+        val app = installedRovian(id) ?: return false
+        launch(app); return true
+    }
+
     // ---- Icons --------------------------------------------------------------------------
 
     val globalAppearance: IconAppearance get() = prefs.iconAppearance ?: IconAppearance.ORIGINAL

@@ -208,6 +208,8 @@ enum class ClockStyle(val label: String) {
 @Serializable
 data class Prefs(
     val onboarded: Boolean = false,
+    /** Home shows Rovian's liquid wallpaper instead of the phone's own. Off by default: the person's wallpaper stays. */
+    val rovianWallpaper: Boolean = false,
     val themeId: String = "warm-white",
     val previousThemeId: String? = null,
     val look: Look = Look.NATIVE,

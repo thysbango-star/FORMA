@@ -16,7 +16,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.setContent
 import com.rovian.forma.state.FormaStore
+import com.rovian.forma.ui.FormaApp
+import com.rovian.forma.ui.FormaUi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,6 +29,8 @@ import java.io.File
 class FormaApplication : Application() {
     lateinit var platform: AndroidPlatform
     lateinit var store: FormaStore
+    /** What's open over Home; lives here so rotation and theme changes keep it. */
+    val ui = FormaUi()
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     override fun onCreate() {
@@ -44,9 +49,8 @@ class FormaApplication : Application() {
 }
 
 /**
- * Forma's Home activity, with its UI removed (26 December 2026). What stays is the Android side a new UI builds
- * on: the app list and launching, widgets, notifications, permissions and roles, HyperOH, and the EXO contract.
- * Until a new UI is written here, Home shows the wallpaper only.
+ * Forma's Home activity: the new UI (Home, the App library with Rovian's installer, the Control Centre), drawn
+ * over the phone's own wallpaper, on the glass and colour engines.
  */
 class MainActivity : ComponentActivity(), ActivityHost {
     private val app get() = application as FormaApplication
@@ -92,10 +96,17 @@ class MainActivity : ComponentActivity(), ActivityHost {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             // As Home there is nowhere to go back to; opened as an app, Back leaves.
             override fun handleOnBackPressed() {
+                if (app.ui.back()) return
                 if (!isDefaultHome()) { isEnabled = false; onBackPressedDispatcher.onBackPressed(); isEnabled = true }
             }
         })
-        // The new UI goes here (setContent { ... }).
+        setContent { FormaApp(app.store, app.ui) }
+    }
+
+    /** The Home button while Forma is already showing: close whatever is open, as a Home screen should. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.hasCategory(Intent.CATEGORY_HOME)) app.ui.home()
     }
 
     private fun isDefaultHome() = app.platform.isDefaultHome() == true

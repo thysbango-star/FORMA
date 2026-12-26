@@ -29,6 +29,10 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
+        // Renders Forma's screens to pictures on a desktop JVM (ImageComposeScene), so CI can show the UI.
+        val desktopTest by getting {
+            dependencies { implementation(compose.desktop.currentOs) }
+        }
     }
 }
 

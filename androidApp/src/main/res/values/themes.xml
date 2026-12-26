@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Rovian" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/obsidian</item>
+        <!-- Home shows the phone's own wallpaper behind Forma; the person's wallpaper is never replaced. -->
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
