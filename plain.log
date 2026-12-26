@@ -1,0 +1,4 @@
+--------- beginning of main
+--------- beginning of system
+12-26 11:24:19.661  4618  4618 I HyperOH : tier=LEGACY mem=1999MB lowRam=false sdk=26 safeMode=false
+12-26 11:24:34.401  4618  4618 I GlassLab: RESULT {"mode":"plain","seconds":12,"sdk":26,"device":"Android SDK built for x86_64","hyperTier":"LEGACY","refreshHz":60.000003814697266,"source":"system wallpaper","frames":211,"fps":17.6,"p50Ms":153.8,"p90Ms":180.9,"p95Ms":202.4,"p99Ms":245.6,"maxMs":271.7,"overBudgetShare":100,"slowShare":100,"overlayFrostMs":[],"glassTier":"FROSTED"}

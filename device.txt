@@ -1,0 +1,4 @@
+Android 8.0.0 (API 26)
+Physical size: 1080x2400
+Physical density: 420
+MemTotal:        2046988 kB
