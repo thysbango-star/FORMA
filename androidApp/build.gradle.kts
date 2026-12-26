@@ -46,10 +46,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             isDebuggable = false
         }
-        // The release build plus the glass lab (src/benchmark), signed with the build's throwaway key. Only CI
-        // builds it, to measure the glass engine on an Android 8 emulator; it's never published.
+        // The release build as its own app, "Glass lab" (src/benchmark), signed with the build's throwaway key. CI
+        // builds it to measure the glass engine on an Android 8 emulator, and it installs next to Forma on a real
+        // phone or tablet for real numbers. Never published.
         create("benchmark") {
             initWith(getByName("release"))
+            applicationIdSuffix = ".lab"
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
             isDebuggable = false

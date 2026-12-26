@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # the lab's results go to the glass-lab-preview branch
 
 concurrency:
   group: glass-${{ github.ref }}
@@ -72,3 +72,12 @@ jobs:
         with:
           name: glass-lab-android-8
           path: glass-lab
+      - name: Publish the results to a branch
+        if: always()
+        run: |
+          test -d glass-lab || exit 0
+          mkdir -p /tmp/gl && cp -r glass-lab/. /tmp/gl/ && cd /tmp/gl
+          git init -q -b glass-lab-preview
+          git config user.name "Rovian CI"; git config user.email "ci@rovian.local"
+          git add . && git commit -q -m "Glass lab on Android 8 from ${GITHUB_SHA}" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" glass-lab-preview

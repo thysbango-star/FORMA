@@ -4,12 +4,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
@@ -17,6 +19,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -69,6 +72,13 @@ data class GlassStyle(
     }
 }
 
+/**
+ * The frost the nearest glass panel around this one already shows. Glass on glass never frosts twice: a panel
+ * inside one with the same backdrop draws only its tint and rim, which reads as a raised module on the glass
+ * beneath (and saves the most expensive layer).
+ */
+private val LocalGlassBackdrop = staticCompositionLocalOf<Backdrop?> { null }
+
 /** Where a panel sits in the window, written on layout and read only while drawing. */
 @Stable
 private class GlassSpot {
@@ -98,6 +108,8 @@ fun GlassSurface(
 ) {
     val spot = remember { GlassSpot() }
     val tier = Glass.tier
+    val beneath = LocalGlassBackdrop.current
+    val frostHere = backdrop != null && backdrop !== beneath
     val lighter = HyperOH.lightened || HyperOH.tier == HyperTier.LEGACY
     val f = frost.coerceIn(0f, 1f)
     Box(
@@ -110,8 +122,14 @@ fun GlassSurface(
             }
             .drawWithCache {
                 val outline = shape.createOutline(size, layoutDirection, this)
-                val tintBrush = Brush.verticalGradient(listOf(style.top, style.bottom))
-                val sheenBrush = Brush.verticalGradient(0f to style.sheen, 0.45f to Color.Transparent)
+                // Tint and sheen in one gradient: one layer less to fill on every frame.
+                val tintBrush = Brush.verticalGradient(
+                    0f to style.sheen.compositeOver(style.top),
+                    0.45f to lerp(style.top, style.bottom, 0.45f),
+                    1f to style.bottom,
+                )
+                val flat = tintColor(style)
+                val flatBrush = Brush.verticalGradient(0f to style.sheen.compositeOver(flat), 0.45f to flat, 1f to flat)
                 val rimBrush = Brush.linearGradient(
                     listOf(style.rimLight, style.rimShade, style.rimLight.copy(alpha = style.rimLight.alpha * 0.5f)),
                     start = Offset.Zero, end = Offset(size.width, size.height),
@@ -121,21 +139,24 @@ fun GlassSurface(
                     if (f > 0f) {
                         when (tier) {
                             GlassTier.SOLID -> drawRect(style.solid, alpha = f)
-                            GlassTier.TINT -> drawRect(tintColor(style), alpha = f)
+                            GlassTier.TINT -> drawRect(flatBrush, alpha = f)
                             GlassTier.FROSTED -> {
                                 val b = backdrop
-                                if (b != null) drawBackdrop(b, spot.x, spot.y, Glass.scroll, f) else drawRect(tintColor(style), alpha = f)
-                                drawRect(tintBrush, alpha = f)
+                                when {
+                                    b == null && beneath == null -> drawRect(flatBrush, alpha = f)
+                                    frostHere && b != null -> { drawBackdrop(b, spot.x, spot.y, Glass.scroll, f); drawRect(tintBrush, alpha = f) }
+                                    else -> drawRect(tintBrush, alpha = f)
+                                }
                             }
                         }
-                        if (tier != GlassTier.SOLID) drawRect(sheenBrush, alpha = f)
                     }
                     drawContent()
                     if (f > 0f) drawOutline(outline, rimBrush, alpha = f, style = rim)
                 }
             },
-        content = content,
-    )
+    ) {
+        CompositionLocalProvider(LocalGlassBackdrop provides (if (frostHere) backdrop else beneath)) { content() }
+    }
 }
 
 /** [GlassTier.TINT]: the wallpaper's colour lifted toward white (or black in dark mode); neutral if unknown. */

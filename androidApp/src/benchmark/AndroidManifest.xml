@@ -1,11 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application>
-        <!-- The glass lab: CI opens it with adb in each mode and reads the frame times it logs. Benchmark builds only. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The glass lab is its own app (com.rovian.forma.lab), so it installs next to Forma: none of Forma's Home,
+         EXO provider, permission or notification access comes with it. -->
+    <permission android:name="com.rovian.exo.permission.READ_THEME" tools:node="remove" />
+
+    <application android:label="Glass lab" tools:replace="android:label">
+        <activity android:name=".MainActivity" tools:node="remove" />
+        <service android:name=".NotificationListener" tools:node="remove" />
+        <provider android:name=".ThemeProvider" tools:node="remove" />
+        <provider android:name="androidx.core.content.FileProvider" tools:node="remove" />
+
+        <!-- Opened from the app list it runs every mode and shows the results; CI opens one mode at a time with adb. -->
         <activity
             android:name=".GlassLabActivity"
             android:exported="true"
+            android:label="Glass lab"
             android:theme="@style/Theme.Rovian"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

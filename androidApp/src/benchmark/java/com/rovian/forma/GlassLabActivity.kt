@@ -1,5 +1,9 @@
 package com.rovian.forma
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.key
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -87,11 +91,13 @@ import kotlin.math.roundToInt
 private const val TAG = "GlassLab"
 
 /**
- * The glass lab: a test screen for the glass engine, only in benchmark builds (never published). It puts glass
- * over the wallpaper the way Home will (a widget, a sliding sheet, a floating tab bar with a sliding lens, and
- * something opening over it every few seconds), measures every rendered frame, and logs one RESULT line.
+ * The glass lab: a test screen for the glass engine, only in benchmark builds (a separate app, "Glass lab", never
+ * published). It puts glass over the wallpaper the way Home will (a widget, a sliding sheet, a floating tab bar
+ * with a sliding lens, and something opening over it every few seconds), measures every rendered frame, and logs
+ * one RESULT line per mode.
  *
- *   adb shell am start -n com.rovian.forma/.GlassLabActivity --es mode frosted --ei seconds 12
+ * Opened from the app list, it runs all three modes and shows the results. CI opens one mode at a time:
+ *   adb shell am start -n com.rovian.forma.lab/com.rovian.forma.GlassLabActivity --es mode frosted --ei seconds 12
  *
  * Modes: frosted (the engine), tint (as when Android won't share the wallpaper), plain (the same screen with flat
  * see-through panels and no glass, to compare with).
@@ -102,28 +108,55 @@ class GlassLabActivity : ComponentActivity() {
     @Volatile private var measuring = false
     private var thread: HandlerThread? = null
     private var listener: Window.OnFrameMetricsAvailableListener? = null
-    private val result = JSONObject()
-    private val overlayMs = JSONArray()
+    private var result = JSONObject()
+    private var overlayMs = JSONArray()
+    private val results = mutableListOf<JSONObject>()
+    private var modes = listOf("frosted")
+    private var index = 0
+    private var seconds = 12
+    private var suite = false
+    private val mode = mutableStateOf("")
+    private val report = mutableStateOf<List<String>?>(null)
+    private val askWallpaper = registerForActivityResult(ActivityResultContracts.RequestPermission()) { runNext() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        val mode = intent.getStringExtra("mode") ?: "frosted"
-        val seconds = intent.getIntExtra("seconds", 12).coerceIn(3, 120)
+        val single = intent.getStringExtra("mode")
+        suite = single == null
+        modes = if (single != null) listOf(single) else listOf("plain", "tint", "frosted")
+        seconds = intent.getIntExtra("seconds", if (suite) 10 else 12).coerceIn(3, 120)
         val dark = intent.getBooleanExtra("dark", false)
+        setContent {
+            val m = mode.value
+            if (m.isNotEmpty()) key(m) {
+                GlassLab(
+                    mode = m, dark = dark, window = window,
+                    note = { k, v -> synchronized(this) { result.put(k, v) } },
+                    overlayDone = { ms -> synchronized(this) { overlayMs.put(ms) } },
+                )
+            }
+            report.value?.let { lines -> Report(lines, dark) }
+        }
+        // Opened by hand on Android 8.1 to 12, ask once to read the wallpaper (that's all the permission is for).
+        val needsAsk = suite && Build.VERSION.SDK_INT in 27..32 &&
+            checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+        if (needsAsk) askWallpaper.launch(Manifest.permission.READ_EXTERNAL_STORAGE) else runNext()
+    }
+
+    private fun runNext() {
+        if (isFinishing) return
         Glass.wallpaper = null
         Glass.closeOverlay()
+        frameCount = 0
         @Suppress("DEPRECATION")
         val hz = windowManager.defaultDisplay.refreshRate.toDouble()
-        result.put("mode", mode).put("seconds", seconds).put("sdk", Build.VERSION.SDK_INT).put("device", Build.MODEL)
-            .put("hyperTier", HyperOH.tier.name).put("refreshHz", hz)
-        setContent {
-            GlassLab(
-                mode = mode, dark = dark, window = window,
-                note = { k, v -> synchronized(result) { result.put(k, v) } },
-                overlayDone = { ms -> synchronized(result) { overlayMs.put(ms) } },
-            )
+        synchronized(this) {
+            result = JSONObject().put("mode", modes[index]).put("seconds", seconds).put("sdk", Build.VERSION.SDK_INT)
+                .put("device", Build.MODEL).put("hyperTier", HyperOH.tier.name).put("refreshHz", hz)
+            overlayMs = JSONArray()
         }
+        mode.value = modes[index]
         val warmUp = 2500L
         window.decorView.postDelayed({ startMeasuring() }, warmUp)
         window.decorView.postDelayed({ stopAndReport() }, warmUp + seconds * 1000L)
@@ -147,15 +180,15 @@ class GlassLabActivity : ComponentActivity() {
         listener?.let { l -> runCatching { window.removeOnFrameMetricsAvailableListener(l) } }
         listener = null
         thread?.quitSafely()
+        thread = null
         val n = frameCount
         val ms = DoubleArray(n) { frameNs[it] / 1_000_000.0 }
         ms.sort()
         fun pct(p: Double) = if (n == 0) 0.0 else ms[((n - 1) * p).roundToInt()]
         fun r1(v: Double) = (v * 10).roundToInt() / 10.0
-        val line = synchronized(result) {
+        val done = synchronized(this) {
             val hz = result.optDouble("refreshHz", 60.0).takeIf { it in 20.0..240.0 } ?: 60.0
             val budget = 1000.0 / hz
-            val seconds = result.getInt("seconds")
             result.put("frames", n)
                 .put("fps", r1(n / seconds.toDouble()))
                 .put("p50Ms", r1(pct(0.50))).put("p90Ms", r1(pct(0.90))).put("p95Ms", r1(pct(0.95))).put("p99Ms", r1(pct(0.99)))
@@ -164,11 +197,47 @@ class GlassLabActivity : ComponentActivity() {
                 .put("slowShare", r1(if (n == 0) 0.0 else 100.0 * ms.count { it > budget * 1.5 } / n))
                 .put("overlayFrostMs", overlayMs)
                 .put("glassTier", Glass.tier.name)
-            result.toString()
+            result
         }
+        val line = done.toString()
         Log.i(TAG, "RESULT $line")
-        runCatching { File(filesDir, "glasslab-${result.optString("mode")}.json").writeText(line) }
-        window.decorView.postDelayed({ finish() }, 600)
+        runCatching { File(filesDir, "glasslab-${done.optString("mode")}.json").writeText(line) }
+        results += done
+        index++
+        when {
+            index < modes.size -> runNext()
+            suite -> report.value = reportLines(results)   // the frosted screen keeps moving behind it
+            else -> window.decorView.postDelayed({ finish() }, 600)
+        }
+    }
+
+    private fun reportLines(all: List<JSONObject>): List<String> {
+        val names = mapOf("plain" to "Flat panels", "tint" to "Tinted glass", "frosted" to "Frosted glass")
+        val out = mutableListOf("Android ${Build.VERSION.RELEASE} · ${Build.MODEL} · HyperOH ${HyperOH.tier.label}")
+        for (r in all) {
+            out += "${names[r.optString("mode")] ?: r.optString("mode")}: ${r.optDouble("fps")} frames a second, " +
+                "half under ${r.optDouble("p50Ms")} ms, 9 in 10 under ${r.optDouble("p90Ms")} ms"
+        }
+        all.firstOrNull { it.has("wallpaperFrostMs") }?.let { out += "Frosting the wallpaper (once): ${it.optLong("wallpaperFrostMs")} ms, from the ${it.optString("source")}" }
+        all.firstOrNull { (it.optJSONArray("overlayFrostMs")?.length() ?: 0) > 0 }?.let {
+            val a = it.getJSONArray("overlayFrostMs")
+            out += "Frosting Home under an overlay: " + (0 until a.length()).joinToString(", ") { i -> "${a.getLong(i)} ms" }
+        }
+        return out
+    }
+}
+
+/** The lab's results, on glass over the wallpaper, when it was opened by hand. */
+@Composable
+private fun Report(lines: List<String>, dark: Boolean) {
+    val ink = if (dark) Color(0xFFF5F2EF) else Color(0xFF141312)
+    Box(Modifier.fillMaxSize().padding(20.dp), contentAlignment = Alignment.Center) {
+        GlassSurface(Modifier.fillMaxWidth(), RoundedCornerShape(32.dp), if (dark) GlassStyle.Dark else GlassStyle.Light) {
+            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Glass lab", color = ink, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                lines.forEach { Text(it, color = ink, fontSize = 15.sp) }
+            }
+        }
     }
 }
 

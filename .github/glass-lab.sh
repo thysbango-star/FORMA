@@ -16,7 +16,7 @@ cat "$OUT/device.txt"
 adb shell input keyevent 82 || true
 for mode in plain tint frosted; do
   adb logcat -c
-  adb shell am start -W -n com.rovian.forma/.GlassLabActivity --es mode "$mode" --ei seconds 12
+  adb shell am start -W -n com.rovian.forma.lab/com.rovian.forma.GlassLabActivity --es mode "$mode" --ei seconds 12
   REC=""
   if [ "$mode" = frosted ]; then
     adb shell screenrecord --time-limit 14 /sdcard/glass-frosted.mp4 &
