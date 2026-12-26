@@ -47,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -85,6 +86,7 @@ fun LibrarySheet(
     onTab: (LibraryTab) -> Unit,
     focusSearch: Int,
     nested: NestedScrollConnection,
+    active: Boolean = true,
     onLaunched: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -92,7 +94,13 @@ fun LibrarySheet(
     val apps by store.platform.apps.collectAsState()
     var query by remember { mutableStateOf("") }
     val focus = remember { FocusRequester() }
-    LaunchedEffect(focusSearch) { if (focusSearch > 0) try { focus.requestFocus() } catch (_: Throwable) {} }
+    // Search was asked for (the Search pill): focus the field once, when the library is open.
+    var focusedFor by remember { mutableIntStateOf(0) }
+    LaunchedEffect(focusSearch, active) {
+        if (active && focusSearch != focusedFor) { focusedFor = focusSearch; try { focus.requestFocus() } catch (_: Throwable) {} }
+    }
+    // Closing the library clears what was typed, so it opens fresh next time.
+    LaunchedEffect(active) { if (!active) query = "" }
     val shown = remember(apps, query, store.prefs.hiddenApps) {
         val q = query.trim()
         store.visibleApps().filter { q.isEmpty() || it.label.contains(q, ignoreCase = true) }.sortedBy { it.label.lowercase() }
@@ -103,7 +111,7 @@ fun LibrarySheet(
         Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.size(40.dp, 5.dp).clip(CircleShape).background(theme.ink.copy(alpha = 0.18f)))
         }
-        SearchField(query, { query = it; if (it.isNotBlank() && tab != LibraryTab.ALL) onTab(LibraryTab.ALL) }, focus) {
+        SearchField(query, { query = it; if (it.isNotBlank() && tab != LibraryTab.ALL) onTab(LibraryTab.ALL) }, focus, active) {
             shown.singleOrNull()?.let { store.launch(it); onLaunched() }
         }
         Spacer(Modifier.height(12.dp))
@@ -117,7 +125,7 @@ fun LibrarySheet(
 }
 
 @Composable
-private fun SearchField(query: String, onChange: (String) -> Unit, focus: FocusRequester, onGo: () -> Unit) {
+private fun SearchField(query: String, onChange: (String) -> Unit, focus: FocusRequester, enabled: Boolean, onGo: () -> Unit) {
     val theme = LocalRovian.current
     val shape = RoundedCornerShape(25.dp)
     Row(
@@ -131,6 +139,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit, focus: FocusR
             BasicTextField(
                 query, onChange,
                 Modifier.fillMaxWidth().focusRequester(focus),
+                enabled = enabled,
                 textStyle = Type.body.copy(color = theme.ink),
                 singleLine = true,
                 cursorBrush = SolidColor(theme.accentVivid),

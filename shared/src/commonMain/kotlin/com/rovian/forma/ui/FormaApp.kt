@@ -207,7 +207,7 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
 
     fun settleLibrary(pxPerSecond: Float) {
         val pv = -pxPerSecond / h
-        val open = drag.lib + pv * 0.22f > 0.5f
+        val open = drag.lib + pv * 0.22f > 0.35f
         drag.last = Overlay.LIBRARY; drag.mode = Overlay.NONE
         ui.open(if (open) Overlay.LIBRARY else Overlay.NONE, pv)
     }
@@ -256,10 +256,13 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
         }
     }
 
-    // Composed only while it shows: a hidden library would keep a search field that a keyboard or D-pad could
-    // focus (the on-screen keyboard then opens over Home). Swipes start on their first movement, so the first
-    // frame's work can't swallow one.
-    val showLibrary by remember { derivedStateOf { lib.value > 0.001f } }
+    // The library is composed out of sight once Home has settled, so the first swipe up never waits for it (on an
+    // Android 8 tablet that first composition took longer than the swipe). Its search field stays switched off
+    // until the library is open, so a keyboard or D-pad can't focus it and pull the on-screen keyboard over Home.
+    var warm by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(1200); warm = true }
+    val libraryVisible by remember { derivedStateOf { lib.value > 0.001f } }
+    val showLibrary = warm || libraryVisible
     val showControl by remember { derivedStateOf { ctl.value > 0.001f } }
     var homeMenu by remember { mutableStateOf(false) }
 
@@ -310,13 +313,14 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
                         scaleX = sc; scaleY = sc
                         translationY = (1f - p) * 48.dp.toPx()
                     }
-                else Modifier.fillMaxSize().offset { IntOffset(0, ((1f - lib.value) * h).roundToInt()) },
+                else Modifier.fillMaxSize().offset { IntOffset(0, ((1f - lib.value) * h).roundToInt()) }
+                    .graphicsLayer { alpha = if (lib.value > 0.001f) 1f else 0f },
                 if (tablet) RoundedCornerShape(36.dp) else RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp),
                 overlay = true,
             ) {
                 Box(Modifier.fillMaxSize().then(if (tablet) Modifier.padding(top = 4.dp) else Modifier.windowInsetsPadding(WindowInsets.safeDrawing))) {
                     LibrarySheet(
-                        store, ui.tab, { ui.tab = it }, ui.focusSearch, nested,
+                        store, ui.tab, { ui.tab = it }, ui.focusSearch, nested, active = ui.overlay == Overlay.LIBRARY,
                         onLaunched = { ui.open(Overlay.NONE) },
                         modifier = Modifier.draggable(
                             libraryDrag, Orientation.Vertical,
