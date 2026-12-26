@@ -14,6 +14,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.verticalDrag
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -230,9 +238,12 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
     fun moveLibrary(dy: Float) { drag.lib = (drag.lib - dy / h).coerceIn(0f, 1f); trace("move library dy=$dy at=${drag.lib}"); scope.launch { lib.snapTo(drag.lib) } }
     fun moveControl(dy: Float) { drag.ctl = (drag.ctl + dy / ctlTravel).coerceIn(0f, 1f); scope.launch { ctl.snapTo(drag.ctl) } }
 
-    val homeDrag = rememberDraggableState { dy ->
+    val homeMove by rememberUpdatedState<(Float) -> Unit> { dy ->
         if (drag.mode == Overlay.NONE) begin(if (dy < 0) Overlay.LIBRARY else Overlay.CONTROL)
         if (drag.mode == Overlay.LIBRARY) moveLibrary(dy) else moveControl(dy)
+    }
+    val homeEnd by rememberUpdatedState<(Float) -> Unit> { v ->
+        when (drag.mode) { Overlay.LIBRARY -> settleLibrary(v); Overlay.CONTROL -> settleControl(v); Overlay.NONE -> Unit }
     }
     val libraryDrag = rememberDraggableState { dy -> begin(Overlay.LIBRARY); moveLibrary(dy) }
     val controlDrag = rememberDraggableState { dy -> begin(Overlay.CONTROL); moveControl(dy) }
@@ -284,10 +295,7 @@ private fun Stage(store: FormaStore, ui: FormaUi, screen: IntSize) {
                     scaleX = s; scaleY = s
                     alpha = 1f - 0.9f * lib.value
                 }
-                .draggable(
-                    homeDrag, Orientation.Vertical, enabled = ui.overlay == Overlay.NONE,
-                    onDragStopped = { v -> when (drag.mode) { Overlay.LIBRARY -> settleLibrary(v); Overlay.CONTROL -> settleControl(v); Overlay.NONE -> Unit } },
-                )
+                .verticalSwipe(ui.overlay == Overlay.NONE, { homeMove(it) }, { homeEnd(it) })
                 .combinedClickable(
                     interactionSource = remember { MutableInteractionSource() }, indication = null,
                     onLongClickLabel = "Home options", onLongClick = { homeMenu = true }, onClick = {},
@@ -378,6 +386,33 @@ private fun Veil(modifier: Modifier, onClose: () -> Unit) {
         Box(Modifier.fillMaxSize().background(theme.background.copy(alpha = if (Glass.overlay != null) 0.30f else 0.88f)))
     }
 }
+
+/**
+ * Up and down swipes on Home, following the finger. Unlike a plain drag it also counts the movement that arrives
+ * with the lift: on a busy frame (an Android 8 tablet drawing the library for the first time) Android batches the
+ * rest of a quick swipe into the lift, and a drag that ignored it would see only the first few millimetres.
+ */
+private fun Modifier.verticalSwipe(enabled: Boolean, onMove: (Float) -> Unit, onEnd: (Float) -> Unit): Modifier =
+    pointerInput(enabled) {
+        if (!enabled) return@pointerInput
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            var lastY = down.position.y
+            val start = awaitVerticalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() } ?: return@awaitEachGesture
+            val tracker = VelocityTracker()
+            tracker.addPointerInputChange(start)
+            onMove(start.position.y - lastY); lastY = start.position.y
+            val lifted = verticalDrag(start.id) { change ->
+                tracker.addPointerInputChange(change)
+                if (change.position.y != lastY) { onMove(change.position.y - lastY); lastY = change.position.y }
+                change.consume()
+            }
+            currentEvent.changes.firstOrNull { it.id == start.id }?.let { up ->
+                if (up.position.y != lastY) { onMove(up.position.y - lastY); lastY = up.position.y }
+            }
+            onEnd(if (lifted) tracker.calculateVelocity().y else 0f)
+        }
+    }
 
 /** Gesture trace for the CI walk-through (System.out shows in logcat as I/System.out). */
 internal fun trace(line: String) = println("FormaUI: $line")
