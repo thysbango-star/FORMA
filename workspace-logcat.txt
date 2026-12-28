@@ -1,0 +1,839 @@
+--------- beginning of main
+12-28 05:14:25.558  4051  4051 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:25.576  1605  1644 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/vmdl494046001.tmp/base.apk pkg=com.rovian.workspace isa=x86_64 dexoptFlags=boot_complete,public target-filter=quicken oatDir=/data/app/vmdl494046001.tmp/oat sharedLibraries=null
+12-28 05:14:25.582  4069  4069 W dex2oat : Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:25.582  4069  4069 I dex2oat : /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=quicken --classpath-dir=/data/app/vmdl494046001.tmp
+12-28 05:14:25.622  4069  4069 I dex2oat : dex2oat took 39.936ms (29.768ms cpu) (threads: 2) arena alloc=3KB (3360B) java alloc=230KB (235608B) native alloc=1354KB (1387232B) free=1205KB (1234208B)
+12-28 05:14:25.647  1473  2176 D installd: Applied hard quotas for 10078
+12-28 05:14:25.647  2182  2920 I CheckinCompat: No service .update.SystemUpdateService to disable [CONTEXT service_id=130 ]
+12-28 05:14:25.647  2182  2920 I CheckinCompat: No service .checkin.EventLogService to disable [CONTEXT service_id=130 ]
+12-28 05:14:25.647  2182  2920 I CheckinCompat: No service .checkin.EventLogService$Receiver to disable [CONTEXT service_id=130 ]
+12-28 05:14:25.647  2182  2920 I CheckinCompat: Done disabling old GoogleServicesFramework version [CONTEXT service_id=130 ]
+12-28 05:14:25.649  1473  2176 E         : Couldn't opendir /data/app/vmdl494046001.tmp: No such file or directory
+12-28 05:14:25.649  1473  2176 E installd: Failed to delete /data/app/vmdl494046001.tmp: No such file or directory
+12-28 05:14:25.660  1605  1681 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 05:14:25.675  1998  4075 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.rovian.workspace flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 05:14:25.676  1998  4003 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.rovian.workspace flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 05:14:25.680  1857  1857 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 05:14:25.683  1857  1857 D ImsResolver: maybeAddedImsService, packageName: com.rovian.workspace
+12-28 05:14:25.683  1857  1857 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-28 05:14:25.688  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:25.688  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:25.694  2182  4079 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-28 05:14:25.695  2182  2583 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-28 05:14:25.702  2182  4079 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-28 05:14:25.702  2182  4079 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.rovian.workspace flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-28 05:14:25.729  2182  3946 I FontLog : Package com.rovian.workspace has no metadata [CONTEXT service_id=132 ]
+12-28 05:14:25.758  2182  4079 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://CKUnjEm9BdpbZVkVim38lRHAdpz77q-J3A3Wm6qlSNO2bL87r6r6dq5SAAKYgBFr8RBveBvaHKqRU-Ox1OWG8g==@com.rovian.workspace/ was not found. Marking affiliation data as stale...
+12-28 05:14:25.764  1998  2664 I zygote64: Deoptimizing int czc.a(bttm, cyu, java.lang.Comparable) due to JIT inline cache
+12-28 05:14:25.786  2182  2954 I zygote64: Deoptimizing void bzyp.a(java.lang.Iterable, java.util.List) due to JIT inline cache
+12-28 05:14:26.770  2182  3610 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:26.776  2182  3610 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:26.795  2182  3610 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-28 05:14:26.800  2182  3610 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-28 05:14:27.216  2404  2404 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-28 05:14:27.216  2404  2404 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-28 05:14:27.216  2404  2404 I AudioController: Using mInputStreamFactoryBuilder
+12-28 05:14:27.217  2404  2404 I MicroDetectionWorker: onReady
+12-28 05:14:27.218  2404  3922 I MicroRecognitionRunner: Starting detection.
+12-28 05:14:27.218  2404  3383 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@adbb83d
+12-28 05:14:27.220  2404  3383 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@adbb83d
+12-28 05:14:27.220  2404  2404 I MicroDetectionWorker: onReady
+12-28 05:14:27.222  2404  3383 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@adbb83d
+12-28 05:14:27.222  2404  3922 I MicroRecognitionRunner: Detection finished
+12-28 05:14:27.222  2404  3922 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-28 05:14:27.222  2404  2621 I MicroRecognitionRunner: Stopping hotword detection.
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-28 05:14:27.222  2404  3922 W ErrorProcessor: 	... 9 more
+12-28 05:14:27.222  2404  3922 I AudioController: internalShutdown
+12-28 05:14:27.223  2404  2404 I MicroDetector: Keeping mic open: false
+12-28 05:14:27.223  2404  2404 I MicroDetectionWorker: #onError(false)
+12-28 05:14:27.223  2404  3797 I DeviceStateChecker: DeviceStateChecker cancelled
+12-28 05:14:27.223  1470  4095 I AudioFlinger: AudioFlinger's thread 0xed883700 tid=4095 ready to run
+12-28 05:14:27.232  2404  2411 I zygote  : Do full code cache collection, code=243KB, data=187KB
+12-28 05:14:27.233  2404  2411 I zygote  : After code cache collection, code=224KB, data=149KB
+12-28 05:14:27.557  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:27.557  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:28.253  2182  4087 I Vision  : Requesting optional module download of ocr.
+12-28 05:14:28.254  2182  4087 I Vision  : Checking for download completion for 42984 -- ocr
+12-28 05:14:28.257  2182  4084 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+--------- beginning of system
+12-28 05:14:29.043  1605  3727 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=2927 uid=10065 pkg=com.google.android.apps.photos
+12-28 05:14:29.097  2927  4099 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/784539
+12-28 05:14:29.044  1605  3727 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=2927 uid=10065 pkg=com.google.android.apps.photos
+12-28 05:14:29.110  1605  1630 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-28 05:14:29.136  1605  3658 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=2927 uid=10065 pkg=com.google.android.apps.photos
+12-28 05:14:29.136  1605  2651 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=2927 uid=10065 pkg=com.google.android.apps.photos
+12-28 05:14:29.451  4101  4101 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:29.458  1605  1638 I ActivityManager: Start proc 4101:com.google.android.ext.services/u0a13 for service com.google.android.ext.services/android.ext.services.storage.CacheQuotaServiceImpl
+12-28 05:14:29.470  1605  3658 I ActivityManager: Killing 2488:com.google.android.partnersetup/u0a17 (adj 906): empty #17
+12-28 05:14:29.784  1998  2116 I zygote64: Deoptimizing aabe com.google.android.gms.framework.tracing.AbstractGmsTracer.a(java.lang.String, boyf, android.content.Intent, java.lang.ClassLoader) due to JIT inline cache
+12-28 05:14:29.790  1998  2552 I zygote64: Deoptimizing void bhgd.a() due to JIT inline cache
+12-28 05:14:30.124  4121  4121 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:30.130  1605  3727 I ActivityManager: Start proc 4121:com.android.keychain/1000 for service com.android.keychain/.KeyChainService
+12-28 05:14:30.138  1605  3628 I ActivityManager: Killing 2622:com.google.process.gapps/u0a47 (adj 906): empty #17
+12-28 05:14:30.709  1605  1623 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-28 05:14:30.709  1605  1623 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-28 05:14:31.219  1605  2651 D WificondControl: Scan result ready event
+12-28 05:14:31.220  1605  1692 W WifiConfigManager: Looking up network with invalid networkId -1
+12-28 05:14:31.221  1605  1692 W WifiConfigManager: Looking up network with invalid networkId -1
+12-28 05:14:31.221  1605  1692 D WifiStateMachine: CMD_START_CONNECT sup state UninitializedState my state DisconnectedState nid=0 roam=false
+12-28 05:14:31.221  1485  1485 W wificond: Scan is not started. Ignore abort request
+12-28 05:14:31.224  1605  1692 D SupplicantStaIfaceHal: connectToNetwork "AndroidWifi"NONE
+12-28 05:14:31.225  1605  1692 I SupplicantStaIfaceHal: addSupplicantStaNetwork via HIDL
+12-28 05:14:31.227  2003  2003 I wpa_supplicant: wlan0: SME: Trying to authenticate with 02:00:00:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-28 05:14:31.231  1631  1631 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: authenticated
+12-28 05:14:31.231  1631  1631 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: authenticated
+12-28 05:14:31.232  2003  2003 I wpa_supplicant: wlan0: Trying to associate with 02:00:00:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-28 05:14:31.240  1631  1631 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: associated (aid 1)
+12-28 05:14:31.240  1631  1631 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: associated (aid 1)
+12-28 05:14:31.240  1631  1631 I hostapd : wlan1: AP-STA-CONNECTED 02:00:00:44:55:66
+12-28 05:14:31.244  2003  2003 I wpa_supplicant: wlan0: Associated with 02:00:00:00:01:00
+12-28 05:14:31.244  2003  2003 I wpa_supplicant: wlan0: CTRL-EVENT-CONNECTED - Connection to 02:00:00:00:01:00 completed [id=0 id_str=%7B%22configKey%22%3A%22%5C%22AndroidWifi%5C%22NONE%22%2C%22creatorUid%22%3A%22-1%22%7D]
+12-28 05:14:31.244  2003  2003 I wpa_supplicant: wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+12-28 05:14:31.245  1605  1692 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTING/CONNECTING, reason: (unspecified), extra: "AndroidWifi", failover: false, available: true, roaming: false, metered: false]}  network{101}  nethandle{433808132830}  lp{{LinkAddresses: []  Routes: [] DnsAddresses: [] Domains: null MTU: 0}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps]}  Score{20}  everValidated{false}  lastValidated{false}  created{false} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} }
+12-28 05:14:31.245  1605  1696 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from null to CONNECTING
+12-28 05:14:31.269  1605  4145 D DhcpClient: Receive thread started
+12-28 05:14:31.270  1605  4143 D DhcpClient: Broadcasting DHCPDISCOVER
+12-28 05:14:31.270  1605  4145 D DhcpClient: Received packet: 02:00:00:44:55:66 OFFER, ip /192.168.232.2, mask /255.255.248.0, DNS servers: /10.0.2.3 , gateways [/192.168.232.1] lease time 1476526080, domain null
+12-28 05:14:31.270  1605  4143 D DhcpClient: Got pending lease: IP address 192.168.232.2/21 Gateway 192.168.232.1  DNS servers: [ 10.0.2.3 ] Domains  DHCP server /192.168.232.1 Vendor info null lease 1476526080 seconds
+12-28 05:14:31.271  1605  4143 D DhcpClient: Broadcasting DHCPREQUEST ciaddr=0.0.0.0 request=192.168.232.2 serverid=192.168.232.1
+12-28 05:14:31.271  1605  4145 D DhcpClient: Received packet: 02:00:00:44:55:66 ACK: your new IP /192.168.232.2, netmask /255.255.248.0, gateways [/192.168.232.1] DNS servers: /10.0.2.3 , lease time 1476526080
+12-28 05:14:31.271  1605  4143 D DhcpClient: Confirmed lease: IP address 192.168.232.2/21 Gateway 192.168.232.1  DNS servers: [ 10.0.2.3 ] Domains  DHCP server /192.168.232.1 Vendor info null lease 1476526080 seconds
+12-28 05:14:31.271  1480  1549 D CommandListener: Setting iface cfg
+12-28 05:14:31.273  1605  4143 D DhcpClient: Scheduling renewal in 738263039s
+12-28 05:14:31.273  1605  4143 D DhcpClient: Scheduling rebind in 1291960319s
+12-28 05:14:31.273  1605  4143 D DhcpClient: Scheduling expiry in 1476526079s
+12-28 05:14:31.273  1605  1696 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-28 05:14:31.273  1605  1696 D ConnectivityService: Adding iface wlan0 to network 101
+12-28 05:14:31.274  1605  1692 E WifiStateMachine: Did not find remoteAddress {192.168.232.1} in /proc/net/arp
+12-28 05:14:31.275  1605  1696 D ConnectivityService: Setting DNS servers for network 101 to [/10.0.2.3]
+12-28 05:14:31.275  1605  1692 E WifiStateMachine: Did not find remoteAddress {192.168.232.1} in /proc/net/arp
+12-28 05:14:31.277  1998  1998 I GeofencerStateMachine: sendWifiConnectivityChanged: connectivity=true
+12-28 05:14:31.281  1605  1706 I GnssLocationProvider: WakeLock acquired by sendMessage(DOWNLOAD_XTRA_DATA, 0, null)
+12-28 05:14:31.281  1605  1706 I GnssLocationProvider: WakeLock acquired by sendMessage(UPDATE_NETWORK_STATE, 0, 101)
+12-28 05:14:31.282  1605  1621 D GnssLocationProvider: handleDownloadXtraData() called when Xtra not supported
+12-28 05:14:31.282  1605  1621 I GnssLocationProvider: WakeLock released by handleMessage(DOWNLOAD_XTRA_DATA, 0, null)
+12-28 05:14:31.284  1605  1692 D WifiNetworkAgent: NetworkAgent: Received signal strength thresholds: []
+12-28 05:14:31.285  1605  1692 E WifiVendorHal: stopRssiMonitoring(l.2115) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+12-28 05:14:31.285  1605  1621 I GnssLocationProvider: WakeLock released by handleMessage(UPDATE_NETWORK_STATE, 0, 101)
+12-28 05:14:31.287  1605  4147 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_DNS connectivitycheck.gstatic.com 3ms OK 142.251.150.120
+12-28 05:14:31.287  1605  4146 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_DNS www.google.com 3ms OK 142.251.151.119,142.251.150.119,142.251.155.119,142.251.153.119,142.251.154.119,142.251.157.119,142.251.152.119,142.251.156.119
+12-28 05:14:31.360  1605  4147 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=73ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 28 Dec 2026 05:14:33 GMT], X-Android-Received-Millis=[1798434871360], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798434871302]}
+12-28 05:14:31.384  1605  4146 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_HTTPS https://www.google.com/generate_204 time=97ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 28 Dec 2026 05:14:33 GMT], X-Android-Received-Millis=[1798434871384], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798434871369]}
+12-28 05:14:31.384  1605  1696 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] validation passed
+12-28 05:14:31.384  1605  1696 D ConnectivityService: Switching to new default network: NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: "AndroidWifi", failover: false, available: true, roaming: false, metered: false]}  network{101}  nethandle{433808132830}  lp{{InterfaceName: wlan0 LinkAddresses: [fe80::ff:fe44:5566/64,192.168.232.2/21,]  Routes: [fe80::/64 -> :: wlan0,192.168.232.0/21 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 192.168.232.1 wlan0,] DnsAddresses: [10.0.2.3,] Domains: null MTU: 0 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&FOREGROUND LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps SignalStrength: -50]}  Score{57}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} }
+12-28 05:14:31.389  1480  1549 V IdletimerController: runCmd(/system/bin/ip6tables -w -t raw -A idletimer_raw_PREROUTING -i wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg 1) res_ipv4=0, res_ipv6=0
+12-28 05:14:31.393  1480  1549 V IdletimerController: runCmd(/system/bin/ip6tables -w -t mangle -A idletimer_mangle_POSTROUTING -o wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg 1) res_ipv4=0, res_ipv6=0
+12-28 05:14:31.394  1605  1696 D ConnectivityService: Lingering NetworkAgentInfo [MOBILE (LTE) - 100] for 30000ms
+12-28 05:14:31.394  1605  1696 D ConnectivityService: Sending DISCONNECTED broadcast for type 0 NetworkAgentInfo [MOBILE (LTE) - 100] isDefaultNetwork=true
+12-28 05:14:31.397  1998  1998 D Backup  : [BackupScheduler] Setting backup scheduler enabled=true due to desired state 1
+12-28 05:14:31.397  1998  1998 V Backup  : [BackupTransportCS] no backup now
+12-28 05:14:31.397  1605  1696 D ConnectivityService: Sending CONNECTED broadcast for type 1 NetworkAgentInfo [WIFI () - 101] isDefaultNetwork=true
+12-28 05:14:31.397  3687  3687 D BugleThrottledAction: CountryCodeDetectorAction scheduled in 97549ms, so not scheduled again.
+12-28 05:14:31.398  3687  3687 D BugleThrottledAction: CountryCodeDetectorAction already scheduled in 97546ms, not scheduling it again.
+12-28 05:14:31.402  2863  2863 D RcsService: Never provisioned and provisioning is not allowed, skipped config update request
+12-28 05:14:31.403  1998  1998 D Backup  : [BackupScheduler] Setting backup scheduler enabled=true due to desired state 1
+12-28 05:14:31.403  1998  1998 V Backup  : [BackupTransportCS] no backup now
+12-28 05:14:31.412  1998  4156 I qtaguid : Tagging socket -1 with tag 3000040700000000(805307399) for uid -1 failed errno=-9
+12-28 05:14:31.412  1998  4156 I NetworkManagementSocketTagger: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-28 05:14:31.491  1998  4156 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-28 05:14:31.491  1998  4156 W WakeLock: GCM_HB_ALARM counter does not exist
+12-28 05:14:31.539  1998  4191 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-28 05:14:31.539  1998  4191 W WakeLock: GCM_CONN_ALARM counter does not exist
+12-28 05:14:31.781  1605  2514 I ActivityManager: START u0 {flg=0x10000000 cmp=com.rovian.workspace/.MainActivity} from uid 2000
+12-28 05:14:31.794  4222  4222 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:31.800  1605  3904 I ActivityManager: Start proc 4222:com.rovian.workspace/u0a78 for activity com.rovian.workspace/.MainActivity
+12-28 05:14:31.829  1380  1380 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-28 05:14:31.851  4222  4222 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-28 05:14:31.864  2404  2525 D EGL_emulation: eglMakeCurrent: 0xe4284ba0: ver 3 0 (tinfo 0xe4283900)
+12-28 05:14:31.865  2290  2435 D EGL_emulation: eglMakeCurrent: 0x7c7c3e4799a0: ver 3 0 (tinfo 0x7c7c3e40dae0)
+12-28 05:14:31.867  1390  1915 D         : HostConnection::get() New Host Connection established 0x7c08be71f960, tid 1915
+12-28 05:14:31.889  2404  2466 E ContentStoreEUAS: Failed to commit the deferred actions
+12-28 05:14:31.903  4222  4222 I zygote64: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebView.getFactory() (WebView.java:2467)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.ensureProviderCreated() (WebView.java:2462)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.setOverScrollMode(int) (WebView.java:2527)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context) (View.java:4536)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int) (View.java:4668)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.ViewGroup.<init>(android.content.Context, android.util.AttributeSet, int, int) (ViewGroup.java:597)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.widget.AbsoluteLayout.<init>(android.content.Context, android.util.AttributeSet, int, int) (AbsoluteLayout.java:55)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int, java.util.Map, boolean) (WebView.java:636)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int) (WebView.java:581)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int) (WebView.java:564)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet) (WebView.java:551)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context) (WebView.java:541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.rovian.workspace.MainActivity.onCreate(android.os.Bundle) (SourceFile:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6975)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1213)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2770)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2892)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.-wrap11(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1593)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-28 05:14:31.903  4222  4222 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebView.getFactory() (WebView.java:2467)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.ensureProviderCreated() (WebView.java:2462)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.setOverScrollMode(int) (WebView.java:2527)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context) (View.java:4536)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int) (View.java:4668)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.ViewGroup.<init>(android.content.Context, android.util.AttributeSet, int, int) (ViewGroup.java:597)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.widget.AbsoluteLayout.<init>(android.content.Context, android.util.AttributeSet, int, int) (AbsoluteLayout.java:55)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int, java.util.Map, boolean) (WebView.java:636)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int) (WebView.java:581)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int) (WebView.java:564)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet) (WebView.java:551)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context) (WebView.java:541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.rovian.workspace.MainActivity.onCreate(android.os.Bundle) (SourceFile:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6975)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1213)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2770)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2892)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.-wrap11(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1593)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-28 05:14:31.903  4222  4222 I zygote64: 
+12-28 05:14:31.903  4222  4222 I zygote64: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebView.getFactory() (WebView.java:2467)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.ensureProviderCreated() (WebView.java:2462)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.setOverScrollMode(int) (WebView.java:2527)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context) (View.java:4536)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int) (View.java:4668)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.ViewGroup.<init>(android.content.Context, android.util.AttributeSet, int, int) (ViewGroup.java:597)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.widget.AbsoluteLayout.<init>(android.content.Context, android.util.AttributeSet, int, int) (AbsoluteLayout.java:55)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int, java.util.Map, boolean) (WebView.java:636)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int) (WebView.java:581)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int) (WebView.java:564)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet) (WebView.java:551)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context) (WebView.java:541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.rovian.workspace.MainActivity.onCreate(android.os.Bundle) (SourceFile:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6975)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1213)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2770)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2892)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.-wrap11(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1593)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-28 05:14:31.903  4222  4222 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebView.getFactory() (WebView.java:2467)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.ensureProviderCreated() (WebView.java:2462)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.setOverScrollMode(int) (WebView.java:2527)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context) (View.java:4536)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int) (View.java:4668)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.view.ViewGroup.<init>(android.content.Context, android.util.AttributeSet, int, int) (ViewGroup.java:597)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.widget.AbsoluteLayout.<init>(android.content.Context, android.util.AttributeSet, int, int) (AbsoluteLayout.java:55)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int, java.util.Map, boolean) (WebView.java:636)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int) (WebView.java:581)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int) (WebView.java:564)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet) (WebView.java:551)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context) (WebView.java:541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.rovian.workspace.MainActivity.onCreate(android.os.Bundle) (SourceFile:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6975)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1213)
+12-28 05:14:31.903  4222  4222 I zygote64:   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2770)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2892)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.-wrap11(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1593)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-28 05:14:31.903  4222  4222 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-28 05:14:31.903  4222  4222 I zygote64: 
+12-28 05:14:31.903  4222  4222 I zygote64: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.903  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:14:31.904  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:14:31.904  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebView.getFactory() (WebView.java:2467)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.ensureProviderCreated() (WebView.java:2462)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.setOverScrollMode(int) (WebView.java:2527)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context) (View.java:4536)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int) (View.java:4668)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.view.ViewGroup.<init>(android.content.Context, android.util.AttributeSet, int, int) (ViewGroup.java:597)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.widget.AbsoluteLayout.<init>(android.content.Context, android.util.AttributeSet, int, int) (AbsoluteLayout.java:55)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int, java.util.Map, boolean) (WebView.java:636)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int) (WebView.java:581)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int) (WebView.java:564)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet) (WebView.java:551)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context) (WebView.java:541)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void com.rovian.workspace.MainActivity.onCreate(android.os.Bundle) (SourceFile:-1)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6975)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1213)
+12-28 05:14:31.904  4222  4222 I zygote64:   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2770)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2892)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread.-wrap11(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1593)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-28 05:14:31.904  4222  4222 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:14:31.904  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:14:31.904  4222  4222 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebView.getFactory() (WebView.java:2467)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.ensureProviderCreated() (WebView.java:2462)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.setOverScrollMode(int) (WebView.java:2527)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context) (View.java:4536)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int) (View.java:4668)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.view.ViewGroup.<init>(android.content.Context, android.util.AttributeSet, int, int) (ViewGroup.java:597)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.widget.AbsoluteLayout.<init>(android.content.Context, android.util.AttributeSet, int, int) (AbsoluteLayout.java:55)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int, java.util.Map, boolean) (WebView.java:636)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int, int) (WebView.java:581)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet, int) (WebView.java:564)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context, android.util.AttributeSet) (WebView.java:551)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.webkit.WebView.<init>(android.content.Context) (WebView.java:541)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void com.rovian.workspace.MainActivity.onCreate(android.os.Bundle) (SourceFile:-1)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6975)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1213)
+12-28 05:14:31.904  4222  4222 I zygote64:   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2770)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2892)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread.-wrap11(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1593)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-28 05:14:31.904  4222  4222 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-28 05:14:31.904  4222  4222 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-28 05:14:31.904  4222  4222 I zygote64: 
+12-28 05:14:31.928  4222  4222 I cr_LibraryLoader: Time to load native libraries: 9 ms (timestamps 6650-6659)
+12-28 05:14:31.939  4222  4243 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.rovian.workspace/app_webview/variations_seed_new": /data/user/0/com.rovian.workspace/app_webview/variations_seed_new (No such file or directory)
+12-28 05:14:31.939  4222  4243 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.rovian.workspace/app_webview/variations_seed": /data/user/0/com.rovian.workspace/app_webview/variations_seed (No such file or directory)
+12-28 05:14:31.945  4222  4222 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-28 05:14:31.945  4222  4222 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-28 05:14:31.945  4244  4244 W zygote  : Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:31.950  1605  1617 I ActivityManager: Start proc 4244:com.android.chrome:webview_service/u0a43 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+12-28 05:14:31.950  4222  4258 W cr_ChildProcLH: Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+12-28 05:14:31.951  4222  4222 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-28 05:14:31.953  4222  4222 W ResourceType: Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -2147483647)
+12-28 05:14:31.963  1605  3658 I Zygote  : Process: zygote socket webview_zygote opened, supported ABIS: x86_64,x86
+12-28 05:14:31.963  1605  3658 D WebViewZygote: Preloading package /system/app/Chrome/Chrome.apk /system/app/Chrome/lib/x86:/system/app/Chrome/Chrome.apk!/lib/x86
+12-28 05:14:31.973  1605  3658 I Zygote  : Process: zygote socket webview_zygote opened, supported ABIS: x86_64,x86
+12-28 05:14:31.974  1808  1808 I WebViewZygoteInit: Beginning package preload
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib]]
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32: 
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib]]
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.978  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.980  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.980  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+12-28 05:14:31.980  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+12-28 05:14:31.980  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+12-28 05:14:31.980  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+12-28 05:14:31.980  1808  1808 I /system/bin/webview_zygote32: 
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib]]
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32:   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+12-28 05:14:31.981  1808  1808 I /system/bin/webview_zygote32: 
+12-28 05:14:31.988  1808  1808 I WebViewZygoteInit: Package preload done
+12-28 05:14:31.993  4270  4270 E /system/bin/webview_zygote32: failed to make and chown /acct/uid_99000: Permission denied
+12-28 05:14:31.993  4270  4270 E Zygote  : createProcessGroup(99000, 0) failed: Permission denied
+12-28 05:14:31.994  1605  3658 I ActivityManager: Start proc 4270:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.rovian.workspace/org.chromium.content.app.SandboxedProcessService0
+12-28 05:14:32.003  4270  4270 W /system/bin/webview_zygote32: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:32.014  4270  4270 I SamplingProfilerIntegration: Profiling disabled.
+12-28 05:14:32.022  4296  4296 E asset   : setgid: Operation not permitted
+12-28 05:14:32.037  1390  1915 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:14:32.037  4222  4299 D OpenGLRenderer: HWUI GL Pipeline
+12-28 05:14:32.039  4270  4270 I cr_ChildProcessService: Creating new ChildProcessService pid=4270
+12-28 05:14:32.050  1380  1380 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-28 05:14:32.051  1380  1380 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-28 05:14:32.051  4222  4299 D         : HostConnection::get() New Host Connection established 0x7c7c3e58e720, tid 4299
+12-28 05:14:32.052  4222  4299 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 05:14:32.052  4222  4299 D OpenGLRenderer: Swap behavior 1
+12-28 05:14:32.052  1380  1380 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-28 05:14:32.053  4222  4299 D EGL_emulation: eglCreateContext: 0x7c7c3e5ab0e0: maj 3 min 0 rcv 3
+12-28 05:14:32.056  4222  4299 D EGL_emulation: eglMakeCurrent: 0x7c7c3e5ab0e0: ver 3 0 (tinfo 0x7c7c3e58b9c0)
+12-28 05:14:32.057  4244  4276 W acm     : copyMemory is missing from platform - proto runtime falling back to safer methods.
+12-28 05:14:32.089  4222  4222 D         : HostConnection::get() New Host Connection established 0x7c7c3b619ca0, tid 4222
+12-28 05:14:32.094  4222  4222 D EGL_emulation: eglCreateContext: 0x7c7c3b9dda20: maj 3 min 0 rcv 3
+12-28 05:14:32.098  4222  4222 D EGL_emulation: eglMakeCurrent: 0x7c7c3b9dda20: ver 3 0 (tinfo 0x7c7c2d52fa40)
+12-28 05:14:32.219  4222  4299 D EGL_emulation: eglMakeCurrent: 0x7c7c3e5ab0e0: ver 3 0 (tinfo 0x7c7c3e58b9c0)
+12-28 05:14:32.244  1480  1549 E Netd    : Error adding route ::/0 -> fe80::ff:fe00:100 wlan0 to table 1003: File exists
+12-28 05:14:32.755  4222  4222 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-28 05:14:32.759  1605  1639 I ActivityManager: Displayed com.rovian.workspace/.MainActivity: +964ms
+12-28 05:14:32.777  4222  4240 W cr_CrashFileManager: /data/user/0/com.rovian.workspace/cache/WebView/Crash Reports does not exist or is not a directory
+12-28 05:14:32.809  1390  1390 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-28 05:14:32.896  2404  2466 I PBSessionCacheImpl: Deleted sessionId[155423301901] from persistence.
+12-28 05:14:32.913  2404  2404 W SearchService: Abort, client detached.
+12-28 05:14:32.925  2404  2404 E WorkerRegistryImpl: getWorker() is called after WorkerRegistry disposal.
+12-28 05:14:32.925  2404  2404 E WorkerRegistryImpl: getWorker() is called after WorkerRegistry disposal.
+12-28 05:14:32.951  1998  4307 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-28 05:14:32.960  1998  2815 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-28 05:14:32.961  1998  3950 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-28 05:14:32.961  1998  1998 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-28 05:14:32.962  1998  1998 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-28 05:14:32.964  1998  3950 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-28 05:14:32.971  1998  4308 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-28 05:14:32.973  1998  4311 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-28 05:14:32.974  1998  1998 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-28 05:14:33.002  1390  2040 E SurfaceFlinger: Failed to find layer (Splash Screen com.rovian.workspace#0) in layer parent (no-parent).
+12-28 05:14:34.241  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:34.241  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:34.315  1605  3628 I ActivityManager: Killing 1881:com.android.settings/1000 (adj 906): empty #17
+12-28 05:14:34.350  1605  1639 W ActivityManager: setHasOverlayUi called on unknown pid: 1881
+12-28 05:14:35.287  1605  1715 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 05:14:35.432  1998  4309 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-28 05:14:35.432  1998  4309 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-28 05:14:35.432  1998  4309 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-28 05:14:35.455  1998  4309 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-28 05:14:35.455  1998  4309 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-28 05:14:35.455  1998  4309 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-28 05:14:35.491  3193  3256 E FirebaseInstanceId: Token retrieval failed: INVALID_SENDER
+12-28 05:14:35.620  1605  3904 I ActivityManager: Killing 3369:com.android.cellbroadcastreceiver/u0a6 (adj 906): empty #17
+12-28 05:14:35.803  1390  1421 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:14:35.807  1380  1380 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-28 05:14:35.809  4321  4321 D         : HostConnection::get() New Host Connection established 0x74c2a042f780, tid 4321
+12-28 05:14:36.559  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:36.559  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:37.301  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:37.301  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:37.810  4222  4324 D ProfileInstaller: Installing profile for com.rovian.workspace
+12-28 05:14:37.915  2404  2463 I EventLogSendingHelper: Sending log events.
+12-28 05:14:37.964  1998  1998 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-28 05:14:38.256  2182  4325 I Vision  : Requesting optional module download of ocr.
+12-28 05:14:38.256  2182  4325 I Vision  : Checking for download completion for 52987 -- ocr
+12-28 05:14:39.143  1605  3628 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=2927 uid=10065 pkg=com.google.android.apps.photos
+12-28 05:14:42.560  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:42.560  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:42.566  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:42.566  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:43.560  1605  2514 I ActivityManager: Killing 2566:android.process.acore/u0a0 (adj 906): empty #17
+12-28 05:14:43.560  1605  2514 I ActivityManager: Killing 3404:com.google.android.apps.maps/u0a59 (adj 906): empty #18
+12-28 05:14:43.599  1605  3727 D CountryDetector: No listener is left
+12-28 05:14:44.572  1605  1613 D         : HostConnection::get() New Host Connection established 0x7c7c3e5f08e0, tid 1613
+12-28 05:14:47.561  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:47.561  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:47.566  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:47.566  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:47.956  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:47.956  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:48.256  1605  1692 W AlarmManager: Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$1@a7760fb
+12-28 05:14:48.260  1605  1692 D WifiConfigStore: Writing to stores completed in 4 ms.
+12-28 05:14:48.262  2182  4328 I Vision  : Requesting optional module download of ocr.
+12-28 05:14:48.263  2182  4328 I Vision  : Checking for download completion for 62993 -- ocr
+12-28 05:14:48.560  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:48.561  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:49.463  2182  2563 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-28 05:14:49.463  2182  2563 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-28 05:14:49.464  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:49.464  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:49.467  2182  2563 I ChmraDebugLogger: [52] null
+12-28 05:14:49.473  2182  2563 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43200] seconds from now (1798434889473)
+12-28 05:14:49.475  2182  3610 W zygote64: Long monitor contention with owner [com.google.android.gms.chimera.GmsIntentOperationService$ChimeraService-Executor] processing qlx for action com.google.android.chimera.container.REQUESTED_FEATURES_CHANGED (2563) at void java.lang.Thread.sleep(java.lang.Object, long, int)(Thread.java:-2) waiters=0 in boolean qmo.a(int, qmh, java.util.List, qmn) for 13.973s
+12-28 05:14:49.475  2182  3610 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-28 05:14:49.478  1998  4307 I zygote64: Deoptimizing java.lang.String aqui.a(android.os.Bundle) due to JIT inline cache
+12-28 05:14:49.484  2182  3610 I ChmraDebugLogger: [52] null
+12-28 05:14:49.484  2182  3610 W ChimeraConfigService: Retry attempt was throttled.
+12-28 05:14:49.488  2182  3610 I ChimeraConfigService: Scheduling checkin every 43200 seconds, with flex of 1800 seconds
+12-28 05:14:51.229  1605  3628 D WificondControl: Scan result ready event
+12-28 05:14:52.561  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:52.561  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:53.561  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:53.561  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:53.566  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:53.566  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:54.516  1605  3628 I ActivityManager: Killing 3302:com.rovian.bootup/u0a77 (adj 906): empty #17
+12-28 05:14:54.516  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:54.516  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:54.565  1605  1639 W ActivityManager: setHasOverlayUi called on unknown pid: 3302
+12-28 05:14:55.954  1390  1915 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:14:55.958  1380  1380 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-28 05:14:55.961  4332  4332 D         : HostConnection::get() New Host Connection established 0x7ae04742f780, tid 4332
+12-28 05:14:56.158  4335  4335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:14:56.159  4335  4335 I app_process: RelocateImage: /system/bin/patchoat --input-image-location=/system/framework/boot.art --output-image-file=/data/local/tmp/dalvik-cache/x86_64/system@framework@boot.art --instruction-set=x86_64 --base-offset-delta=-4710400
+12-28 05:14:56.314  4335  4335 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:56.325  4335  4335 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 05:14:56.562  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:56.562  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:57.336  4335  4335 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-28 05:14:57.336  1605  1747 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d014f9d
+12-28 05:14:57.339  4335  4335 D AndroidRuntime: Shutting down VM
+12-28 05:14:57.349  1381  1415 D hwcomposer: hw_composer sent 84 syncs in 60s
+12-28 05:14:57.497  4349  4349 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:14:57.518  4349  4349 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:57.529  4349  4349 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 05:14:57.531  4349  4349 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1503.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=62260, downTime=62260, deviceId=0, source=0x1002 }
+12-28 05:14:57.532  4349  4349 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1503.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=62260, downTime=62260, deviceId=0, source=0x1002 }
+12-28 05:14:57.532  4349  4349 D AndroidRuntime: Shutting down VM
+12-28 05:14:57.562  1605  1703 I AudioTrack: AUDIO_OUTPUT_FLAG_FAST successful; frameCount 4512 -> 4512
+12-28 05:14:57.568  4270  4300 I cr_LibraryLoader: Time to load native libraries: 0 ms (timestamps 2299-2299)
+12-28 05:14:57.576  4222  4269 W cr_media: Requires BLUETOOTH permission
+12-28 05:14:57.579  4222  4360 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-28 05:14:57.580  4222  4360 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-28 05:14:57.617  4270  4300 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-28 05:14:57.617  4270  4300 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-28 05:14:57.727  4222  4283 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 05:14:57.984  4222  4360 D         : HostConnection::get() New Host Connection established 0x7c7c2f52db60, tid 4360
+12-28 05:14:57.994  4222  4360 D EGL_emulation: eglCreateContext: 0x7c7c298a3700: maj 3 min 0 rcv 3
+12-28 05:14:57.994  4222  4360 D EGL_emulation: eglMakeCurrent: 0x7c7c298a3700: ver 3 0 (tinfo 0x7c7c299730a0)
+12-28 05:14:58.276  2182  4374 I Vision  : Requesting optional module download of ocr.
+12-28 05:14:58.276  2182  4374 I Vision  : Exceeded maximum feature download tries for ocr
+12-28 05:14:58.276  2182  4374 W Vision  : Request of optional module download of ocr failed.
+12-28 05:14:58.277  2182  4374 I Vision  : Checking for download completion for 73007 -- ocr
+12-28 05:14:59.082  4222  4222 I chromium: [INFO:CONSOLE(2)] "Uncaught SyntaxError: Unexpected token =", source: https://rovianwork.base44.app/assets/index-NXcTG8yl.js (2)
+12-28 05:14:59.562  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:59.562  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:59.567  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:59.567  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:59.572  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:14:59.572  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:00.030  4222  4299 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-28 05:15:00.031  4222  4299 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-28 05:15:00.563  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:15:00.563  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:00.813  4222  4222 I Choreographer: Skipped 86 frames!  The application may be doing too much work on its main thread.
+12-28 05:15:00.885  4222  4299 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-28 05:15:00.885  4222  4299 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-28 05:15:00.923  1374  1552 W audio_hw_generic: Not supplying enough data to HAL, expected position 307695 , only wrote 154800
+12-28 05:15:00.972  4222  4299 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-28 05:15:01.132  4222  4299 I chatty  : uid=10078(u0_a78) RenderThread identical 2 lines
+12-28 05:15:01.132  4222  4299 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-28 05:15:01.384  1605  1696 D ConnectivityService: handleLingerComplete for NetworkAgentInfo [MOBILE (LTE) - 100]
+12-28 05:15:01.385  1480  1549 I Netd    : Destroyed 10 sockets for netId 100 permission=1 in 0.3 ms
+12-28 05:15:01.385  1998  2133 V NativeCrypto: Read error: ssl=0x7c7c3e44fbc8: I/O error during system call, Software caused connection abort
+12-28 05:15:01.385  1998  2049 V NativeCrypto: Read error: ssl=0x7c7c2a1cbd88: I/O error during system call, Software caused connection abort
+12-28 05:15:01.386  1998  4309 V NativeCrypto: Write error: ssl=0x7c7c2a1cbd88: I/O error during system call, Broken pipe
+12-28 05:15:01.386  1998  4309 V NativeCrypto: SSL shutdown failed: ssl=0x7c7c2a1cbd88: I/O error during system call, Success
+12-28 05:15:01.386  1998  2049 V NativeCrypto: Write error: ssl=0x7c7c3e44fbc8: I/O error during system call, Broken pipe
+12-28 05:15:01.386  1998  2049 V NativeCrypto: SSL shutdown failed: ssl=0x7c7c3e44fbc8: I/O error during system call, Success
+12-28 05:15:02.567  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:15:02.567  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:02.950  2404  2467 W GmsLocationProvider: Error removing location updates: 16
+12-28 05:15:02.950  2404  3922 W GmsLocationProvider: Error removing location updates: 16
+12-28 05:15:02.960  1605  1747 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6671e2f)
+12-28 05:15:02.963  1605  1621 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6671e2f)
+12-28 05:15:04.492  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:15:04.492  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:04.496  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:15:04.496  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:05.809  2073  3402 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-28 05:15:05.809  2073  2073 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-28 05:15:05.809  2073  2073 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-28 05:15:05.810  2073  2073 I Dialer  : VvmTaskReceiver - task received
+12-28 05:15:05.810  2073  2073 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-28 05:15:05.810  2073  2073 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-28 05:15:05.810  2073  2073 I Dialer  : RetryPolicy - retry #1 for com.android.voicemail.impl.ActivationTask@4e54ac0 queued, executing in 5000
+12-28 05:15:05.810  2073  2073 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@4e54ac0 added
+12-28 05:15:05.811  2073  2073 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-28 05:15:05.811  2073  2073 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-28 05:15:05.811  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:15:05.811  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:07.330  1388  1388 I boot-pipe: done populating /dev/random
+12-28 05:15:07.957  1605  1621 E memtrack: Couldn't load memtrack module
+12-28 05:15:07.957  1605  1621 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:08.281  4383  4383 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:15:08.288  1605  1623 I ActivityManager: Start proc 4383:com.google.android.apps.wallpaper/u0a72 for broadcast com.google.android.apps.wallpaper/.module.DailyLoggingAlarmReceiver
+12-28 05:15:08.323  1605  3628 I ActivityManager: Killing 2692:com.google.android.gm/u0a68 (adj 906): empty #17
+12-28 05:15:08.338  1605  3628 D CryptdConnector: SND -> {12 cryptfs getpwtype}
+12-28 05:15:08.338  1331  1337 D VoldCryptCmdListener: cryptfs getpwtype
+12-28 05:15:08.339  1605  1685 D CryptdConnector: RCV <- {213 12 default}
+12-28 05:15:08.347  2182  4413 I Vision  : Requesting optional module download of ocr.
+12-28 05:15:08.353  2182  4413 I Vision  : Checking for download completion for 83084 -- ocr
+12-28 05:15:08.356  2182  4413 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-28 05:15:08.407  2404  2463 I GservicesUpdateTask: Updating Gservices keys
+12-28 05:15:08.471  2404  2411 I zygote  : Do partial code cache collection, code=251KB, data=173KB
+12-28 05:15:08.475  2404  2411 I zygote  : After code cache collection, code=251KB, data=173KB
+12-28 05:15:08.475  2404  2411 I zygote  : Increasing code cache capacity to 1024KB
+12-28 05:15:08.500  2404  2463 I GStaticConfiguration: #getNewConfigurationUrl [pref=2013_10_04_22_22_03, gservice=2018_04_18_16_50_26]
+12-28 05:15:08.500  2404  3923 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-28 05:15:08.521  1605  4397 I BackgroundDexOptService: Pinning optimized code {}
+12-28 05:15:08.529  2404  3383 I cr_CronetLibraryLoader: Cronet version: 59.0.3071.25, arch: i686
+12-28 05:15:08.533  2404  3923 I zygote  : Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:15:08.533  2404  3923 I zygote  :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:15:08.533  2404  3923 I zygote  :   at android.webkit.CookieManager android.webkit.CookieManager.getInstance() (CookieManager.java:39)
+12-28 05:15:08.533  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.q.a.a.o.Oq() (SourceFile:32)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dE(java.lang.String) (SourceFile:86)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dz(java.lang.String) (SourceFile:54)
+12-28 05:15:08.533  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.google.u.a(android.net.Uri, java.util.Map) (SourceFile:11)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.dc.a(com.google.android.apps.gsa.search.core.google.dd) (SourceFile:42)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.cv.t(com.google.android.apps.gsa.shared.search.Query) (SourceFile:204)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.google.a.g com.google.android.apps.gsa.search.core.google.a.h.e(com.google.android.apps.gsa.shared.search.Query, boolean) (SourceFile:18)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.taskgraph.Done com.google.android.apps.gsa.searchbox.client.gsa.a.d.aiq() (SourceFile:15)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Object com.google.android.apps.gsa.searchbox.client.gsa.a.d.call() (SourceFile:28)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.util.concurrent.FutureTask.run() (FutureTask.java:266)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ax.run() (SourceFile:14)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor.runWorker(java.util.concurrent.ThreadPoolExecutor$Worker) (ThreadPoolExecutor.java:1162)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor$Worker.run() (ThreadPoolExecutor.java:636)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.lang.Thread.run() (Thread.java:764)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ai.run() (SourceFile:6)
+12-28 05:15:08.533  2404  3923 I zygote  : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:15:08.533  2404  3923 I zygote  :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:15:08.533  2404  3923 I zygote  :   at android.webkit.CookieManager android.webkit.CookieManager.getInstance() (CookieManager.java:39)
+12-28 05:15:08.533  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.q.a.a.o.Oq() (SourceFile:32)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dE(java.lang.String) (SourceFile:86)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dz(java.lang.String) (SourceFile:54)
+12-28 05:15:08.533  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.google.u.a(android.net.Uri, java.util.Map) (SourceFile:11)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.dc.a(com.google.android.apps.gsa.search.core.google.dd) (SourceFile:42)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.cv.t(com.google.android.apps.gsa.shared.search.Query) (SourceFile:204)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.google.a.g com.google.android.apps.gsa.search.core.google.a.h.e(com.google.android.apps.gsa.shared.search.Query, boolean) (SourceFile:18)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.taskgraph.Done com.google.android.apps.gsa.searchbox.client.gsa.a.d.aiq() (SourceFile:15)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Object com.google.android.apps.gsa.searchbox.client.gsa.a.d.call() (SourceFile:28)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.util.concurrent.FutureTask.run() (FutureTask.java:266)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ax.run() (SourceFile:14)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor.runWorker(java.util.concurrent.ThreadPoolExecutor$Worker) (ThreadPoolExecutor.java:1162)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor$Worker.run() (ThreadPoolExecutor.java:636)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void java.lang.Thread.run() (Thread.java:764)
+12-28 05:15:08.533  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ai.run() (SourceFile:6)
+12-28 05:15:08.533  2404  3923 I zygote  : 
+12-28 05:15:08.533  2404  3923 I zygote  : Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:15:08.533  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:15:08.533  2404  3923 I zygote  :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:15:08.533  2404  3923 I zygote  :   at android.webkit.CookieManager android.webkit.CookieManager.getInstance() (CookieManager.java:39)
+12-28 05:15:08.533  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.q.a.a.o.Oq() (SourceFile:32)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dE(java.lang.String) (SourceFile:86)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dz(java.lang.String) (SourceFile:54)
+12-28 05:15:08.533  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.google.u.a(android.net.Uri, java.util.Map) (SourceFile:11)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.dc.a(com.google.android.apps.gsa.search.core.google.dd) (SourceFile:42)
+12-28 05:15:08.533  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.cv.t(com.google.android.apps.gsa.shared.search.Query) (SourceFile:204)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.google.a.g com.google.android.apps.gsa.search.core.google.a.h.e(com.google.android.apps.gsa.shared.search.Query, boolean) (SourceFile:18)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.taskgraph.Done com.google.android.apps.gsa.searchbox.client.gsa.a.d.aiq() (SourceFile:15)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Object com.google.android.apps.gsa.searchbox.client.gsa.a.d.call() (SourceFile:28)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.FutureTask.run() (FutureTask.java:266)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ax.run() (SourceFile:14)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor.runWorker(java.util.concurrent.ThreadPoolExecutor$Worker) (ThreadPoolExecutor.java:1162)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor$Worker.run() (ThreadPoolExecutor.java:636)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.lang.Thread.run() (Thread.java:764)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ai.run() (SourceFile:6)
+12-28 05:15:08.534  2404  3923 I zygote  : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:15:08.534  2404  3923 I zygote  :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:15:08.534  2404  3923 I zygote  :   at android.webkit.CookieManager android.webkit.CookieManager.getInstance() (CookieManager.java:39)
+12-28 05:15:08.534  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.q.a.a.o.Oq() (SourceFile:32)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dE(java.lang.String) (SourceFile:86)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dz(java.lang.String) (SourceFile:54)
+12-28 05:15:08.534  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.google.u.a(android.net.Uri, java.util.Map) (SourceFile:11)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.dc.a(com.google.android.apps.gsa.search.core.google.dd) (SourceFile:42)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.cv.t(com.google.android.apps.gsa.shared.search.Query) (SourceFile:204)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.google.a.g com.google.android.apps.gsa.search.core.google.a.h.e(com.google.android.apps.gsa.shared.search.Query, boolean) (SourceFile:18)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.taskgraph.Done com.google.android.apps.gsa.searchbox.client.gsa.a.d.aiq() (SourceFile:15)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Object com.google.android.apps.gsa.searchbox.client.gsa.a.d.call() (SourceFile:28)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.FutureTask.run() (FutureTask.java:266)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ax.run() (SourceFile:14)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor.runWorker(java.util.concurrent.ThreadPoolExecutor$Worker) (ThreadPoolExecutor.java:1162)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor$Worker.run() (ThreadPoolExecutor.java:636)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.lang.Thread.run() (Thread.java:764)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ai.run() (SourceFile:6)
+12-28 05:15:08.534  2404  3923 I zygote  : 
+12-28 05:15:08.534  2404  3923 I zygote  : Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:15:08.534  2404  3923 I zygote  :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:15:08.534  2404  3923 I zygote  :   at android.webkit.CookieManager android.webkit.CookieManager.getInstance() (CookieManager.java:39)
+12-28 05:15:08.534  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.q.a.a.o.Oq() (SourceFile:32)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dE(java.lang.String) (SourceFile:86)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dz(java.lang.String) (SourceFile:54)
+12-28 05:15:08.534  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.google.u.a(android.net.Uri, java.util.Map) (SourceFile:11)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.dc.a(com.google.android.apps.gsa.search.core.google.dd) (SourceFile:42)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.cv.t(com.google.android.apps.gsa.shared.search.Query) (SourceFile:204)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.google.a.g com.google.android.apps.gsa.search.core.google.a.h.e(com.google.android.apps.gsa.shared.search.Query, boolean) (SourceFile:18)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.taskgraph.Done com.google.android.apps.gsa.searchbox.client.gsa.a.d.aiq() (SourceFile:15)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Object com.google.android.apps.gsa.searchbox.client.gsa.a.d.call() (SourceFile:28)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.FutureTask.run() (FutureTask.java:266)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ax.run() (SourceFile:14)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor.runWorker(java.util.concurrent.ThreadPoolExecutor$Worker) (ThreadPoolExecutor.java:1162)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor$Worker.run() (ThreadPoolExecutor.java:636)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.lang.Thread.run() (Thread.java:764)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ai.run() (SourceFile:6)
+12-28 05:15:08.534  2404  3923 I zygote  : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-28 05:15:08.534  2404  3923 I zygote  :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-28 05:15:08.534  2404  3923 I zygote  :   at android.webkit.CookieManager android.webkit.CookieManager.getInstance() (CookieManager.java:39)
+12-28 05:15:08.534  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.q.a.a.o.Oq() (SourceFile:32)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dE(java.lang.String) (SourceFile:86)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.q.a.a com.google.android.apps.gsa.search.core.q.a.a.o.dz(java.lang.String) (SourceFile:54)
+12-28 05:15:08.534  2404  3923 I zygote  :   at boolean com.google.android.apps.gsa.search.core.google.u.a(android.net.Uri, java.util.Map) (SourceFile:11)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.dc.a(com.google.android.apps.gsa.search.core.google.dd) (SourceFile:42)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.shared.api.UriRequest com.google.android.apps.gsa.search.core.google.cv.t(com.google.android.apps.gsa.shared.search.Query) (SourceFile:204)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.search.core.google.a.g com.google.android.apps.gsa.search.core.google.a.h.e(com.google.android.apps.gsa.shared.search.Query, boolean) (SourceFile:18)
+12-28 05:15:08.534  2404  3923 I zygote  :   at com.google.android.apps.gsa.taskgraph.Done com.google.android.apps.gsa.searchbox.client.gsa.a.d.aiq() (SourceFile:15)
+12-28 05:15:08.534  2404  3923 I zygote  :   at java.lang.Object com.google.android.apps.gsa.searchbox.client.gsa.a.d.call() (SourceFile:28)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.FutureTask.run() (FutureTask.java:266)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ax.run() (SourceFile:14)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.bl.run() (SourceFile:4)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor.runWorker(java.util.concurrent.ThreadPoolExecutor$Worker) (ThreadPoolExecutor.java:1162)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.util.concurrent.ThreadPoolExecutor$Worker.run() (ThreadPoolExecutor.java:636)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void java.lang.Thread.run() (Thread.java:764)
+12-28 05:15:08.534  2404  3923 I zygote  :   at void com.google.android.apps.gsa.shared.util.concurrent.a.ai.run() (SourceFile:6)
+12-28 05:15:08.534  2404  3923 I zygote  : 
+12-28 05:15:08.536  2404  3923 I cr_LibraryLoader: Time to load native libraries: 1 ms (timestamps 3266-3267)
+12-28 05:15:08.543  2404  3923 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-28 05:15:08.543  2404  3923 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-28 05:15:08.544  2404  4423 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed": /data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed (No such file or directory)
+12-28 05:15:08.549  2404  3923 W CookieHeaderHelper: Auth token not ready, no auth header set.
+12-28 05:15:08.587  2404  4417 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-28 05:15:08.621  2404  3383 I zygote  : Deoptimizing int[] com.google.common.collect.gx.b(java.lang.Object[], int, int, int) due to JIT inline cache
+12-28 05:15:08.621  2404  3923 E SuggestionOnlyFetcher: unrecognized content type: text/html; charset=UTF-8
+12-28 05:15:10.816  2073  3402 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@4e54ac0
+12-28 05:15:10.817  2073  3402 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, [e2f7d48dd2b5ca523e7313cf4ba0f6ea830b6281], UserHandle{0} already migrated
+12-28 05:15:10.824  4430  4430 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:15:10.831  1605  4017 I ActivityManager: Start proc 4430:android.process.acore/u0a0 for content provider com.android.providers.contacts/.VoicemailContentProvider
+12-28 05:15:10.846  4430  4448 D ContactsDatabaseHelper: WAL enabled for contacts2.db: true
+12-28 05:15:10.847  4430  4430 I ContactsPerf: VoicemailContentProvider.onCreate start
+12-28 05:15:10.851  4430  4430 I ContactsPerf: VoicemailContentProvider.onCreate finish
+12-28 05:15:10.864  4430  4448 I ContactLocale: AddressBook Labels [[en_US]]: […, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ, Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, …, А, Б, В, Г, Д, Ђ, Е, Є, Ж, З, И, І, Й, Ј, К, Л, Љ, М, Н, Њ, О, П, Р, С, Т, Ћ, У, Ф, Х, Ц, Ч, Џ, Ш, Щ, Ю, Я, …, א, ב, ג, ד, ה, ו, ז, ח, ט, י, כ, ל, מ, נ, ס, ע, פ, צ, ק, ר, ש, ת, …, ا, ب, ت, ث, ج, ح, خ, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ع, غ, ف, ق, ك, ل, م, ن, ه, و, ي, …, ก, ข, ฃ, ค, ฅ, ฆ, ง, จ, ฉ, ช, ซ, ฌ, ญ, ฎ, ฏ, ฐ, ฑ, ฒ, ณ, ด, ต, ถ, ท, ธ, น, บ, ป, ผ, ฝ, พ, ฟ, ภ, ม, ย, ร, ฤ, ล, ฦ, ว, ศ, ษ, ส, ห, ฬ, อ, ฮ, …, ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ, …, あ, か, さ, た, な, は, ま, や, ら, わ, #, …]
+12-28 05:15:10.889  4430  4448 D ContactsDatabaseHelper: WAL enabled for profile.db: true
+12-28 05:15:10.900  2073  3402 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-28 05:15:10.901  2073  3402 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-28 05:15:10.907  2073  3402 I Dialer  : TelephonyMangerCompat.setVisualVoicemailSmsFilterSettings - using TelephonyManager
+12-28 05:15:10.908  2073  3402 I Dialer  : TelephonyMangerCompat.sendVisualVoicemailSms - using TelephonyManager
+12-28 05:15:11.239  1605  4017 D WificondControl: Scan result ready event
+12-28 05:15:13.324  1605  1623 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-28 05:15:13.324  1605  1623 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-28 05:15:13.550  1605  1630 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-28 05:15:17.589  1390  1915 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:17.594  1380  1380 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-28 05:15:17.595  4461  4461 D         : HostConnection::get() New Host Connection established 0x77468902f780, tid 4461
