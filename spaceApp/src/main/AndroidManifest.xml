@@ -9,6 +9,8 @@
     <uses-permission android:name="com.rovian.permission.AI_KEYS" />
     <queries>
         <provider android:authorities="com.nebula.assistant.keys" />
+        <!-- Nude Browser: The Space opens web pages there when it's installed. -->
+        <package android:name="os.nude.browser" />
     </queries>
 
     <application
@@ -27,11 +29,23 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Other apps (Capture, Forma, Nebula) can hand The Space a photo to start from. -->
+            <!-- Other apps (Nude, Capture, Forma, Nebula) can hand The Space a photo to start from. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
+            </intent-filter>
+            <!-- Or words: shared from Nude, they become the idea for a picture. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- "Make in The Space" in the text menu of every app, Nude's web pages included. -->
+            <intent-filter android:label="Make in The Space">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
         <provider

@@ -9,6 +9,14 @@ class SpaceTest {
     private val white = 0xFFFFFFFF.toInt()
     private val red = 0xFFE0302A.toInt()
 
+    @Test fun wordsFromNudeBecomeAnIdea() {
+        assertEquals("a lighthouse in a storm", Nude.idea("  “a lighthouse   in a storm”  "))
+        assertEquals("Look at this", Nude.idea("Look at this https://example.com/page?x=1"))
+        assertEquals("", Nude.idea("https://example.com"))
+        assertEquals("", Nude.idea(null))
+        assertEquals(300, Nude.idea("a".repeat(500)).length)
+    }
+
     @Test fun imagePromptPlacesIdeasAndStyle() {
         val p = Prompts.image(Request("a fox", listOf(Catalog.concept("crown")!!, Catalog.concept("beach")!!), Catalog.style("sketch")))
         assertTrue(p.contains("pencil sketch"))
