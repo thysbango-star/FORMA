@@ -159,7 +159,7 @@ object S {
 
 enum class Tab(val label: String) { IMAGE("Image"), EMOJI("Emoji"), LIBRARY("Library") }
 
-data class Start(val tab: Tab = Tab.IMAGE, val settings: Boolean = false, val ideas: List<Concept> = emptyList(), val mix: List<String> = emptyList())
+data class Start(val tab: Tab = Tab.IMAGE, val settings: Boolean = false, val ideas: List<Concept> = emptyList(), val mix: List<String> = emptyList(), val text: String = "")
 
 class Shot(val made: Made, val bitmap: Bitmap) { val image: ImageBitmap = bitmap.asImageBitmap() }
 
@@ -196,6 +196,8 @@ class SpaceActivity : ComponentActivity() {
             settings = intent?.getBooleanExtra("ci_settings", false) == true,
             ideas = intent?.getStringExtra("ci_ideas")?.split(',')?.mapNotNull { Catalog.concept(it.trim()) }.orEmpty(),
             mix = intent?.getStringExtra("ci_mix")?.split(',', ' ')?.filter { it.isNotBlank() }.orEmpty(),
+            // Words from Nude (or any app's text menu): they become the idea for a picture.
+            text = Nude.ideaFrom(intent),
         )
         setContent { SpaceApp(shared, start) }
     }
@@ -214,7 +216,7 @@ fun SpaceApp(shared: Uri?, start: Start = Start()) {
     val engine = remember { Engine(prefs) }
     val library = remember { Library(ctx) }
     val scope = rememberCoroutineScope()
-    val image = remember { ImageState().apply { concepts.addAll(start.ideas) } }
+    val image = remember { ImageState().apply { concepts.addAll(start.ideas); description = start.text } }
     val emoji = remember { EmojiState().apply { mix.addAll(start.mix.take(3)) } }
     var tab by rememberSaveable { mutableStateOf(start.tab) }
     var settings by remember { mutableStateOf(start.settings) }
@@ -863,7 +865,7 @@ fun SettingsSheet(prefs: SpacePrefs, reduced: Boolean, onClose: () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             Pill("Get a key from Google AI Studio") {
-                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey"))) }
+                Nude.open(ctx, "https://aistudio.google.com/apikey")
             }
             Spacer(Modifier.height(16.dp))
             Text("Picture model", fontWeight = FontWeight.Medium, fontSize = 14.sp)
