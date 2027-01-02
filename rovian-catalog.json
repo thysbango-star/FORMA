@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "generated": "2027-01-02T09:17:23+00:00",
+  "apps": [
+    {
+      "id": "forma",
+      "name": "Forma",
+      "required": true,
+      "notes": "Automatic build from 2363755848a98de84d66c2c64e650a6230cdd118 (Forma, BootUp, Rovian Workspace and The Space).\n- **Rovian-Forma.apk**: Forma, the Rovian launcher, with its new UI (26 December 2026): Home with the date card, the app library and its Rovian tab (gets Rovian apps from their releases), Control Centre and Search.\n- **Rovian-BootUp.apk**: BootUp, the Rovian startup after your phone starts, plus device care (built for Android 8).\n- **Rovian-Workspace.apk**: Rovian Workspace (documents, designs, slides, photos and video) as an app.\n- **Rovian-The-Space.apk**: The Space, Rovian's playground: pictures from ideas, styles and people, and new emoji (uses the Gemini key saved in Nebula, or your own).\n- **Rovian-Forma-Setup.exe**, **Rovian-Forma-Windows-Portable.zip**, **Rovian-UI-preview.zip**, **Rovian-Android-preview.zip**: from the old UI (24 December 2026). The new UI is Android only for now.",
+      "packages": {
+        "windows": {
+          "version": "latest",
+          "published": "2026-12-05T02:57:25Z",
+          "file": "Rovian-Forma-Setup.exe",
+          "url": "https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma-Setup.exe",
+          "size": 97432064,
+          "sha256": "23badb1543f1bd4c91bfd705a3ed4f642a18098b61447f6dbe6663416e7dd721",
+          "assetId": 933435046,
+          "updated": "2026-12-24T09:00:29Z"
+        },
+        "android": {
+          "version": "latest",
+          "published": "2026-12-05T02:57:25Z",
+          "file": "Rovian-Forma.apk",
+          "url": "https://github.com/thysbango-star/FORMA/releases/download/latest/Rovian-Forma.apk",
+          "size": 60268211,
+          "sha256": "1a2ab64c7b4989b3b47e792a93eb4bc5d6a4918c60721af9368acefc7c5192ab",
+          "assetId": 956378848,
+          "updated": "2026-12-28T05:16:21Z",
+          "package": "com.rovian.forma",
+          "versionCode": 57,
+          "versionName": "0.1.57",
+          "permissions": [
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.ACCESS_NOTIFICATION_POLICY",
+            "android.permission.ACCESS_WIFI_STATE",
+            "android.permission.INTERNET",
+            "android.permission.NFC",
+            "android.permission.READ_CALENDAR",
+            "android.permission.READ_CONTACTS",
+            "android.permission.READ_EXTERNAL_STORAGE",
+            "android.permission.RECORD_AUDIO",
+            "android.permission.REQUEST_DELETE_PACKAGES",
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            "android.permission.SET_WALLPAPER",
+            "android.permission.WRITE_SETTINGS",
+            "com.rovian.forma.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "nude",
+      "name": "Nude Browser",
+      "required": false,
+      "notes": "## Download Nude 0.1.0\n\n**Windows 10/11 (64-bit)**\n- `Nude-Setup-0.1.0-x64.exe` \u2014 installer (recommended)\n- `Nude-0.1.0-Windows-x64.zip` \u2014 portable, no install: unzip and run `Nude.exe`\n\nThis build isn't code-signed yet, so Windows SmartScreen may show \"Windows protected your PC\". Click **More info \u2192 Run anyway**.\n\n**Mac (macOS 12+, Apple silicon and Intel)**\n- `Nude-0.1.0-macOS.dmg` \u2014 open it and drag Nude to Applications. It isn't notarised yet: the first time, right-click Nude \u2192 **Open** (or System Settings \u2192 Privacy & Security \u2192 **Open Anyway**). If macOS says it's \"damaged\", run `xattr -cr /Applications/Nude.app` in Terminal.\n\n**Android 10+**\n- `Nude-Android.apk` \u2014 open it on your phone and allow installing from your browser or Files app when asked.\n- `RovianDefender.apk` \u2014 Rovian Defender: check links, messages, files and the apps on your phone.\n- `NudeCompanion.apk` \u2014 Nude Companion: your Nude ID, devices and security. Sign in by scanning the code in Nude \u2192 Account.\n- `PassGate.apk` \u2014 PassGate, locked with your fingerprint, face or PIN.\n\n**iPhone & iPad (iOS/iPadOS 16+)**\n- `Nude-iOS-unsigned.ipa` \u2014 Apple doesn't allow installing apps directly. Sideload it with [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) using your Apple ID (free Apple IDs must re-sign every 7 days), or distribute through TestFlight with an Apple Developer account.\n\nBuilt from commit f1086ec119d8e782ee4ccfa6cada81520a71e02d.",
+      "packages": {
+        "windows": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "Nude-Setup-0.1.0-x64.exe",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/Nude-Setup-0.1.0-x64.exe",
+          "size": 108345271,
+          "sha256": "f2a92073939a00081d6ccd64417ecef2e277f2b524fe0e2c5f64b6fba3ac515b",
+          "assetId": 956965794,
+          "updated": "2026-12-28T07:36:50Z"
+        },
+        "android": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "Nude-Android.apk",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/Nude-Android.apk",
+          "size": 1461667,
+          "sha256": "21ded5ed659b169a02cb7e6232ef1e710da209d37abde7af1e223483ff1829f4",
+          "assetId": 956965772,
+          "updated": "2026-12-28T07:36:33Z",
+          "package": "os.nude.browser",
+          "versionCode": 1,
+          "versionName": "0.1.0",
+          "permissions": [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.CAMERA",
+            "android.permission.INTERNET",
+            "android.permission.MODIFY_AUDIO_SETTINGS",
+            "android.permission.RECORD_AUDIO",
+            "os.nude.browser.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "passgate",
+      "name": "PassGate",
+      "required": false,
+      "notes": "## Download Nude 0.1.0\n\n**Windows 10/11 (64-bit)**\n- `Nude-Setup-0.1.0-x64.exe` \u2014 installer (recommended)\n- `Nude-0.1.0-Windows-x64.zip` \u2014 portable, no install: unzip and run `Nude.exe`\n\nThis build isn't code-signed yet, so Windows SmartScreen may show \"Windows protected your PC\". Click **More info \u2192 Run anyway**.\n\n**Mac (macOS 12+, Apple silicon and Intel)**\n- `Nude-0.1.0-macOS.dmg` \u2014 open it and drag Nude to Applications. It isn't notarised yet: the first time, right-click Nude \u2192 **Open** (or System Settings \u2192 Privacy & Security \u2192 **Open Anyway**). If macOS says it's \"damaged\", run `xattr -cr /Applications/Nude.app` in Terminal.\n\n**Android 10+**\n- `Nude-Android.apk` \u2014 open it on your phone and allow installing from your browser or Files app when asked.\n- `RovianDefender.apk` \u2014 Rovian Defender: check links, messages, files and the apps on your phone.\n- `NudeCompanion.apk` \u2014 Nude Companion: your Nude ID, devices and security. Sign in by scanning the code in Nude \u2192 Account.\n- `PassGate.apk` \u2014 PassGate, locked with your fingerprint, face or PIN.\n\n**iPhone & iPad (iOS/iPadOS 16+)**\n- `Nude-iOS-unsigned.ipa` \u2014 Apple doesn't allow installing apps directly. Sideload it with [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) using your Apple ID (free Apple IDs must re-sign every 7 days), or distribute through TestFlight with an Apple Developer account.\n\nBuilt from commit f1086ec119d8e782ee4ccfa6cada81520a71e02d.",
+      "packages": {
+        "android": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "PassGate.apk",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/PassGate.apk",
+          "size": 2320262,
+          "sha256": "7dc063cecc0e6c39aadf4a743329c1640ac328909c8460149bbf89f452fb66fd",
+          "assetId": 956965777,
+          "updated": "2026-12-28T07:36:32Z",
+          "package": "os.rovian.passgate",
+          "versionCode": 4,
+          "versionName": "0.4.0",
+          "permissions": [
+            "android.permission.CAMERA",
+            "android.permission.INTERNET",
+            "android.permission.USE_BIOMETRIC",
+            "android.permission.USE_FINGERPRINT",
+            "os.rovian.passgate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "defender",
+      "name": "Rovian Defender",
+      "required": false,
+      "notes": "## Download Nude 0.1.0\n\n**Windows 10/11 (64-bit)**\n- `Nude-Setup-0.1.0-x64.exe` \u2014 installer (recommended)\n- `Nude-0.1.0-Windows-x64.zip` \u2014 portable, no install: unzip and run `Nude.exe`\n\nThis build isn't code-signed yet, so Windows SmartScreen may show \"Windows protected your PC\". Click **More info \u2192 Run anyway**.\n\n**Mac (macOS 12+, Apple silicon and Intel)**\n- `Nude-0.1.0-macOS.dmg` \u2014 open it and drag Nude to Applications. It isn't notarised yet: the first time, right-click Nude \u2192 **Open** (or System Settings \u2192 Privacy & Security \u2192 **Open Anyway**). If macOS says it's \"damaged\", run `xattr -cr /Applications/Nude.app` in Terminal.\n\n**Android 10+**\n- `Nude-Android.apk` \u2014 open it on your phone and allow installing from your browser or Files app when asked.\n- `RovianDefender.apk` \u2014 Rovian Defender: check links, messages, files and the apps on your phone.\n- `NudeCompanion.apk` \u2014 Nude Companion: your Nude ID, devices and security. Sign in by scanning the code in Nude \u2192 Account.\n- `PassGate.apk` \u2014 PassGate, locked with your fingerprint, face or PIN.\n\n**iPhone & iPad (iOS/iPadOS 16+)**\n- `Nude-iOS-unsigned.ipa` \u2014 Apple doesn't allow installing apps directly. Sideload it with [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) using your Apple ID (free Apple IDs must re-sign every 7 days), or distribute through TestFlight with an Apple Developer account.\n\nBuilt from commit f1086ec119d8e782ee4ccfa6cada81520a71e02d.",
+      "packages": {
+        "android": {
+          "version": "v0.1.0",
+          "published": "2026-11-03T04:18:54Z",
+          "file": "RovianDefender.apk",
+          "url": "https://github.com/thysbango-star/Nude/releases/download/v0.1.0/RovianDefender.apk",
+          "size": 1807151,
+          "sha256": "b3c6b64fd48fbab7061cc3da288e197524be490a723a8ab266db4608fdf119c5",
+          "assetId": 956965751,
+          "updated": "2026-12-28T07:36:35Z",
+          "package": "os.rovian.defender",
+          "versionCode": 3,
+          "versionName": "0.3.0",
+          "permissions": [
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.CAMERA",
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_CAMERA",
+            "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+            "android.permission.INTERNET",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.QUERY_ALL_PACKAGES",
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            "android.permission.REQUEST_DELETE_PACKAGES",
+            "android.permission.SEND_SMS",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.WAKE_LOCK",
+            "os.rovian.defender.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "required": false,
+      "notes": "**Install on your phone:** tap **Nebula.apk** below, open it, and allow installing from your browser if asked.\n\n**What's new**\n- Build: a current Fragment library, since Nearby brings an old one the Activity Result APIs can't use\n- Nebula 3.6: the new call-up, and the island animation in Beam\n- Nebula 3.6: Bump \u2014 tap phones to swap contact cards, hold them together to Beam photos\n- Nebula 3.6: spoken replies start sooner\n- Nebula 3.6: the call-up pill keeps its shape with long answers, the voice stops reading its instructions\n- Nebula 3.6: no more hanging on \"Looking at your screen\", and Groq hears first\n\nBuilt from 0caa9bb5e4c95464ea798065065fcdea448e88cd.",
+      "packages": {
+        "android": {
+          "version": "v3.6.164",
+          "published": "2027-01-01T23:34:43Z",
+          "file": "Nebula.apk",
+          "url": "https://github.com/thysbango-star/Nebula/releases/download/v3.6.164/Nebula.apk",
+          "size": 22264559,
+          "sha256": "fef600d6b59e6ab2daded69232ec66791c4621a17354316a46bbacac0165c8cb",
+          "assetId": 986490253,
+          "updated": "2027-01-01T23:34:42Z",
+          "package": "com.nebula.assistant",
+          "versionCode": 164,
+          "versionName": "3.6.164",
+          "permissions": [
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.ACCESS_NOTIFICATION_POLICY",
+            "android.permission.ACCESS_WIFI_STATE",
+            "android.permission.ANSWER_PHONE_CALLS",
+            "android.permission.BLUETOOTH",
+            "android.permission.BLUETOOTH_ADMIN",
+            "android.permission.BLUETOOTH_ADVERTISE",
+            "android.permission.BLUETOOTH_CONNECT",
+            "android.permission.BLUETOOTH_SCAN",
+            "android.permission.CALL_PHONE",
+            "android.permission.CAMERA",
+            "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+            "android.permission.CHANGE_WIFI_STATE",
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+            "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+            "android.permission.INTERNET",
+            "android.permission.KILL_BACKGROUND_PROCESSES",
+            "android.permission.MODIFY_AUDIO_SETTINGS",
+            "android.permission.NEARBY_WIFI_DEVICES",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.READ_CALENDAR",
+            "android.permission.READ_CONTACTS",
+            "android.permission.READ_PHONE_STATE",
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            "android.permission.RECORD_AUDIO",
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            "android.permission.SEND_SMS",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.VIBRATE",
+            "android.permission.WAKE_LOCK",
+            "android.permission.WRITE_SETTINGS",
+            "com.android.alarm.permission.SET_ALARM",
+            "com.nebula.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "required": false,
+      "notes": "**Install:** download **Wave.apk** below on your Android phone, open it, and allow installs from your browser if asked. Requires Android 8.0+.\n\nAlways-latest link: https://github.com/thysbango-star/Wave/releases/latest/download/Wave.apk",
+      "packages": {
+        "android": {
+          "version": "v1.0.19",
+          "published": "2026-12-30T11:01:13Z",
+          "file": "Wave.apk",
+          "url": "https://github.com/thysbango-star/Wave/releases/download/v1.0.19/Wave.apk",
+          "size": 3040435,
+          "sha256": "6d26037da700be35154e6d698453a0cd7fe6e08c180d0568fe9b331fd96f7fce",
+          "assetId": 971149065,
+          "updated": "2026-12-30T11:01:12Z",
+          "package": "app.wave.android",
+          "versionCode": 19,
+          "versionName": "1.0.19",
+          "permissions": [
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            "android.permission.INTERNET",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.READ_EXTERNAL_STORAGE",
+            "android.permission.READ_MEDIA_AUDIO",
+            "android.permission.WAKE_LOCK",
+            "app.wave.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "r3cket",
+      "name": "R3cket",
+      "required": false,
+      "status": {
+        "windows": "coming_soon"
+      }
+    },
+    {
+      "id": "capture",
+      "name": "Capture",
+      "required": false,
+      "notes": "Download **Capture.apk** on your Android phone (Android 10+), open it, and allow installs from your browser if asked. Signed with a build key for now: if an older Capture won't update, uninstall it first. Built from 459f3826038160c70069a5545d1dab3fc0f11af3.",
+      "packages": {
+        "android": {
+          "version": "v0.1.14",
+          "published": "2026-12-28T04:50:37Z",
+          "file": "Capture.apk",
+          "url": "https://github.com/thysbango-star/Capture/releases/download/v0.1.14/Capture.apk",
+          "size": 13307211,
+          "sha256": "dc76b4e1e2d7bff13fb08df214f8d4b7f0ab5087c52c824c69601e40a4463913",
+          "assetId": 956277434,
+          "updated": "2026-12-28T04:50:36Z",
+          "package": "com.rovian.capture",
+          "versionCode": 14,
+          "versionName": "0.1.14",
+          "permissions": [
+            "android.permission.ACCESS_MEDIA_LOCATION",
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.INTERNET",
+            "android.permission.READ_EXTERNAL_STORAGE",
+            "android.permission.READ_MEDIA_IMAGES",
+            "android.permission.READ_MEDIA_VIDEO",
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            "com.rovian.capture.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "rovianapp",
+      "name": "Rovian App",
+      "required": false,
+      "notes": "Download **Rovian.apk** on your Android phone (Android 10+), open it, and allow installs from your browser if asked. Signed with a build key for now: if an older Rovian won't update, uninstall it first. Built from a1e77ef0577d6d75aa7613536541c8c7859a2e97.",
+      "packages": {
+        "android": {
+          "version": "v0.1.19",
+          "published": "2026-12-28T04:50:41Z",
+          "file": "Rovian.apk",
+          "url": "https://github.com/thysbango-star/Rovian-Intelligence-App/releases/download/v0.1.19/Rovian.apk",
+          "size": 11879510,
+          "sha256": "522e401db19769f7e2f887702d0b21185d30272b5ccfe2e23f3435d2efe5aca1",
+          "assetId": 956277675,
+          "updated": "2026-12-28T04:50:40Z",
+          "package": "com.rovian.app",
+          "versionCode": 19,
+          "versionName": "0.1.19",
+          "permissions": [
+            "android.permission.INTERNET",
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            "com.rovian.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ],
+          "targetSdk": 35
+        }
+      }
+    },
+    {
+      "id": "soreno",
+      "name": "Soreno",
+      "required": false,
+      "status": {
+        "android": "coming_soon"
+      }
+    },
+    {
+      "id": "mood",
+      "name": "Mood",
+      "required": false,
+      "status": {
+        "all": "coming_soon"
+      }
+    },
+    {
+      "id": "portal",
+      "name": "Rovian Portal",
+      "required": false,
+      "status": {
+        "all": "web"
+      }
+    }
+  ]
+}
